@@ -1,6 +1,6 @@
 # Webtesting
 
-A gallery of six demo websites for beauty and wellness businesses. Open `index.html` at the repo root to browse them.
+A gallery of six demo websites for beauty and wellness businesses, plus a redesign concept for a real chiropractic clinic. Open `index.html` at the repo root to browse them.
 
 Each site lives in its own self-contained folder (plain HTML/CSS/JS, no build step):
 
@@ -10,3 +10,4 @@ Each site lives in its own self-contained folder (plain HTML/CSS/JS, no build st
 - `/lashes/`
 - `/med-spa/`
 - `/esthetician/`
+- `/revive-chiro/` (unofficial redesign concept for Revive Chiropractic, Edwardsville IL)

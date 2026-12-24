@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Revive Chiropractic, Edwardsville IL (redesign concept)</title>
+  <meta name="description" content="An unofficial redesign concept for Revive Chiropractic in Edwardsville, Illinois. Chiropractic adjustments, rehab exercise, myofascial release and cupping with Dr. Tyler Yungck.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="font.css">
+  <link rel="stylesheet" href="opening.css">
+  <link rel="stylesheet" href="menu.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="menu.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <p class="concept">Unofficial redesign concept, not the clinic’s website. <a href="https://www.revivechiro.net/">See the real site</a> · <a href="../index.html">All demos</a></p>
+
+  <header class="ts-light opening">
+    <nav class="menu" data-ts-menu aria-label="Main">
+      <a href="#top" rel="home">Revive Chiropractic</a>
+      <a href="#where">Where it hurts</a>
+      <a href="#care">Care</a>
+      <a href="#dr-tyler">Dr. Tyler</a>
+      <a href="#visit">Visit</a>
+      <a href="#book" data-ts-keep>Book</a>
+    </nav>
+    <h1 class="title" id="top">Chiropractic care in Edwardsville</h1>
+    <div class="work">
+      <img
+        src="https://images.unsplash.com/photo-1768507423533-b87b62769758?w=1400&q=72&auto=format&fit=crop"
+        srcset="https://images.unsplash.com/photo-1768507423533-b87b62769758?w=800&q=72&auto=format&fit=crop 800w,
+                https://images.unsplash.com/photo-1768507423533-b87b62769758?w=1400&q=72&auto=format&fit=crop 1400w,
+                https://images.unsplash.com/photo-1768507423533-b87b62769758?w=2000&q=72&auto=format&fit=crop 2000w"
+        sizes="(max-width: 760px) 100vw, 55vw"
+        alt="Stock photo of a chiropractor’s hands on a patient’s upper back"
+        width="1400" height="2488" fetchpriority="high">
+    </div>
+    <p class="context">Dr. Tyler Yungck pairs adjustments with soft tissue work and rehab exercise, so you leave knowing how to keep moving well.</p>
+    <div class="action">
+      <a class="ts-button" href="#book">Book a consultation</a>
+      <a class="call" href="tel:+16186509303">or call 618-650-9303</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- 2. Where it hurts -->
+    <section class="where" id="where" aria-labelledby="where-title">
+      <div class="where-head">
+        <h2 id="where-title">Where does it hurt?</h2>
+        <p>Pick a spot. You’ll see what Dr. Tyler treats there and can book about it in one step.</p>
+      </div>
+
+      <div class="map">
+        <figure class="figure" aria-hidden="true">
+          <svg viewBox="0 0 240 520" role="presentation" focusable="false">
+            <g class="body" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="120" cy="52" r="30"/>
+              <path d="M120 84 V110"/>
+              <path class="torso" d="M78 122 Q120 108 162 122 L152 268 Q120 278 88 268 Z"/>
+              <path d="M76 126 L58 214 L50 296"/>
+              <path d="M164 126 L182 214 L190 296"/>
+              <path d="M98 276 L92 392 L90 486"/>
+              <path d="M142 276 L148 392 L150 486"/>
+              <path d="M90 486 L70 498"/>
+              <path d="M150 486 L170 498"/>
+            </g>
+            <path class="spine" d="M120 86 V262" fill="none" stroke-dasharray="2 9" stroke-linecap="round"/>
+            <g class="spots">
+              <circle class="dot" data-spot="head" cx="120" cy="40" r="9"/>
+              <circle class="dot" data-spot="jaw" cx="104" cy="68" r="7"/>
+              <circle class="dot" data-spot="neck" cx="120" cy="98" r="8"/>
+              <circle class="dot" data-spot="mid-back" cx="120" cy="168" r="9"/>
+              <circle class="dot" data-spot="low-back" cx="120" cy="240" r="9"/>
+              <circle class="dot" data-spot="elbow" cx="183" cy="214" r="8"/>
+              <circle class="dot" data-spot="knee" cx="93" cy="392" r="8"/>
+              <circle class="dot" data-spot="foot" cx="152" cy="490" r="8"/>
+            </g>
+          </svg>
+        </figure>
+
+        <div class="picker">
+          <ul class="spots-list" role="list">
+            <li><button type="button" data-spot="head" aria-pressed="false">Head</button></li>
+            <li><button type="button" data-spot="jaw" aria-pressed="false">Jaw</button></li>
+            <li><button type="button" data-spot="neck" aria-pressed="true">Neck</button></li>
+            <li><button type="button" data-spot="mid-back" aria-pressed="false">Mid back</button></li>
+            <li><button type="button" data-spot="low-back" aria-pressed="false">Low back and leg</button></li>
+            <li><button type="button" data-spot="elbow" aria-pressed="false">Elbow</button></li>
+            <li><button type="button" data-spot="knee" aria-pressed="false">Knee</button></li>
+            <li><button type="button" data-spot="foot" aria-pressed="false">Foot and heel</button></li>
+          </ul>
+
+          <div class="answer" aria-live="polite">
+            <h3 class="answer-list" data-field="list">Neck pain, whiplash</h3>
+            <p class="answer-note" data-field="note">Stiffness turning your head, or soreness after a car accident.</p>
+            <a class="book-this" href="#book" data-field="book">Book about neck pain</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Care -->
+    <section class="care" id="care" aria-labelledby="care-title">
+      <h2 id="care-title">Six ways in</h2>
+      <p class="care-lead">Most visits combine a few of these. Your plan depends on what the assessment finds.</p>
+
+      <div class="care-tool">
+        <div class="care-tabs" role="tablist" aria-label="Services">
+          <button role="tab" id="tab-adjust" aria-controls="panel-care" aria-selected="true" data-care="adjust"><span>Chiropractic adjustments</span></button>
+          <button role="tab" id="tab-spinal" aria-controls="panel-care" aria-selected="false" tabindex="-1" data-care="spinal"><span>Spinal correction</span></button>
+          <button role="tab" id="tab-rehab" aria-controls="panel-care" aria-selected="false" tabindex="-1" data-care="rehab"><span>Rehabilitative exercise</span></button>
+          <button role="tab" id="tab-myo" aria-controls="panel-care" aria-selected="false" tabindex="-1" data-care="myo"><span>Myofascial release</span></button>
+          <button role="tab" id="tab-cup" aria-controls="panel-care" aria-selected="false" tabindex="-1" data-care="cup"><span>Cupping</span></button>
+          <button role="tab" id="tab-sfma" aria-controls="panel-care" aria-selected="false" tabindex="-1" data-care="sfma"><span>Movement assessment (SFMA)</span></button>
+        </div>
+
+        <div class="care-panel" id="panel-care" role="tabpanel" aria-labelledby="tab-adjust" tabindex="0">
+          <div class="care-photo">
+            <img data-field="img" src="https://images.unsplash.com/photo-1699523229208-be1e1dd9252d?w=1200&q=70&auto=format&fit=crop" alt="Hands adjusting a patient’s back as they lie on their side" width="1200" height="800" loading="lazy">
+          </div>
+          <div class="care-copy">
+            <h3 data-field="name">Chiropractic adjustments</h3>
+            <p data-field="what">A quick, controlled push on a joint that isn’t moving well, to restore its range and ease the muscles guarding it.</p>
+            <p class="care-for"><span>May be part of care for</span> <span data-field="for">neck pain, mid and low back pain, headaches</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Highlight -->
+    <section class="highlight" aria-labelledby="hl-title">
+      <img src="https://images.unsplash.com/photo-1745327883389-17150e99dcf7?w=2000&q=70&auto=format&fit=crop" alt="A practitioner places a clear cupping cup on a patient’s back" width="2000" height="1333" loading="lazy">
+      <div class="hl-copy">
+        <h2 id="hl-title">Hands-on, not just a quick crack</h2>
+        <p>Cupping and myofascial release work on the muscle around a joint, alongside adjustments and the exercises you take home.</p>
+      </div>
+    </section>
+
+    <!-- 5. First visit -->
+    <section class="first" aria-labelledby="first-title">
+      <h2 id="first-title">Your first visit</h2>
+      <p class="sample-note">Sample outline for this concept. The clinic would confirm timing and details.</p>
+      <ol class="steps" role="list">
+        <li>
+          <h3>Talk it through</h3>
+          <p>Where it hurts, when it started, what makes it worse, and what you want to get back to.</p>
+        </li>
+        <li>
+          <h3>Move and test</h3>
+          <p>A movement screen (SFMA) and hands-on exam to find what’s limited, not just what’s sore.</p>
+        </li>
+        <li>
+          <h3>Plan and first treatment</h3>
+          <p>A clear plan in plain words, then care can start the same day if it’s right for you.</p>
+        </li>
+        <li>
+          <h3>Homework</h3>
+          <p>A few targeted exercises so progress keeps going between visits.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 6. Dr. Tyler -->
+    <section class="doctor" id="dr-tyler" aria-labelledby="dr-title">
+      <div class="dr-name">
+        <h2 id="dr-title">Dr. Tyler Yungck</h2>
+        <p>Board certified, licensed chiropractor and founder of Revive Chiropractic. He grew up in the Edwardsville area and has a passion for serving that community.</p>
+      </div>
+      <dl class="path">
+        <div>
+          <dt>Undergraduate</dt>
+          <dd>B.S. in Exercise Science, Southern Illinois University Edwardsville</dd>
+        </div>
+        <div>
+          <dt>Doctorate</dt>
+          <dd>Doctor of Chiropractic, Logan University, December 2017, magna cum laude</dd>
+        </div>
+        <div>
+          <dt>Off the clock</dt>
+          <dd>Lifting, riding the Madison County bike trails, and walks with Tank, his French bulldog</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- 7. Patient words -->
+    <section class="words" aria-labelledby="words-title">
+      <h2 id="words-title">From patients</h2>
+      <p class="sample-note">Quoted from reviews on the clinic’s current site.</p>
+      <div class="quotes">
+        <figure>
+          <blockquote><p>“Best chiropractor and best doctor I’ve ever been to.”</p></blockquote>
+          <figcaption>Trevor</figcaption>
+        </figure>
+        <figure>
+          <blockquote><p>“I highly recommend Dr. Tyler. He is genuine and wants to help you feel better…”</p></blockquote>
+          <figcaption>Shannon</figcaption>
+        </figure>
+        <figure>
+          <blockquote><p>“Since beginning treatment with Dr. Tyler, I have been waking up with less and less back pain.”</p></blockquote>
+          <figcaption>David</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 8. Visit -->
+    <section class="visit" id="visit" aria-labelledby="visit-title">
+      <h2 id="visit-title">Find us</h2>
+      <div class="visit-grid">
+        <address>
+          <span class="big">1011 Century Drive</span>
+          <span>Edwardsville, IL 62025</span>
+          <a class="dir" href="https://www.google.com/maps/search/?api=1&amp;query=1011+Century+Drive+Edwardsville+IL+62025" rel="noopener" target="_blank">Get directions</a>
+        </address>
+        <dl class="reach">
+          <div><dt>Phone</dt><dd><a href="tel:+16186509303">618-650-9303</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:dryungck@gmail.com">dryungck@gmail.com</a></dd></div>
+          <div><dt>Hours</dt><dd>Call for current hours</dd></div>
+          <div><dt>Social</dt><dd><a href="https://www.facebook.com/Dr-Tyler-Yungck-at-Revive-Chiropractic-559203174435196/" rel="noopener" target="_blank">Facebook</a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 9. Book -->
+    <section class="book" id="book" aria-labelledby="book-title">
+      <div class="book-head">
+        <h2 id="book-title">Book a consultation</h2>
+        <p>Tell us a little and we’ll call to set a time. <strong>Demo form:</strong> nothing is sent.</p>
+      </div>
+
+      <form class="book-form" novalidate>
+        <div class="field">
+          <label class="legend" for="concern">What’s bothering you?</label>
+          <select id="concern" name="concern">
+            <option value="">Choose one</option>
+            <option>Neck pain</option>
+            <option>Whiplash</option>
+            <option>Headaches</option>
+            <option>Migraines</option>
+            <option>TMJ and jaw pain</option>
+            <option>Mid back pain</option>
+            <option>Low back pain</option>
+            <option>Sciatica</option>
+            <option>Tennis elbow</option>
+            <option>Knee pain</option>
+            <option>Plantar fasciitis</option>
+            <option>Something else</option>
+          </select>
+          <p class="filled" aria-live="polite"></p>
+        </div>
+
+        <fieldset class="field">
+          <legend>Best days for you</legend>
+          <div class="chips">
+            <label><input type="checkbox" name="day" value="Mon"><span>Mon</span></label>
+            <label><input type="checkbox" name="day" value="Tue"><span>Tue</span></label>
+            <label><input type="checkbox" name="day" value="Wed"><span>Wed</span></label>
+            <label><input type="checkbox" name="day" value="Thu"><span>Thu</span></label>
+            <label><input type="checkbox" name="day" value="Fri"><span>Fri</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Time of day</legend>
+          <div class="chips">
+            <label><input type="radio" name="time" value="Morning" checked><span>Morning</span></label>
+            <label><input type="radio" name="time" value="Afternoon"><span>Afternoon</span></label>
+            <label><input type="radio" name="time" value="Evening"><span>Evening</span></label>
+          </div>
+        </fieldset>
+
+        <div class="row">
+          <label class="text">Name<input name="name" autocomplete="name" required></label>
+          <label class="text">Phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+        </div>
+
+        <p class="error" id="form-error" role="alert" hidden></p>
+        <button class="ts-button send" type="submit">Request a call back</button>
+      </form>
+
+      <div class="done" role="status" aria-labelledby="done-title" hidden tabindex="-1">
+        <h3 id="done-title">Request ready</h3>
+        <p data-field="summary"></p>
+        <p class="done-note">This is a demo, so nothing was sent. To book for real, call <a href="tel:+16186509303">618-650-9303</a>.</p>
+        <button type="button" class="again">Edit request</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p><strong>Revive Chiropractic</strong> · 1011 Century Drive, Edwardsville, IL 62025 · <a href="tel:+16186509303">618-650-9303</a></p>
+    <p>This page is an unofficial design concept. Names, credentials, contact details, services, conditions and patient quotes come from the clinic’s public website. Service descriptions, condition pairings, the first-visit outline and the form are concept copy, not the clinic’s own. Photos from <a href="https://unsplash.com">Unsplash</a>. Font: Public Sans, <a href="OFL.txt">SIL Open Font License</a>. <a href="../index.html">Back to all demos</a>.</p>
+  </footer>
+</body>
+</html>
