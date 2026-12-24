@@ -27,7 +27,7 @@
         srcset="https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=700&q=70 700w,
                 https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=1400&q=75 1400w,
                 https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=2000&q=75 2000w"
-        sizes="(max-width: 900px) 100vw, 62vw"
+        sizes="(max-width: 900px) 100vw, 54vw"
         width="2000" height="1333"
         alt="A clinician in gloves examines a client's cheek during a skin treatment"
         fetchpriority="high">
@@ -100,8 +100,9 @@
             <img
               src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1600&q=75"
               srcset="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=70 800w,
-                      https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1600&q=75 1600w"
-              sizes="(max-width: 760px) 100vw, 80vw"
+                      https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1600&q=75 1600w,
+                      https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=2400&q=72 2400w"
+              sizes="min(100vw, 123svh)"
               width="1600" height="1067" alt="" loading="lazy">
           </div>
         </div>
@@ -128,7 +129,7 @@
           <div class="stage-track" id="stage-track" aria-hidden="true"></div>
         </div>
 
-        <div class="stage-card" aria-live="polite">
+        <div class="stage-card">
           <p class="stage-name" id="stage-name"></p>
           <p class="stage-text" id="stage-text"></p>
           <dl class="stage-facts">
@@ -144,15 +145,16 @@
     <!-- Membership -->
     <section class="membership band" id="membership" aria-labelledby="membership-h">
       <div class="membership-head">
-        <h2 id="membership-h">Membership pays for itself after a few visits</h2>
-        <p class="lede">A monthly credit you can spend on any treatment, plus member pricing on everything else. Cancel after three months.</p>
-        <div class="billing" role="group" aria-label="Billing period">
-          <button type="button" class="billing-opt" aria-pressed="true" data-billing="monthly">Monthly</button>
-          <button type="button" class="billing-opt" aria-pressed="false" data-billing="annual">Annual <span class="save">2 months free</span></button>
+        <h2 id="membership-h">See when membership pays for itself</h2>
+        <p class="lede">A monthly credit you can spend on any treatment, plus member pricing on everything else. Cancel any time after three months.</p>
+        <div class="billing" role="radiogroup" aria-label="Billing period">
+          <button type="button" class="billing-opt" role="radio" aria-checked="true" data-billing="monthly">Monthly</button>
+          <button type="button" class="billing-opt" role="radio" aria-checked="false" tabindex="-1" data-billing="annual">Annual <span class="save">(2 months free)</span></button>
         </div>
       </div>
 
       <div class="plans">
+        <div class="plan-col">
         <table class="plan-table">
           <caption class="sr-only">Membership plans compared</caption>
           <thead>
@@ -177,6 +179,11 @@
             <tr><th scope="row">Unused credit</th><td>Rolls over 3 months</td><td>Rolls over 6 months</td></tr>
           </tbody>
         </table>
+        <div class="plan-foot">
+          <p class="fine">Sample terms for a demo clinic. Plans renew monthly or yearly and can be cancelled any time after the first three months.</p>
+          <a class="ts-button plan-cta" href="#book">Ask about membership</a>
+        </div>
+        </div>
 
         <div class="calc" aria-labelledby="calc-h">
           <h3 id="calc-h">Estimate your year</h3>
@@ -187,7 +194,7 @@
             <div class="calc-row"><span>With <span id="calc-plan">Signature</span></span><strong id="calc-member">$0</strong></div>
             <p class="calc-verdict" id="calc-verdict"></p>
           </div>
-          <p class="fine">Sample prices for a demo. Estimates include the plan fee and assume credit is used in full.</p>
+          <p class="fine">Sample prices and terms for a demo. Estimates include the plan fee and assume credit is used in full.</p>
         </div>
       </div>
     </section>
@@ -207,7 +214,7 @@
         </li>
         <li class="person">
           <button type="button" class="person-btn" data-person="1" aria-haspopup="dialog">
-            <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&crop=faces&w=700&h=860&q=70" width="700" height="860" alt="" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1614608682850-e0d6ed316d47?auto=format&fit=crop&crop=faces&w=700&h=860&q=70" width="700" height="860" alt="" loading="lazy">
             <span class="person-name">Nadia Ferro</span>
             <span class="person-role">Nurse practitioner · NP (placeholder)</span>
             <span class="person-focus">Filler, biostimulators</span>
@@ -234,7 +241,7 @@
             <div><dt>Treats</dt><dd id="pd-treats"></dd></div>
             <div><dt>Available</dt><dd id="pd-days"></dd></div>
           </dl>
-          <a class="ts-button pd-book" href="#book" id="pd-book">Book with <span id="pd-first"></span></a>
+          <a class="ts-button pd-book" href="#book" id="pd-book"><span id="pd-book-label">Book</span></a>
         </div>
       </dialog>
     </section>
@@ -264,11 +271,12 @@
         <div><dt>Patch tests</dt><dd>We test laser and peel settings on a small area before a full session.</dd></div>
         <div><dt>Follow-up</dt><dd>Your clinician checks in after two weeks. Touch-ups for injectables are included in that window.</dd></div>
       </dl>
+      <p class="fine standards-note">Sample policies for a demo clinic.</p>
     </section>
 
     <!-- FAQ -->
     <section class="faq band" id="faq" aria-labelledby="faq-h">
-      <h2 id="faq-h">Questions people ask before booking</h2>
+      <h2 id="faq-h">Before you book</h2>
       <div class="faq-list">
         <details>
           <summary>Does it hurt?</summary>
@@ -307,14 +315,15 @@
         </div>
         <div class="field">
           <label for="f-contact">Email or phone</label>
-          <input id="f-contact" name="contact" autocomplete="email" required>
-          <p class="err" id="err-contact" hidden>Add an email or phone so we can reply.</p>
+          <input id="f-contact" name="contact" autocomplete="on" inputmode="email" required>
+          <p class="err" id="err-contact" hidden>Add a valid email or phone number so we can reply.</p>
         </div>
         <div class="field">
           <label for="f-treatment">Interested in</label>
           <select id="f-treatment" name="treatment">
             <option value="">Not sure yet</option>
           </select>
+          <p class="hint" id="prefill-hint" hidden></p>
         </div>
         <div class="field">
           <label for="f-clinician">Clinician</label>
@@ -378,7 +387,7 @@
   </main>
 
   <footer class="foot">
-    <p><strong>Vela Clinic</strong> is a fictional business made for a website demo. Names, credentials, prices, address and contact details are placeholders.</p>
+    <p><strong>Vela Clinic</strong> is a fictional business made for a website demo. Names, credentials, prices, policies, hours, address and contact details are placeholders.</p>
     <p>Photos from <a href="https://unsplash.com" rel="noopener">Unsplash</a>. Type: Instrument Sans (SIL Open Font License).</p>
     <p><a href="../">Back to the gallery</a></p>
   </footer>

@@ -67,7 +67,7 @@
       (state.concerns.size === 0 || t.concerns.some(c => state.concerns.has(c))));
     const by = {
       downtime: (a, b) => a.downtime - b.downtime || a.from - b.from,
-      price: (a, b) => a.visit - b.visit,
+      price: (a, b) => a.from - b.from,
       name: (a, b) => a.name.localeCompare(b.name),
     }[state.sort];
     list.sort(by);
@@ -96,7 +96,7 @@
     const n = list.length;
     $('#finder-count').textContent = n === TREATMENTS.length && state.concerns.size === 0 && state.area === 'all'
       ? `All ${n} treatments`
-      : `${n} treatment${n === 1 ? '' : 's'} match`;
+      : `${n} treatment${n === 1 ? ' matches' : 's match'}`;
     $('#finder-empty').hidden = n > 0;
   }
   renderFinder();
@@ -106,8 +106,16 @@
   for (const t of TREATMENTS) treatSelect.add(new Option(t.name, t.id));
   document.addEventListener('click', e => {
     const a = e.target.closest('[data-book]');
-    if (a) treatSelect.value = a.dataset.book;
+    if (!a) return;
+    e.preventDefault();
+    treatSelect.value = a.dataset.book;
+    $('#book').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    $('#f-name').focus({ preventScroll: true });
+    const hint = $('#prefill-hint');
+    hint.textContent = 'Added from the treatment finder.';
+    hint.hidden = false;
   });
+  treatSelect.addEventListener('change', () => { $('#prefill-hint').hidden = true; });
 
   /* ---------- Recovery timeline ---------- */
   // Each stage: [fromDay, name, text, makeup, exercise, sun]
@@ -122,7 +130,7 @@
       [0, 'Same day', 'Swelling and tenderness are normal, especially in lips. Cold compresses help.', 'Next day', 'After 48 hours', 'Avoid heat'],
       [2, 'Swelling eases', 'Most swelling is gone. Small bruises may remain and can be covered.', 'Yes', 'Light only', 'Avoid heat'],
       [5, 'Softening', 'The filler integrates and feels softer. Firm spots usually relax.', 'Yes', 'Yes', 'Normal SPF'],
-      [14, 'Final shape', 'This is the result to judge. We review it at your two-week check.', 'Yes', 'Yes', 'Normal SPF'],
+      [12, 'Final shape', 'This is the result to judge. We review it at your two-week check.', 'Yes', 'Yes', 'Normal SPF'],
     ]},
     micro: { label: 'Microneedling', stages: [
       [0, 'Same day', 'Skin looks pink to red, like a mild sunburn, and feels tight.', 'Not today', 'Not today', 'Stay out'],
@@ -165,6 +173,8 @@
     let j = null;
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % btns.length;
     if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i - 1 + btns.length) % btns.length;
+    if (e.key === 'Home') j = 0;
+    if (e.key === 'End') j = btns.length - 1;
     if (j === null) return;
     e.preventDefault();
     recKey = btns[j].dataset.key; syncPick(); btns[j].focus(); renderTrack(); renderRecovery();
@@ -179,9 +189,11 @@
     const { stages } = RECOVERY[recKey];
     const track = $('#stage-track');
     track.replaceChildren(...stages.map((s, i) => {
-      const end = i < stages.length - 1 ? stages[i + 1][0] : 15;
+      const end = i < stages.length - 1 ? stages[i + 1][0] : 14;
       const span = document.createElement('span');
-      span.style.flex = String(end - s[0]);
+      span.style.left = (s[0] / 14 * 100) + '%';
+      span.style.width = ((end - s[0]) / 14 * 100) + '%';
+      span.title = s[1];
       span.textContent = s[1];
       return span;
     }));
@@ -210,9 +222,16 @@
     signature: { name: 'Signature', monthly: 189, annual: 1890, credit: 189, off: { inject: .15, laser: .20, skin: .20 }, facials: 12 },
   };
   let billing = 'monthly';
-  $$('.billing-opt').forEach(b => b.addEventListener('click', () => {
+  const billBtns = $$('.billing-opt');
+  billBtns.forEach((b, i) => b.addEventListener('keydown', e => {
+    if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(e.key)) return;
+    e.preventDefault();
+    const n = billBtns[e.key === 'Home' ? 0 : e.key === 'End' ? 1 : (i + 1) % 2];
+    n.focus(); n.click();
+  }));
+  billBtns.forEach(b => b.addEventListener('click', () => {
     billing = b.dataset.billing;
-    $$('.billing-opt').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    billBtns.forEach(x => { x.setAttribute('aria-checked', String(x === b)); x.tabIndex = x === b ? 0 : -1; });
     $$('.plan-price .amount').forEach(el => {
       el.textContent = money(el.dataset[billing]);
       el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap');
@@ -238,7 +257,7 @@
     calcList.append(li);
   }
   calcList.addEventListener('click', e => {
-    const b = e.target.closest('[data-step]'); if (!b || b.disabled) return;
+    const b = e.target.closest('[data-step]'); if (!b || b.getAttribute('aria-disabled') === 'true') return;
     const id = b.dataset.id;
     counts[id] = Math.max(0, Math.min(12, counts[id] + Number(b.dataset.step)));
     renderCalc();
@@ -262,15 +281,15 @@
     for (const id of CALC) {
       base += counts[id] * TREATMENTS.find(x => x.id === id).visit;
       $('#n-' + id).textContent = counts[id];
-      $(`[data-id="${id}"][data-step="-1"]`).disabled = counts[id] === 0;
-      $(`[data-id="${id}"][data-step="1"]`).disabled = counts[id] === 12;
+      $(`[data-id="${id}"][data-step="-1"]`).setAttribute('aria-disabled', String(counts[id] === 0));
+      $(`[data-id="${id}"][data-step="1"]`).setAttribute('aria-disabled', String(counts[id] === 12));
     }
     const e = memberCost('essential'), s = memberCost('signature');
     const bestKey = e <= s ? 'essential' : 'signature';
     const best = Math.min(e, s);
-    $('#calc-base').textContent = money(base);
+    $('#calc-base').textContent = base === 0 ? '—' : money(base);
     $('#calc-plan').textContent = PLANS[bestKey].name;
-    $('#calc-member').textContent = money(best);
+    $('#calc-member').textContent = base === 0 ? '—' : money(best);
     const diff = base - best;
     $('#calc-verdict').textContent = base === 0
       ? 'Add a treatment to compare.'
@@ -296,7 +315,7 @@
     $('#pd-bio').textContent = p.bio;
     $('#pd-treats').textContent = p.treats;
     $('#pd-days').textContent = p.days;
-    $('#pd-first').textContent = p.first;
+    $('#pd-book-label').textContent = 'Book with ' + p.first;
     dlg.showModal();
   }));
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
@@ -312,8 +331,10 @@
 
   /* ---------- Booking form ---------- */
   const form = $('#book-form');
+  const validContact = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || v.replace(/\D/g, '').length >= 7;
   function check(input, errEl) {
-    const ok = input.value.trim().length > 1;
+    const v = input.value.trim();
+    const ok = input.id === 'f-contact' ? validContact(v) : v.length > 1;
     input.setAttribute('aria-invalid', String(!ok));
     if (!ok) input.setAttribute('aria-describedby', errEl.id); else input.removeAttribute('aria-describedby');
     errEl.hidden = ok;
@@ -329,7 +350,7 @@
     const days = $$('input[name=day]:checked', form).map(d => d.value);
     const who = $('#f-clinician').value;
     const parts = [`Thanks, ${name.value.trim().split(' ')[0]}.`,
-      `We'd contact you at ${contact.value.trim()} about ${t.value ? t.text.toLowerCase() : 'a general consultation'}`
+      `We'd contact you at ${contact.value.trim()} about ${t.value ? t.text : 'a general consultation'}`
       + (who ? ` with ${who}` : '')
       + (days.length ? `, on ${days.join(', ')}` : '') + '.'];
     $('#confirm-text').textContent = parts.join(' ');
@@ -344,8 +365,9 @@
   const fb = $('#float-book');
   const hero = $('#top'), book = $('#book');
   let heroVisible = true, bookVisible = false;
+  const busy = new Set();
   const updateFb = () => {
-    const show = !heroVisible && !bookVisible;
+    const show = !heroVisible && !bookVisible && busy.size === 0;
     fb.classList.toggle('show', show);
     fb.setAttribute('aria-hidden', String(!show));
     fb.tabIndex = show ? 0 : -1;
@@ -353,5 +375,10 @@
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([en]) => { heroVisible = en.isIntersecting; updateFb(); }, { threshold: 0.05 }).observe(hero);
     new IntersectionObserver(([en]) => { bookVisible = en.isIntersecting; updateFb(); }, { threshold: 0.05 }).observe(book);
+    const io = new IntersectionObserver(ents => {
+      for (const en of ents) en.isIntersecting ? busy.add(en.target) : busy.delete(en.target);
+      updateFb();
+    }, { rootMargin: '0px 0px -10% 0px' });
+    ['.recovery-tool', '.calc', '.finder-controls'].forEach(sel => io.observe($(sel)));
   }
 })();
