@@ -1,24 +1,30 @@
 // Revive Chiropractic concept: body map, care tabs, demo booking form.
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const lowerFirst = (t) => (/^[A-Z]{2}/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1));
   const img = (id, w) => `https://images.unsplash.com/photo-${id}?w=${w}&q=70&auto=format&fit=crop`;
 
-  /* ---------- Where it hurts ---------- */
+  /* ---------- Where it hurts (pick several) ---------- */
   // Conditions come from the clinic's own "Common Conditions" list.
   const SPOTS = {
-    head: { title: 'Head', list: 'Headaches, migraines', note: 'Tension that starts at the base of the skull, or headaches that come with a stiff neck.', concern: 'Headaches' },
-    jaw: { title: 'Jaw', list: 'TMJ and jaw pain', note: 'Clicking, tightness or soreness when you chew or open wide.', concern: 'TMJ and jaw pain' },
-    neck: { title: 'Neck', list: 'Neck pain, whiplash', note: 'Stiffness turning your head, or soreness after a car accident.', concern: 'Neck pain' },
-    'mid-back': { title: 'Mid back', list: 'Mid back pain', note: 'The ache between the shoulder blades that builds over a desk day.', concern: 'Mid back pain' },
-    'low-back': { title: 'Low back and leg', list: 'Low back pain, sciatica', note: 'Pain across the low back, or pain that travels down the back of a leg.', concern: 'Low back pain' },
-    elbow: { title: 'Elbow', list: 'Tennis elbow', note: 'Pain on the outside of the elbow when you grip, lift or twist.', concern: 'Tennis elbow' },
-    knee: { title: 'Knee', list: 'Knee pain', note: 'Pain going up stairs, squatting or after a run.', concern: 'Knee pain' },
-    foot: { title: 'Foot and heel', list: 'Plantar fasciitis', note: 'Sharp heel pain with your first steps in the morning.', concern: 'Plantar fasciitis' },
+    head: { title: 'Head', list: 'Headaches, migraines', note: 'Tension at the base of the skull, or headaches that come with a stiff neck.' },
+    jaw: { title: 'Jaw', list: 'TMJ and jaw pain', note: 'Clicking, tightness or soreness when you chew or open wide.' },
+    neck: { title: 'Neck', list: 'Neck pain, whiplash', note: 'Stiffness turning your head, or soreness after a car accident.' },
+    'mid-back': { title: 'Mid back', list: 'Mid back pain', note: 'The ache between the shoulder blades that builds over a desk day.' },
+    'low-back': { title: 'Low back and leg', list: 'Low back pain, sciatica', note: 'Pain across the low back, or pain that travels down a leg.' },
+    elbow: { title: 'Elbow', list: 'Tennis elbow', note: 'Pain on the outside of the elbow when you grip, lift or twist.' },
+    knee: { title: 'Knee', list: 'Knee pain', note: 'Pain going up stairs, squatting or after a run.' },
+    foot: { title: 'Foot and heel', list: 'Plantar fasciitis', note: 'Sharp heel pain with your first steps in the morning.' },
+    other: { title: 'Other or specific pain' },
   };
+  const ORDER = Object.keys(SPOTS);
 
   const answer = document.querySelector('.answer');
+  const picked = answer.querySelector('[data-field=picked]');
+  const empty = answer.querySelector('[data-field=empty]');
+  const bookThis = answer.querySelector('[data-field=book]');
   const buttons = [...document.querySelectorAll('.spots-list button')];
+  const otherWrap = document.getElementById('other-wrap');
+  const otherMap = document.getElementById('other-map');
   const dots = [...document.querySelectorAll('.figure .spots .dot')];
   // Invisible, larger tap targets behind each small dot.
   const hits = dots.map((d) => {
@@ -31,47 +37,91 @@
     d.before(hit);
     return hit;
   });
-  const concern = document.getElementById('concern');
-  let chosen = 'neck';
+  const chosen = new Set();
+  const status = document.querySelector('[data-field=status]');
+  let booked = false;
 
-  function pickSpot(key, fromUser = true) {
-    const s = SPOTS[key];
-    if (!s) return;
-    chosen = key;
-    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.spot === key)));
-    dots.forEach((d) => d.classList.toggle('is-on', d.dataset.spot === key));
-    answer.querySelector('[data-field=list]').textContent = s.list;
-    answer.querySelector('[data-field=note]').textContent = s.note;
-    answer.querySelector('[data-field=book]').textContent = `Book about ${lowerFirst(s.concern)}`;
-    if (fromUser && !reduce.matches) {
-      answer.classList.remove('swap');
-      void answer.offsetWidth;
-      answer.classList.add('swap');
-    }
+  function render() {
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(chosen.has(b.dataset.spot))));
+    dots.forEach((d) => d.classList.toggle('is-on', chosen.has(d.dataset.spot)));
+    otherWrap.hidden = !chosen.has('other');
+
+    const keys = ORDER.filter((k) => chosen.has(k));
+    empty.hidden = keys.length > 0;
+    bookThis.hidden = keys.length === 0;
+    bookThis.textContent = keys.length > 1 ? `Book about these ${keys.length}` : 'Book about this';
+
+    // Rebuild the list, animating only rows that are new.
+    const before = new Set([...picked.children].map((li) => li.dataset.spot));
+    picked.replaceChildren(...keys.map((k) => {
+      const s = SPOTS[k];
+      const li = document.createElement('li');
+      li.dataset.spot = k;
+      if (!before.has(k) && !reduce.matches) li.classList.add('enter');
+      const h = document.createElement('h3');
+      const p = document.createElement('p');
+      if (k === 'other') {
+        h.textContent = 'Other or specific pain';
+        p.textContent = otherMap.value.trim() || 'Describe it in the box above, or tell Dr. Tyler at your visit.';
+      } else {
+        h.textContent = s.list;
+        p.textContent = s.note;
+      }
+      li.append(h, p);
+      return li;
+    }));
   }
-  buttons.forEach((b) => b.addEventListener('click', () => pickSpot(b.dataset.spot)));
-  hits.forEach((d) => d.addEventListener('click', () => {
-    pickSpot(d.dataset.spot);
-    buttons.find((b) => b.dataset.spot === d.dataset.spot)?.focus({ preventScroll: true });
-    // On phones the answer sits below the figure; bring it into view.
-    const r = answer.getBoundingClientRect();
-    if (r.bottom > window.innerHeight) answer.scrollIntoView({ block: 'nearest', behavior: reduce.matches ? 'auto' : 'smooth' });
-  }));
-  pickSpot('neck', false);
 
-  // Carry the chosen area into the booking form.
-  const filled = document.querySelector('.filled');
-  answer.querySelector('[data-field=book]').addEventListener('click', (e) => {
-    e.preventDefault();
-    concern.value = SPOTS[chosen].concern;
-    concern.classList.add('is-filled');
-    filled.textContent = `Filled in from your pick: ${SPOTS[chosen].concern}`;
-    document.getElementById('book').scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth' });
-    concern.focus({ preventScroll: true });
+  function toggleSpot(key) {
+    const adding = !chosen.has(key);
+    if (adding) chosen.add(key); else chosen.delete(key);
+    render();
+    status.textContent = `${SPOTS[key].title} ${adding ? 'added' : 'removed'}. ${chosen.size} ${chosen.size === 1 ? 'area' : 'areas'} picked.`;
+    if (booked) syncForm(false);
+    if (key === 'other' && chosen.has('other')) otherMap.focus();
+  }
+
+  buttons.forEach((b) => b.addEventListener('click', () => toggleSpot(b.dataset.spot)));
+  hits.forEach((d) => d.addEventListener('click', () => {
+    toggleSpot(d.dataset.spot);
+    buttons.find((b) => b.dataset.spot === d.dataset.spot)?.focus({ preventScroll: true });
+    // On phones the answer sits below the figure; show it once, on the first pick only.
+    const r = answer.getBoundingClientRect();
+    if (chosen.size === 1 && r.top > window.innerHeight) answer.scrollIntoView({ block: 'nearest', behavior: reduce.matches ? 'auto' : 'smooth' });
+  }));
+  otherMap.addEventListener('input', () => {
+    const row = picked.querySelector('[data-spot=other] p');
+    if (row) row.textContent = otherMap.value.trim() || 'Describe it in the box above, or tell Dr. Tyler at your visit.';
+    if (booked && chosen.has('other')) otherInput.value = otherMap.value.trim();
   });
-  concern.addEventListener('change', () => {
-    concern.classList.toggle('is-filled', !!concern.value);
-    filled.textContent = '';
+  render();
+
+  // Carry the picks into the booking form.
+  const form = document.querySelector('.book-form');
+  const areaBoxes = [...form.querySelectorAll('[name=area]')];
+  const otherForm = form.querySelector('.other-form');
+  const otherInput = form.querySelector('[name=other]');
+  const filled = form.querySelector('.filled');
+  const syncOther = () => { otherForm.hidden = !form.querySelector('[name=area][value=other]').checked; };
+  areaBoxes.forEach((b) => b.addEventListener('change', () => { syncOther(); filled.textContent = ''; }));
+
+  // Once booked, the picker keeps the form in step.
+  function syncForm(announce) {
+    areaBoxes.forEach((b) => { b.checked = chosen.has(b.value); });
+    otherInput.value = chosen.has('other') ? otherMap.value.trim() : '';
+    syncOther();
+    const names = ORDER.filter((k) => chosen.has(k)).map((k) => (k === 'other' ? 'Other' : SPOTS[k].title));
+    const text = names.length ? `Filled in from your picks: ${names.join(', ')}` : '';
+    if (announce || filled.textContent) filled.textContent = text;
+  }
+
+  bookThis.addEventListener('click', (e) => {
+    e.preventDefault();
+    booked = true;
+    syncForm(true);
+    document.getElementById('book').scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth' });
+    const onlyEmptyOther = chosen.size === 1 && chosen.has('other') && !otherInput.value;
+    (onlyEmptyOther ? otherInput : areaBoxes.find((b) => b.checked) || areaBoxes[0]).focus({ preventScroll: true });
   });
 
   /* ---------- Care tabs ---------- */
@@ -210,7 +260,6 @@
   });
 
   /* ---------- Demo booking form ---------- */
-  const form = document.querySelector('.book-form');
   const done = document.querySelector('.done');
   const error = form.querySelector('.error');
 
@@ -236,10 +285,12 @@
     }
     error.hidden = true;
     const days = data.getAll('day');
-    const about = data.get('concern') ? lowerFirst(data.get('concern')) : 'a consultation';
+    const other = String(data.get('other') || '').trim();
+    const areas = data.getAll('area').map((a) => (a === 'other' ? (other ? `Other (“${other}”)` : 'Other (details at visit)') : SPOTS[a].title));
+    const aboutText = areas.length ? `Areas: ${areas.join(', ')}.` : 'General consultation.';
     const when = `${days.length ? days.join(', ') : 'any weekday'}, ${String(data.get('time')).toLowerCase()}`;
     done.querySelector('[data-field=summary]').textContent =
-      `${name}, we’d call ${phone} about ${about}. Best times: ${when}.`;
+      `${name}, we’d call ${phone}. ${aboutText} Best times: ${when}.`;
     form.hidden = true;
     done.hidden = false;
     done.focus();
