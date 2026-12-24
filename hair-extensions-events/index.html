@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Marlow Vale Hair · Extensions and event styling (demo)</title>
+  <meta name="description" content="Demo site for a fictional hair studio: hand-placed hair extensions and updos for weddings, proms and galas.">
+  <meta name="theme-color" content="#16100d">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="assets/font.css">
+  <link rel="stylesheet" href="assets/menu.css">
+  <link rel="stylesheet" href="assets/opening.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/fan.js" defer></script>
+  <script src="assets/menu.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <p class="demo-bar">Demo website for a fictional studio. Names, prices, reviews and contact details are placeholders. <a href="../">All demo sites</a></p>
+
+  <header class="topbar">
+    <a href="./" class="brand">Marlow Vale</a>
+    <nav class="menu" data-ts-menu aria-label="Main">
+      <a href="#lookbook">Lookbook</a>
+      <a href="#extensions">Extensions</a>
+      <a href="#events">Event menu</a>
+      <a href="#planner">Wedding planner</a>
+      <a href="#book" data-ts-keep>Book</a>
+    </nav>
+  </header>
+  <main id="main">
+    <!-- Opening -->
+    <section class="ts-sampler hero" aria-labelledby="hero-title">
+      <h1 class="title ts-title" id="hero-title">Extensions and updos that last until the last dance</h1>
+      <p class="context">Hand-placed length for every day. Pinned, braided and veiled styles for weddings, proms and galas.</p>
+      <taste-fan class="work">
+        <img src="https://images.unsplash.com/photo-1554519934-e32b1629d9ee?auto=format&fit=crop&w=760&h=1000&q=72" width="760" height="1000" alt="Long, glossy honey-blonde hair with soft curled ends, seen from behind">
+        <img src="https://images.unsplash.com/photo-1672788709547-6d7f239972c3?auto=format&fit=crop&w=760&h=1000&q=72" width="760" height="1000" alt="Copper hair twisted into a textured low updo">
+        <img src="https://images.unsplash.com/photo-1549236177-77e8271c34b6?auto=format&fit=crop&w=760&h=1000&q=72" width="760" height="1000" alt="Half-up bridal waves with a crystal hair vine down the back">
+        <img src="https://images.unsplash.com/photo-1623428455512-264b33ca8cec?auto=format&fit=crop&w=760&h=1000&q=72" width="760" height="1000" alt="Braided crown updo finished with a pearl and leaf hair comb">
+        <img src="https://images.unsplash.com/photo-1629326017926-9cad9c909196?auto=format&fit=crop&w=760&h=1000&q=72" width="760" height="1000" alt="Smooth bridal chignon with a crystal headpiece above a sheer veil" fetchpriority="high">
+      </taste-fan>
+      <div class="other" role="group" aria-label="Choose a look">
+        <button type="button">Hand-tied length</button>
+        <button type="button">Copper twist</button>
+        <button type="button">Half-up waves</button>
+        <button type="button">Braided crown</button>
+        <button type="button" aria-pressed="true">Veiled chignon</button>
+      </div>
+      <div class="action">
+        <a class="ts-button" href="#book">Book a free consult</a>
+        <p class="action-note">20 minutes, in studio or by video</p>
+      </div>
+    </section>
+
+    <!-- Lookbook -->
+    <section class="lookbook" id="lookbook" aria-labelledby="lookbook-title">
+      <div class="section-head">
+        <h2 class="ts-title" id="lookbook-title">The lookbook</h2>
+        <p>Recent work, sorted by the occasion it was made for. Swipe, scroll or use the arrows.</p>
+      </div>
+      <div class="lookbook-bar">
+        <div class="chips" role="group" aria-label="Filter looks by occasion">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">All <span class="count"></span></button>
+          <button type="button" class="chip" data-filter="bridal" aria-pressed="false">Bridal <span class="count"></span></button>
+          <button type="button" class="chip" data-filter="evening" aria-pressed="false">Prom &amp; gala <span class="count"></span></button>
+          <button type="button" class="chip" data-filter="length" aria-pressed="false">Extensions <span class="count"></span></button>
+        </div>
+        <div class="arrows">
+          <button type="button" class="arrow" data-dir="-1" aria-label="Previous looks" aria-controls="reel">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button type="button" class="arrow" data-dir="1" aria-label="Next looks" aria-controls="reel">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+      <ul class="reel" id="reel" tabindex="0" aria-label="Lookbook photos">
+        <li class="look" data-tags="bridal">
+          <figure>
+            <img loading="lazy" src="https://images.unsplash.com/photo-1523264114838-feca761983c4?auto=format&fit=crop&w=640&h=820&q=70" width="640" height="820" alt="Bride with loose waves under a white floral headdress">
+            <figcaption><strong>Flower crown waves</strong><span>Bridal · 75 min</span></figcaption>
+          </figure>
+        </li>
+        <li class="look" data-tags="length">
+          <figure>
+            <img loading="lazy" src="https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?auto=format&fit=crop&w=640&h=820&q=70" width="640" height="820" alt="Long, voluminous blonde curls against a pink wall">
+            <figcaption><strong>24″ volume curls</strong><span>Extensions · hand-tied weft</span></figcaption>
+          </figure>
+        </li>
+        <li class="look" data-tags="evening">
+          <figure>
+            <img loading="lazy" src="https://images.unsplash.com/photo-1560264641-1b5191cc63e2?auto=format&fit=crop&w=640&h=820&q=70" width="640" height="820" alt="Close-up of glossy, defined brunette curls">
+            <figcaption><strong>Glam curl set</strong><span>Gala · 60 min</span></figcaption>
+          </figure>
+        </li>
+        <li class="look" data-tags="length evening">
+          <figure>
+            <img loading="lazy" src="https://images.unsplash.com/photo-1785456283212-338f5bc44d50?auto=format&fit=crop&w=640&h=820&q=70" width="640" height="820" alt="Two guests with long, brushed-out beach waves">
+            <figcaption><strong>Brushed-out waves</strong><span>Extensions · 18″ tape-in</span></figcaption>
+          </figure>
+        </li>
+        <li class="look" data-tags="evening">
+          <figure>
+            <img loading="lazy" src="https://images.unsplash.com/photo-1555894855-3a55cd1e4339?auto=format&fit=crop&w=640&h=820&q=70" width="640" height="820" alt="Short pinned curls above a strapless beaded gown">
+            <figcaption><strong>Pinned curls</strong><span>Prom · 60 min</span></figcaption>
+          </figure>
+        </li>
+        <li class="look" data-tags="bridal">
+          <figure>
+            <img loading="lazy" src="https://images.unsplash.com/photo-1549236177-f9b0031756eb?auto=format&fit=crop&w=640&h=820&q=70" width="640" height="820" alt="Soft half-up bridal style with a long crystal vine">
+            <figcaption><strong>Half-up with vine</strong><span>Bridal · 90 min</span></figcaption>
+          </figure>
+        </li>
+        <li class="look" data-tags="length">
+          <figure>
+            <img loading="lazy" src="https://images.unsplash.com/photo-1776267034399-cda082a04350?auto=format&fit=crop&w=640&h=820&q=70" width="640" height="820" alt="Long brunette waves tied back with a cream satin bow">
+            <figcaption><strong>Bow and length</strong><span>Extensions · 20″ K-tip</span></figcaption>
+          </figure>
+        </li>
+        <li class="look" data-tags="evening">
+          <figure>
+            <img loading="lazy" src="https://images.unsplash.com/photo-1788497170789-f48408707b28?auto=format&fit=crop&w=640&h=820&q=70" width="640" height="820" alt="Low loose braid finished with a single white hibiscus">
+            <figcaption><strong>Hibiscus braid</strong><span>Gala · 45 min</span></figcaption>
+          </figure>
+        </li>
+        <li class="look" data-tags="bridal">
+          <figure>
+            <img loading="lazy" src="https://images.unsplash.com/photo-1586342805832-c0f10f33ac3d?auto=format&fit=crop&w=640&h=820&q=70" width="640" height="820" alt="Soft blonde low bun with a pearl cluster pin">
+            <figcaption><strong>Garden low bun</strong><span>Bridal · 90 min</span></figcaption>
+          </figure>
+        </li>
+        <li class="look" data-tags="evening length">
+          <figure>
+            <img loading="lazy" src="https://images.unsplash.com/photo-1614020863825-28a0bb7e3c3c?auto=format&fit=crop&w=640&h=820&q=70" width="640" height="820" alt="Auburn half-up knot over long curled lengths">
+            <figcaption><strong>Knotted half-up</strong><span>Prom · 50 min</span></figcaption>
+          </figure>
+        </li>
+      </ul>
+      <p class="reel-status" aria-live="polite"></p>
+    </section>
+
+    <!-- Extensions builder -->
+    <section class="builder" id="extensions" aria-labelledby="builder-title">
+      <div class="section-head">
+        <h2 class="ts-title" id="builder-title">Build your length</h2>
+        <p>Pick a method, a length and how full you want it. The estimate includes hair, color matching and the install.</p>
+      </div>
+
+      <div class="builder-grid">
+        <form class="builder-controls" id="builder-form" aria-label="Extension options">
+          <fieldset>
+            <legend>Method</legend>
+            <div class="methods">
+              <label class="method">
+                <input type="radio" name="method" value="tape" checked>
+                <span class="method-name">Tape-in</span>
+                <span class="method-note">Flat and light. Fast to install.</span>
+              </label>
+              <label class="method">
+                <input type="radio" name="method" value="ktip">
+                <span class="method-name">K-tip</span>
+                <span class="method-note">Strand by strand. Moves most naturally.</span>
+              </label>
+              <label class="method">
+                <input type="radio" name="method" value="weft">
+                <span class="method-name">Hand-tied weft</span>
+                <span class="method-note">Beaded rows. Most volume, no glue.</span>
+              </label>
+              <label class="method">
+                <input type="radio" name="method" value="clip">
+                <span class="method-name">Clip-in set</span>
+                <span class="method-note">Cut and matched to you. Wear for events only.</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Length <output class="length-out" for="length" id="length-out">20″</output></legend>
+            <input type="range" id="length" name="length" min="14" max="26" step="2" value="20" list="length-ticks" aria-describedby="length-help">
+            <datalist id="length-ticks">
+              <option value="14" label="14″"></option><option value="16"></option><option value="18"></option><option value="20" label="20″"></option><option value="22"></option><option value="24"></option><option value="26" label="26″"></option>
+            </datalist>
+            <div class="ticks" aria-hidden="true"><span>14″</span><span>18″</span><span>22″</span><span>26″</span></div>
+            <p class="help" id="length-help"></p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Fullness</legend>
+            <div class="seg">
+              <label><input type="radio" name="grams" value="75"><span>Blend<small>75 g</small></span></label>
+              <label><input type="radio" name="grams" value="125" checked><span>Fuller<small>125 g</small></span></label>
+              <label><input type="radio" name="grams" value="175"><span>Statement<small>175 g</small></span></label>
+            </div>
+          </fieldset>
+          <p class="mini-sum" aria-hidden="true"><span id="mini-price">$690</span><span id="mini-len">20″ · Tape-in</span></p>
+        </form>
+
+        <div class="builder-result">
+          <p class="sr-only" id="builder-live" aria-live="polite"></p>
+          <figure class="silhouette" aria-hidden="true">
+            <svg viewBox="0 0 240 400" class="sil-svg">
+              <defs>
+                <linearGradient id="hairfill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#5b3523"/>
+                  <stop offset=".5" stop-color="#9c5c35"/>
+                  <stop offset="1" stop-color="#e1b17d"/>
+                </linearGradient>
+              </defs>
+              <path class="body" d="M42 142 C42 126 72 120 108 118 L132 118 C168 120 198 126 198 142 L194 212 C188 262 178 296 176 326 C180 356 190 380 194 400 L46 400 C50 380 60 356 64 326 C62 296 52 262 46 212 Z"/>
+              <path class="body" d="M108 86 h24 v36 h-24 z"/>
+              <g class="guides">
+                <line x1="6" x2="30" y1="146" y2="146"/><text x="6" y="140">Shoulders</text>
+                <line x1="6" x2="30" y1="240" y2="240"/><text x="6" y="234">Mid-back</text>
+                <line x1="6" x2="30" y1="318" y2="318"/><text x="6" y="312">Waist</text>
+              </g>
+              <path class="hair" id="hair-path" fill="url(#hairfill)" d="M154 62 C166 96 174 124 176 156 L172 228 Q160 248 146 238 Q133 252 120 240 Q107 252 94 238 Q80 248 68 228 L64 156 C66 124 74 96 86 62 Z"/>
+              <circle class="head" cx="120" cy="62" r="34"/>
+              <g class="marker" id="marker"><line x1="58" x2="226" y1="0" y2="0"/></g>
+              <text class="marker-label" id="marker-label" x="226" y="-6" text-anchor="end">20″</text>
+            </svg>
+            <figcaption class="sil-cap">Where the ends land: <span id="land">mid-back</span></figcaption>
+          </figure>
+
+          <dl class="estimate">
+            <div class="estimate-main">
+              <dt>Estimated total</dt>
+              <dd><span class="price" id="price">$0</span></dd>
+            </div>
+            <div><dt>Time in the chair</dt><dd id="time">—</dd></div>
+            <div><dt>Move-up visits</dt><dd id="upkeep">—</dd></div>
+            <div><dt>Hair lasts</dt><dd id="life">—</dd></div>
+          </dl>
+          <p class="fine">Sample pricing for this demo. Your quote is confirmed at the consult after a strand test.</p>
+          <a class="btn" href="#book" id="builder-book">Book a consult with this plan</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Event menu -->
+    <section class="events" id="events" aria-labelledby="events-title">
+      <div class="events-photo">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1581674210501-c760093514e8?auto=format&fit=crop&w=1100&h=1300&q=72" width="1100" height="1300" alt="Stylist placing a crystal and pearl hair vine into a curled bridal style">
+      </div>
+      <div class="events-menu">
+        <h2 class="ts-title" id="events-title">Event menu</h2>
+        <p class="lede">Open an occasion to see what’s included. Prices are per person.</p>
+        <div class="accordion">
+          <details name="event" open>
+            <summary><span>Bridal</span><span class="from">from $285</span></summary>
+            <div class="panel">
+              <ul class="prices">
+                <li><span>Wedding-day style, in studio</span><span>$285</span></li>
+                <li><span>Trial run, 90 min</span><span>$145</span></li>
+                <li><span>Veil and accessory placement</span><span>included</span></li>
+                <li><span>Clip-in length for the day</span><span>+ $120</span></li>
+                <li><span>Stay-on touch-ups, per hour</span><span>$90</span></li>
+              </ul>
+              <p>Trials are booked 6 to 10 weeks out. Bring photos of your dress neckline and the veil, if you have it.</p>
+            </div>
+          </details>
+          <details name="event">
+            <summary><span>Bridal party</span><span class="from">from $110</span></summary>
+            <div class="panel">
+              <ul class="prices">
+                <li><span>Updo or half-up</span><span>$125</span></li>
+                <li><span>Blowout waves</span><span>$110</span></li>
+                <li><span>Junior bridesmaid, under 13</span><span>$70</span></li>
+                <li><span>Mother of the couple</span><span>$125</span></li>
+              </ul>
+              <p>Minimum of three styled guests for on-location days.</p>
+            </div>
+          </details>
+          <details name="event">
+            <summary><span>Prom and formals</span><span class="from">from $95</span></summary>
+            <div class="panel">
+              <ul class="prices">
+                <li><span>Updo, braids or pinned curls</span><span>$110</span></li>
+                <li><span>Hollywood waves</span><span>$95</span></li>
+                <li><span>Group of four or more</span><span>10% off each</span></li>
+              </ul>
+              <p>Prom Saturdays open 8 weeks ahead and book up quickly.</p>
+            </div>
+          </details>
+          <details name="event">
+            <summary><span>Gala and black tie</span><span class="from">from $135</span></summary>
+            <div class="panel">
+              <ul class="prices">
+                <li><span>Sculpted updo or sleek chignon</span><span>$150</span></li>
+                <li><span>Glam waves with volume</span><span>$135</span></li>
+                <li><span>Temporary clip-in fill</span><span>+ $60</span></li>
+              </ul>
+              <p>Late appointments until 7 pm for evening events.</p>
+            </div>
+          </details>
+          <details name="event">
+            <summary><span>Photo shoots</span><span class="from">from $180</span></summary>
+            <div class="panel">
+              <ul class="prices">
+                <li><span>Half-day on set, up to 3 looks</span><span>$420</span></li>
+                <li><span>Single look, in studio</span><span>$180</span></li>
+              </ul>
+              <p>Ask about engagement shoots that double as your wedding trial.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlight: how a look is built -->
+    <section class="build-steps" aria-labelledby="steps-title">
+      <div class="steps-media">
+        <figure>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1481068164146-e8beb686f4d2?auto=format&fit=crop&w=1200&h=1500&q=74" width="1200" height="1500" alt="Bride holding a loose copper side braid woven with baby’s breath">
+          <figcaption>Flower side braid, about 90 minutes start to finish</figcaption>
+        </figure>
+      </div>
+      <div class="steps-copy">
+        <h2 class="ts-title" id="steps-title">How we build a braid for a long day</h2>
+        <ol class="steps">
+          <li>
+            <h3>Prep the night before</h3>
+            <p>Wash, dry fully, skip the conditioner on the roots. Clean, slightly gritty hair grips pins far better than silky hair.</p>
+          </li>
+          <li>
+            <h3>Set the curl, 30 minutes</h3>
+            <p>Curl every section and let it cool pinned up. Cooled curls are what keep shape through dancing and humidity.</p>
+          </li>
+          <li>
+            <h3>Braid and pin, 45 minutes</h3>
+            <p>A loose side braid anchored by a hidden pin cross at the nape. Clip-in wefts add thickness inside the braid where needed.</p>
+          </li>
+          <li>
+            <h3>Flowers and test, 15 minutes</h3>
+            <p>Pull out face-framing pieces, tuck in fresh flowers, then a head-shake test. If anything moves, we pin it again.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Wedding morning planner -->
+    <section class="planner" id="planner" aria-labelledby="planner-title">
+      <div class="section-head">
+        <h2 class="ts-title" id="planner-title">Plan your wedding morning</h2>
+        <p>Tell us when everyone needs to be ready and who’s getting styled. We’ll work backwards to a start time.</p>
+      </div>
+      <div class="planner-grid">
+        <form class="planner-form" id="planner-form" aria-label="Wedding morning details">
+          <label class="field">
+            <span>Everyone ready by</span>
+            <input type="time" id="ready" value="13:30" step="900" required>
+          </label>
+          <div class="field">
+            <span id="party-label">Bridal party styles</span>
+            <div class="stepper" role="group" aria-labelledby="party-label">
+              <button type="button" data-step="-1" aria-label="One fewer">−</button>
+              <output id="party" aria-live="polite">4</output>
+              <button type="button" data-step="1" aria-label="One more">+</button>
+            </div>
+          </div>
+          <label class="check">
+            <input type="checkbox" id="second" >
+            <span>Add a second stylist</span>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="clipins" checked>
+            <span>Bride wears clip-in length</span>
+          </label>
+          <p class="mini-sum" aria-hidden="true">Start at&nbsp;<span id="mini-start">8:10 AM</span></p>
+        </form>
+        <div class="planner-out">
+          <p class="start">Start at <strong id="start-time">—</strong></p>
+          <p class="start-note" id="start-note"></p>
+          <ol class="timeline" id="timeline" aria-label="Morning schedule"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Care -->
+    <section class="care" aria-labelledby="care-title">
+      <figure class="care-photo">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1602549179763-ce6c9df961b7?auto=format&fit=crop&w=1000&h=700&q=72" width="1000" height="700" alt="Close-up of glossy brown hair resting on white fabric">
+      </figure>
+      <h2 class="ts-title" id="care-title">Living with extensions</h2>
+      <div class="care-cols">
+        <div>
+          <h3>What you do</h3>
+          <ul>
+            <li>Brush from the ends up, twice a day, with a loop brush.</li>
+            <li>Sleep with a loose braid or a silk scarf.</li>
+            <li>Wash two or three times a week, sulfate-free.</li>
+            <li>Keep heat under 180 °C near the bonds.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>What we provide</h3>
+          <ul>
+            <li>A loop brush and travel-size care kit at install.</li>
+            <li>A free check-in two weeks after your first install.</li>
+            <li>Move-ups that reuse your hair, so you only buy it once.</li>
+            <li>Gentle removal whenever you want them out.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="words" aria-labelledby="words-title">
+      <div class="words-head">
+        <h2 class="ts-title" id="words-title">Kind words</h2>
+        <p class="tag">Sample reviews written for this demo</p>
+      </div>
+      <div class="quotes" id="quotes">
+        <figure class="quote is-active">
+          <blockquote><p>My crown braid survived an outdoor ceremony, a thunderstorm and four hours of dancing. Not one pin moved.</p></blockquote>
+          <figcaption>Sample client · Bride, September</figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote><p>I’ve had tape-ins at three salons. This is the first time nobody could find where they start.</p></blockquote>
+          <figcaption>Sample client · 20″ tape-in</figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote><p>Six of us for prom, done in one morning and every style was different. My daughter still talks about it.</p></blockquote>
+          <figcaption>Sample client · Prom group of six</figcaption>
+        </figure>
+      </div>
+      <div class="dots" role="group" aria-label="Choose a review">
+        <button type="button" aria-label="Review 1" aria-pressed="true"></button>
+        <button type="button" aria-label="Review 2" aria-pressed="false"></button>
+        <button type="button" aria-label="Review 3" aria-pressed="false"></button>
+      </div>
+    </section>
+
+    <!-- Visit -->
+    <section class="visit" aria-labelledby="visit-title">
+      <h2 class="ts-title" id="visit-title">Studio or on location</h2>
+      <div class="visit-grid">
+        <div>
+          <h3>The studio</h3>
+          <p>100 Example Street, Suite 2<br>Your Town (placeholder address)</p>
+          <p>Tue–Sat, 9 am to 7 pm. Free parking behind the building, step-free entrance.</p>
+        </div>
+        <div>
+          <h3>We come to you</h3>
+          <p>For weddings and groups of three or more. Travel is free within 15 miles, then $1.50 per mile each way.</p>
+          <p>We bring lights, a chair and a steamer for veils.</p>
+        </div>
+        <div>
+          <h3>Holding your date</h3>
+          <p>A $150 deposit holds a wedding date and comes off your final bill. Moving the date is free with 60 days’ notice.</p>
+          <p>Call (555) 010-0142 or email hello@example.com.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 class="ts-title" id="faq-title">Questions</h2>
+      <div class="faq-list">
+        <details>
+          <summary>Will extensions damage my hair?</summary>
+          <p>Not when they’re sized to your hair and moved up on time. We do a strand test at the consult and won’t install if your hair can’t carry the weight.</p>
+        </details>
+        <details>
+          <summary>Can I wear extensions in an updo?</summary>
+          <p>Yes. Tape-ins and hand-tied wefts sit flat enough to pin over. Tell us at install and we’ll place the top row a little lower.</p>
+        </details>
+        <details>
+          <summary>How far ahead should I book for a wedding?</summary>
+          <p>Six to twelve months for spring and fall Saturdays. Book the trial six to ten weeks before the day.</p>
+        </details>
+        <details>
+          <summary>What if my hair is very short?</summary>
+          <p>We need about 3 inches to hide a bond. Below that, a clip-in topper or a pinned bun piece works well for events.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Booking -->
+    <section class="book" id="book" aria-labelledby="book-title">
+      <div class="book-photo">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=900&h=1200&q=72" width="900" height="1200" alt="Stylist curling long brunette hair with a curling iron">
+      </div>
+      <div class="book-form-wrap">
+        <h2 class="ts-title" id="book-title">Book a free consult</h2>
+        <p class="lede">We’ll reply within one working day to set a time.</p>
+        <form class="book-form" id="book-form" novalidate>
+          <div class="row">
+            <label class="field"><span>Name</span><input name="name" autocomplete="name" required aria-describedby="form-msg"></label>
+            <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required aria-describedby="form-msg"></label>
+          </div>
+          <div class="row">
+            <label class="field"><span>I’m interested in</span>
+              <select name="service" id="service">
+                <option>Extensions</option>
+                <option>Bridal</option>
+                <option>Bridal party</option>
+                <option>Prom or formal</option>
+                <option>Gala or black tie</option>
+                <option>Photo shoot</option>
+              </select>
+            </label>
+            <label class="field"><span>Event or install date</span><input name="date" type="date"></label>
+          </div>
+          <label class="field"><span>Anything we should know</span><textarea name="notes" id="notes" rows="3" placeholder="Hair length now, the look you want, how many people"></textarea></label>
+          <button class="btn btn-solid" type="submit">Send request</button>
+          <p class="form-msg" id="form-msg" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot-brand ts-title">Marlow Vale Hair</p>
+    <p>Demo site. Marlow Vale is a fictional business. The address, phone (555) 010-0142 and hello@example.com are placeholders.</p>
+    <p>Photos from <a href="https://unsplash.com" rel="noopener">Unsplash</a>, used under the Unsplash License. Fonts: Bricolage Grotesque and Public Sans (SIL OFL).</p>
+    <p><a href="../">← Back to all demo sites</a></p>
+  </footer>
+</body>
+</html>
