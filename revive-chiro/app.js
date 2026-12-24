@@ -164,7 +164,13 @@
 
     // Keyboard moves and reduced motion swap instantly; clicks get a short wipe.
     if (reduce.matches || focus) {
-      base.replaceWith(next);
+      // Keep the old photo until the new one has loaded.
+      photo.append(next);
+      if (next.complete && next.naturalWidth) base.remove();
+      else {
+        next.onload = () => { if (base.isConnected) base.remove(); };
+        next.onerror = () => next.remove();
+      }
       return;
     }
     copy.classList.remove('swap');
