@@ -28,13 +28,13 @@
       <a href="#book" data-ts-keep>Book</a>
     </nav>
     <h1 class="title">Lash sets, placed one by one</h1>
-    <p class="context">Classic, hybrid and volume extensions in a quiet one-chair studio. A full set takes about two hours, with fills every two to three weeks.</p>
+    <p class="context">Classic, hybrid and volume extensions in a quiet one-chair studio. A full set takes two to two and a half hours, with fills every two to three weeks.</p>
     <div class="work">
       <img src="https://images.unsplash.com/photo-1532170579297-281918c8ae72?w=1600&q=75&auto=format&fit=crop"
            srcset="https://images.unsplash.com/photo-1532170579297-281918c8ae72?w=800&q=70&auto=format&fit=crop 800w,
                    https://images.unsplash.com/photo-1532170579297-281918c8ae72?w=1400&q=72&auto=format&fit=crop 1400w,
                    https://images.unsplash.com/photo-1532170579297-281918c8ae72?w=2200&q=72&auto=format&fit=crop 2200w"
-           sizes="(max-width: 760px) 100vw, 58vw"
+           sizes="(max-width: 760px) 100vw, (max-width: 1100px) 90vw, 58vw"
            alt="A woman with long dark hair looks into the camera against a black background"
            fetchpriority="high">
     </div>
@@ -57,7 +57,7 @@
         <ol class="steps">
           <li><strong>Pads go under your lower lashes.</strong> They keep the top and bottom lashes apart while we work.</li>
           <li><strong>Each extension goes onto one natural lash.</strong> Never onto the skin, and never two natural lashes glued together.</li>
-          <li><strong>You open your eyes to a finished set.</strong> Most clients nap. No mascara needed afterwards.</li>
+          <li><strong>You open your eyes to a finished set.</strong> You can doze off if you like. No mascara needed afterwards.</li>
         </ol>
       </div>
     </section>
@@ -102,7 +102,7 @@
           <dl class="spec__list">
             <div><dt>Fibers per lash</dt><dd data-field="fibers">1</dd></div>
             <div><dt>Full set</dt><dd data-field="time">About 2 hours</dd></div>
-            <div><dt>Best for</dt><dd data-field="best">Everyday, no-makeup days</dd></div>
+            <div><dt>Best for</dt><dd data-field="best">Everyday, low-makeup days</dd></div>
             <div><dt>Full set price</dt><dd data-field="price">$140</dd></div>
           </dl>
           <a class="text-link" href="#book" data-book-style>Book a classic set</a>
@@ -142,10 +142,10 @@
         </fieldset>
 
         <div class="quiz__result" hidden aria-live="polite">
-          <p class="quiz__answer">Try <strong data-result-name>Hybrid</strong></p>
-          <p data-result-why></p>
+          <p class="quiz__answer" tabindex="-1">Try <strong data-result-name>Hybrid</strong></p>
+          <p data-result-why id="quiz-why"></p>
           <div class="quiz__actions">
-            <button type="button" class="ts-button" data-result-show>Compare it above</button>
+            <button type="button" class="ts-button" data-result-show aria-describedby="quiz-why">Compare it above</button>
             <button type="button" class="quiz__ghost" data-quiz-restart>Start over</button>
           </div>
         </div>
@@ -197,7 +197,8 @@
         </div>
       </div>
 
-      <ol class="schedule" id="schedule" aria-live="polite"></ol>
+      <p class="sr-only" id="schedule-status" role="status"></p>
+      <ol class="schedule" id="schedule"></ol>
       <p class="fills__note">Dates are a guide. Book each fill before the gap reaches four weeks.</p>
     </section>
 
@@ -205,7 +206,7 @@
     <section class="prices" id="prices" aria-labelledby="prices-title">
       <div class="prices__head">
         <h2 id="prices-title">Prices</h2>
-        <p>Sample prices for this demo. Fills apply when at least 40% of the set remains.</p>
+        <p>Sample prices and policies for this demo. Fills apply when at least 40% of the set remains.</p>
       </div>
       <div class="table-wrap" tabindex="0" role="region" aria-labelledby="prices-title">
         <table class="price-table">
@@ -218,7 +219,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Full set <small>about 2 hrs</small></th><td data-col="classic">$140</td><td data-col="hybrid">$165</td><td data-col="volume">$190</td></tr>
+            <tr><th scope="row">Full set <small>2 to 2½ hrs</small></th><td data-col="classic">$140</td><td data-col="hybrid">$165</td><td data-col="volume">$190</td></tr>
             <tr><th scope="row">2-week fill <small>about 1 hr</small></th><td data-col="classic">$60</td><td data-col="hybrid">$70</td><td data-col="volume">$80</td></tr>
             <tr><th scope="row">3-week fill <small>about 1 hr 15 min</small></th><td data-col="classic">$75</td><td data-col="hybrid">$85</td><td data-col="volume">$95</td></tr>
           </tbody>
@@ -261,13 +262,16 @@
       <figure class="artist__media reveal">
         <img src="https://images.unsplash.com/photo-1506863530036-1efeddceb993?w=1200&q=72&auto=format&fit=crop"
              srcset="https://images.unsplash.com/photo-1506863530036-1efeddceb993?w=700&q=70&auto=format&fit=crop 700w,
-                     https://images.unsplash.com/photo-1506863530036-1efeddceb993?w=1200&q=72&auto=format&fit=crop 1200w"
-             sizes="(max-width: 760px) 100vw, 45vw"
+                     https://images.unsplash.com/photo-1506863530036-1efeddceb993?w=1200&q=72&auto=format&fit=crop 1200w,
+                     https://images.unsplash.com/photo-1506863530036-1efeddceb993?w=2000&q=72&auto=format&fit=crop 2000w"
+             sizes="(max-width: 760px) 100vw, 50vw"
              alt="Black and white portrait of a woman with short curly hair" loading="lazy">
       </figure>
       <div class="artist__text">
         <h2 id="artist-title">One artist, one chair</h2>
+        <p class="artist__name"><strong>[Artist name]</strong></p>
         <p>You see the same person at every appointment, so your lash map stays the same from fill to fill.</p>
+        <p>[A few lines about the artist's training and approach go here.]</p>
         <p class="placeholder-note">Artist name, photo and bio are placeholders for this demo.</p>
       </div>
     </section>
@@ -279,8 +283,9 @@
         <div><dt>Address</dt><dd>000 Placeholder Ave, Suite 2<br>Your City</dd></div>
         <div><dt>Hours</dt><dd>Tue to Sat, 9 am to 7 pm</dd></div>
         <div><dt>Parking</dt><dd>Street parking out front. Ring the bell at the side door.</dd></div>
-        <div><dt>Running late</dt><dd>Text us. After 15 minutes we may need to switch you to a fill.</dd></div>
+        <div><dt>Running late</dt><dd>Text us. After 15 minutes we may need to shorten the service.</dd></div>
       </dl>
+      <p class="placeholder-note">Sample address, hours and policies for this demo.</p>
     </section>
 
     <!-- Book -->
@@ -288,6 +293,7 @@
       <div class="book__head">
         <h2 id="book-title">Request an appointment</h2>
         <p>Pick a style and a day. We reply with open times.</p>
+        <p class="placeholder-note">Open Tuesday to Saturday, 9 am to 7 pm (sample hours).</p>
       </div>
       <form class="book__form" id="book-form" novalidate>
         <div class="field">
@@ -308,22 +314,23 @@
         </div>
         <div class="field">
           <label for="b-date">Preferred day</label>
-          <input id="b-date" name="date" type="date" required>
+          <input id="b-date" name="date" type="date" required aria-describedby="b-date-hint book-error">
+          <span class="field__hint" id="b-date-hint">Tuesday to Saturday</span>
         </div>
         <div class="field">
           <label for="b-name">Your name</label>
-          <input id="b-name" name="name" type="text" autocomplete="name" required>
+          <input id="b-name" name="name" type="text" autocomplete="name" required aria-describedby="book-error">
         </div>
         <div class="field field--wide">
           <label for="b-contact">Phone or email</label>
-          <input id="b-contact" name="contact" type="text" autocomplete="email" required>
+          <input id="b-contact" name="contact" type="text" autocomplete="email" required aria-describedby="book-error">
         </div>
         <p class="book__total" aria-live="polite"><span data-total-label>Classic full set</span> <strong data-total>$140</strong></p>
-        <p class="book__error" role="alert" hidden></p>
+        <p class="book__error" id="book-error" role="alert" hidden></p>
         <button class="ts-button" type="submit">Send request</button>
       </form>
-      <div class="book__done" hidden tabindex="-1">
-        <h3>Request drafted</h3>
+      <div class="book__done" hidden tabindex="-1" role="group" aria-labelledby="done-title">
+        <h3 id="done-title">Request drafted</h3>
         <p data-done-summary></p>
         <p class="placeholder-note">This is a demo, so nothing was sent.</p>
         <button type="button" class="quiz__ghost" data-book-edit>Edit request</button>

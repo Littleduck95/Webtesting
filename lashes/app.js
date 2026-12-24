@@ -155,6 +155,7 @@
   $("[data-book-style]").addEventListener("click", () => {
     bookService.value = "full";
     updateTotal();
+    setTimeout(() => $("#b-date").focus({ preventScroll: true }), 0);
   });
 
   /* ---------- Quiz ---------- */
@@ -166,10 +167,11 @@
   const stepLabel = $("[data-q-step]", quiz);
   const progress = $(".quiz__progress", quiz);
   let step = 0;
+  let advancing = false;
   // Keyboard and screen reader users move on with Next once a question is answered.
   const next = document.createElement("button");
   next.type = "button";
-  next.className = "quiz__ghost";
+  next.className = "ts-button";
   next.textContent = "Next";
   next.disabled = true;
   nav.append(next);
@@ -182,6 +184,7 @@
 
   function showStep(n) {
     step = n;
+    advancing = false;
     qs.forEach((q, i) => (q.hidden = i !== n));
     result.hidden = true;
     progress.hidden = false;
@@ -201,10 +204,11 @@
     $("[data-result-why]", result).textContent = WHY[style];
     result.dataset.style = style;
     result.hidden = false;
-    $("[data-result-show]", result).focus({ preventScroll: true });
+    $(".quiz__answer", result).focus({ preventScroll: true });
   }
 
   function advance() {
+    advancing = false;
     if (step < qs.length - 1) {
       showStep(step + 1);
       $("input", qs[step]).focus({ preventScroll: true });
@@ -214,10 +218,12 @@
   qs.forEach((q) => {
     // Pointer picks move on; arrow keys only change the answer, Enter moves on.
     q.addEventListener("click", (e) => {
-      if (e.target.matches("input") && e.detail > 0) setTimeout(advance, reduceMotion ? 0 : 180);
+      if (!e.target.matches("input") || e.detail === 0 || q !== qs[step] || advancing) return;
+      advancing = true;
+      setTimeout(advance, reduceMotion ? 0 : 180);
     });
     q.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" && e.target.matches("input")) {
+      if (e.key === "Enter" && e.target.matches("input") && !advancing) {
         e.preventDefault();
         if (!e.target.checked) e.target.checked = true;
         advance();
@@ -225,7 +231,7 @@
     });
   });
   quiz.addEventListener("change", () => (next.disabled = !$("input:checked", qs[step])));
-  next.addEventListener("click", advance);
+  next.addEventListener("click", () => { if (!advancing) advance(); });
   back.addEventListener("click", () => showStep(Math.max(0, step - 1)));
   quiz.addEventListener("submit", (e) => e.preventDefault());
 
@@ -263,7 +269,8 @@
 
   function renderSchedule() {
     const every = Number($('input[name="every"]:checked').value);
-    const start = startInput.value ? fromISO(startInput.value) : today;
+    if (!startInput.value) startInput.value = toISO(today);
+    const start = fromISO(startInput.value);
     pin.style.setProperty("--at", String(every / 35));
     const items = [{ kind: "Full set", day: 0 }];
     for (let k = 1; every * k <= 91; k++) items.push({ kind: `Fill ${k}`, day: every * k });
@@ -277,6 +284,8 @@
         return li;
       })
     );
+    $("#schedule-status").textContent =
+      `Full set on ${fmt.format(start)}, then a fill every ${every / 7} weeks: ${items.slice(1).map(i => fmt.format(addDays(start, i.day))).join(", ")}.`;
   }
   startInput.addEventListener("change", renderSchedule);
   $$('input[name="every"]').forEach((r) => r.addEventListener("change", renderSchedule));
@@ -300,15 +309,25 @@
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    const missing = [];
-    [["#b-date", "a day"], ["#b-name", "your name"], ["#b-contact", "a phone or email"]].forEach(([sel, label]) => {
-      const el = $(sel);
-      const bad = !el.value.trim() || (sel === "#b-date" && el.value < el.min);
-      el.setAttribute("aria-invalid", String(bad));
-      if (bad) missing.push(label);
-    });
-    if (missing.length) {
-      err.textContent = `Add ${missing.join(", ").replace(/, ([^,]*)$/, " and $1")} to send the request.`;
+    const problems = [];
+    const mark = (el, msg) => {
+      el.setAttribute("aria-invalid", String(Boolean(msg)));
+      if (msg) problems.push(msg);
+    };
+    const dv = dateIn.value;
+    const dow = dv ? fromISO(dv).getDay() : -1;
+    mark(dateIn,
+      !dv ? "Pick a day." :
+      dv < dateIn.min ? "Pick today or a later day." :
+      dow === 0 || dow === 1 ? "The studio is open Tuesday to Saturday. Pick one of those days." : "");
+    const name = $("#b-name");
+    mark(name, name.value.trim() ? "" : "Add your name.");
+    const contact = $("#b-contact");
+    const cv = contact.value.trim();
+    const looksOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cv) || cv.replace(/\D/g, "").length >= 7;
+    mark(contact, !cv ? "Add a phone number or email." : looksOk ? "" : "Check the phone number or email.");
+    if (problems.length) {
+      err.textContent = problems.join(" ");
       err.hidden = false;
       $('[aria-invalid="true"]', form).focus();
       return;
