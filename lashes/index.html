@@ -34,7 +34,7 @@
            srcset="https://images.unsplash.com/photo-1532170579297-281918c8ae72?w=800&q=70&auto=format&fit=crop 800w,
                    https://images.unsplash.com/photo-1532170579297-281918c8ae72?w=1400&q=72&auto=format&fit=crop 1400w,
                    https://images.unsplash.com/photo-1532170579297-281918c8ae72?w=2200&q=72&auto=format&fit=crop 2200w"
-           sizes="(max-width: 760px) 100vw, (max-width: 1100px) 90vw, 58vw"
+           sizes="(max-width: 760px) 100vw, 58vw"
            alt="A woman with long dark hair looks into the camera against a black background"
            fetchpriority="high">
     </div>
@@ -141,7 +141,7 @@
           <label><input type="radio" name="q2" value="2"> Dark and fluffy</label>
         </fieldset>
 
-        <div class="quiz__result" hidden aria-live="polite">
+        <div class="quiz__result" hidden>
           <p class="quiz__answer" tabindex="-1">Try <strong data-result-name>Hybrid</strong></p>
           <p data-result-why id="quiz-why"></p>
           <div class="quiz__actions">
@@ -199,7 +199,7 @@
 
       <p class="sr-only" id="schedule-status" role="status"></p>
       <ol class="schedule" id="schedule"></ol>
-      <p class="fills__note">Dates are a guide. Book each fill before the gap reaches four weeks.</p>
+      <p class="fills__note">Dates are a guide. The studio is closed Sunday and Monday, so move a fill that lands there to the Saturday before. Book each fill before the gap reaches four weeks.</p>
     </section>
 
     <!-- Prices -->
@@ -323,7 +323,7 @@
         </div>
         <div class="field field--wide">
           <label for="b-contact">Phone or email</label>
-          <input id="b-contact" name="contact" type="text" autocomplete="email" required aria-describedby="book-error">
+          <input id="b-contact" name="contact" type="text" inputmode="text" required aria-describedby="book-error">
         </div>
         <p class="book__total" aria-live="polite"><span data-total-label>Classic full set</span> <strong data-total>$140</strong></p>
         <p class="book__error" id="book-error" role="alert" hidden></p>

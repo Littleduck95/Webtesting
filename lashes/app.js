@@ -324,7 +324,7 @@
     mark(name, name.value.trim() ? "" : "Add your name.");
     const contact = $("#b-contact");
     const cv = contact.value.trim();
-    const looksOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cv) || cv.replace(/\D/g, "").length >= 7;
+    const looksOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cv) || (/^[\d\s()+.-]+$/.test(cv) && cv.replace(/\D/g, "").length >= 7);
     mark(contact, !cv ? "Add a phone number or email." : looksOk ? "" : "Check the phone number or email.");
     if (problems.length) {
       err.textContent = problems.join(" ");
