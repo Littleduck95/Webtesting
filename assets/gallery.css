@@ -134,7 +134,7 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px;
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
-  object-position: top center;
+  object-position: left top;
   transition: transform 250ms var(--ease-out);
 }
 
@@ -207,6 +207,7 @@ h2 {
 .compare tbody th { font-weight: 600; inline-size: 24%; overflow-wrap: anywhere; }
 .compare td:last-child { padding-inline-end: 0; text-align: end; white-space: nowrap; }
 .compare td a { font-weight: 600; }
+.row-kind { display: block; font-weight: 400; color: var(--muted); font-size: .95rem; }
 .compare td[data-field] { color: var(--muted); }
 
 .notes p {
