@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vela Clinic · Medical aesthetics (demo)</title>
+  <meta name="description" content="Demo website for a fictional medical aesthetics clinic: injectables, laser and medical skin care planned by licensed clinicians.">
+  <meta name="theme-color" content="#f3f2ef">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="assets/font.css">
+  <link rel="stylesheet" href="assets/opening.css">
+  <link rel="stylesheet" href="assets/menu.css">
+  <link rel="stylesheet" href="assets/transition.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="assets/menu.js" defer></script>
+  <script src="assets/transition.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="ts-threshold opening" id="top">
+    <h1 class="title">Vela Clinic</h1>
+    <div class="work">
+      <img
+        src="https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=1400&q=75"
+        srcset="https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=700&q=70 700w,
+                https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=1400&q=75 1400w,
+                https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=2000&q=75 2000w"
+        sizes="(max-width: 900px) 100vw, 62vw"
+        width="2000" height="1333"
+        alt="A clinician in gloves examines a client's cheek during a skin treatment"
+        fetchpriority="high">
+    </div>
+    <p class="context">Injectables, laser and medical skin care, planned by licensed clinicians after a proper consultation.</p>
+    <div class="action">
+      <a class="ts-button" href="#book">Book a consultation</a>
+      <a class="quiet-link" href="#finder">Find a treatment</a>
+    </div>
+    <nav class="menu" data-ts-menu aria-label="Main">
+      <a href="#top" rel="home">Vela</a>
+      <a href="#finder">Treatments</a>
+      <a href="#recovery">Recovery</a>
+      <a href="#membership">Membership</a>
+      <a href="#team">Clinicians</a>
+      <a href="#faq">Questions</a>
+      <a href="#book" data-ts-keep>Book</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- Treatment finder -->
+    <section class="finder band" id="finder" aria-labelledby="finder-h">
+      <div class="finder-head">
+        <h2 id="finder-h">What would you like to change?</h2>
+        <p class="lede">Pick a concern, an area, or both. Each treatment shows its downtime and starting price, so you can compare before you book.</p>
+      </div>
+
+      <div class="finder-controls">
+        <fieldset class="chips" id="concerns">
+          <legend>Concern</legend>
+          <!-- filled by app.js -->
+        </fieldset>
+        <fieldset class="segmented" id="areas">
+          <legend>Area</legend>
+          <div class="seg-wrap">
+          <label><input type="radio" name="area" value="all" checked><span>Any</span></label>
+          <label><input type="radio" name="area" value="face"><span>Face</span></label>
+          <label><input type="radio" name="area" value="neck"><span>Neck &amp; chest</span></label>
+          <label><input type="radio" name="area" value="body"><span>Body</span></label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="finder-meta">
+        <p id="finder-count" aria-live="polite"></p>
+        <label class="sort">Sort by
+          <select id="finder-sort">
+            <option value="downtime">Least downtime</option>
+            <option value="price">Lowest price</option>
+            <option value="name">Name</option>
+          </select>
+        </label>
+      </div>
+
+      <ul class="results" id="results"></ul>
+      <p class="empty" id="finder-empty" hidden>No treatment matches that combination. Try another area, or <button type="button" class="link-btn" id="finder-reset">clear the filters</button>.</p>
+    </section>
+
+    <!-- Reframe: one detail, scroll-driven -->
+    <section class="detail" aria-labelledby="detail-h">
+      <div class="detail-copy">
+        <h2 id="detail-h">Medical-grade products, measured for your skin</h2>
+        <p>Strength, frequency and pairing are set by your clinician. You leave with a written plan, not a shopping bag.</p>
+      </div>
+      <div data-taste-shift="reframe" aria-hidden="true">
+        <div class="ts-scene">
+          <div class="ts-base">
+            <img
+              src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1600&q=75"
+              srcset="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=70 800w,
+                      https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1600&q=75 1600w"
+              sizes="(max-width: 760px) 100vw, 80vw"
+              width="1600" height="1067" alt="" loading="lazy">
+          </div>
+        </div>
+      </div>
+      <p class="sr-only">Photo: a dropper releasing a single drop of serum onto a fingertip.</p>
+    </section>
+
+    <!-- Recovery timeline -->
+    <section class="recovery band" id="recovery" aria-labelledby="recovery-h">
+      <div class="recovery-head">
+        <h2 id="recovery-h">What the days after look like</h2>
+        <p class="lede">Choose a treatment, then drag through the first two weeks. Typical recovery, not a promise. Your clinician will tell you what to expect for your skin.</p>
+      </div>
+
+      <div class="recovery-tool">
+        <div class="segmented" role="radiogroup" aria-label="Treatment" id="recovery-pick"></div>
+
+        <div class="timeline">
+          <label for="recovery-day" class="day-label">Day <output id="recovery-day-out" for="recovery-day">0</output></label>
+          <input type="range" id="recovery-day" min="0" max="14" step="1" value="0" aria-describedby="recovery-note">
+          <ol class="ticks" aria-hidden="true">
+            <li>0</li><li>2</li><li>4</li><li>6</li><li>8</li><li>10</li><li>12</li><li>14</li>
+          </ol>
+          <div class="stage-track" id="stage-track" aria-hidden="true"></div>
+        </div>
+
+        <div class="stage-card" aria-live="polite">
+          <p class="stage-name" id="stage-name"></p>
+          <p class="stage-text" id="stage-text"></p>
+          <dl class="stage-facts">
+            <div><dt>Makeup</dt><dd id="fact-makeup"></dd></div>
+            <div><dt>Exercise</dt><dd id="fact-exercise"></dd></div>
+            <div><dt>Sun</dt><dd id="fact-sun"></dd></div>
+          </dl>
+        </div>
+        <p class="note" id="recovery-note">Use the arrow keys to move one day at a time.</p>
+      </div>
+    </section>
+
+    <!-- Membership -->
+    <section class="membership band" id="membership" aria-labelledby="membership-h">
+      <div class="membership-head">
+        <h2 id="membership-h">Membership pays for itself after a few visits</h2>
+        <p class="lede">A monthly credit you can spend on any treatment, plus member pricing on everything else. Cancel after three months.</p>
+        <div class="billing" role="group" aria-label="Billing period">
+          <button type="button" class="billing-opt" aria-pressed="true" data-billing="monthly">Monthly</button>
+          <button type="button" class="billing-opt" aria-pressed="false" data-billing="annual">Annual <span class="save">2 months free</span></button>
+        </div>
+      </div>
+
+      <div class="plans">
+        <table class="plan-table">
+          <caption class="sr-only">Membership plans compared</caption>
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr-only">Feature</span></th>
+              <th scope="col" data-plan="essential">
+                <span class="plan-name">Essential</span>
+                <span class="plan-price"><span class="amount" data-monthly="99" data-annual="990">$99</span><span class="per" data-monthly="/month" data-annual="/year">/month</span></span>
+              </th>
+              <th scope="col" data-plan="signature" class="featured">
+                <span class="plan-name">Signature</span>
+                <span class="plan-price"><span class="amount" data-monthly="189" data-annual="1890">$189</span><span class="per" data-monthly="/month" data-annual="/year">/month</span></span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Treatment credit each month</th><td>$99</td><td>$189</td></tr>
+            <tr><th scope="row">Member price on injectables</th><td>10% off</td><td>15% off</td></tr>
+            <tr><th scope="row">Member price on laser and peels</th><td>10% off</td><td>20% off</td></tr>
+            <tr><th scope="row">Medical-grade facial</th><td>Every 3 months</td><td>Every month</td></tr>
+            <tr><th scope="row">Skin check with a clinician</th><td>Once a year</td><td>Twice a year</td></tr>
+            <tr><th scope="row">Unused credit</th><td>Rolls over 3 months</td><td>Rolls over 6 months</td></tr>
+          </tbody>
+        </table>
+
+        <div class="calc" aria-labelledby="calc-h">
+          <h3 id="calc-h">Estimate your year</h3>
+          <p class="calc-sub">Add what you'd book in twelve months.</p>
+          <ul class="calc-list" id="calc-list"></ul>
+          <div class="calc-out" aria-live="polite">
+            <div class="calc-row"><span>Without membership</span><strong id="calc-base">$0</strong></div>
+            <div class="calc-row"><span>With <span id="calc-plan">Signature</span></span><strong id="calc-member">$0</strong></div>
+            <p class="calc-verdict" id="calc-verdict"></p>
+          </div>
+          <p class="fine">Sample prices for a demo. Estimates include the plan fee and assume credit is used in full.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clinicians -->
+    <section class="team band" id="team" aria-labelledby="team-h">
+      <h2 id="team-h">Who treats you</h2>
+      <p class="lede">Every injection and laser treatment at Vela is done by a licensed physician, nurse practitioner or registered nurse. Names and credentials below are placeholders.</p>
+      <ul class="people">
+        <li class="person">
+          <button type="button" class="person-btn" data-person="0" aria-haspopup="dialog">
+            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&crop=faces&w=700&h=860&q=70" width="700" height="860" alt="" loading="lazy">
+            <span class="person-name">Dr. Lena Marsh</span>
+            <span class="person-role">Medical director · MD (placeholder)</span>
+            <span class="person-focus">Injectables, skin checks</span>
+          </button>
+        </li>
+        <li class="person">
+          <button type="button" class="person-btn" data-person="1" aria-haspopup="dialog">
+            <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&crop=faces&w=700&h=860&q=70" width="700" height="860" alt="" loading="lazy">
+            <span class="person-name">Nadia Ferro</span>
+            <span class="person-role">Nurse practitioner · NP (placeholder)</span>
+            <span class="person-focus">Filler, biostimulators</span>
+          </button>
+        </li>
+        <li class="person">
+          <button type="button" class="person-btn" data-person="2" aria-haspopup="dialog">
+            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&crop=faces&w=700&h=860&q=70" width="700" height="860" alt="" loading="lazy">
+            <span class="person-name">Samir Kale</span>
+            <span class="person-role">Laser specialist · RN (placeholder)</span>
+            <span class="person-focus">Laser, IPL, hair removal</span>
+          </button>
+        </li>
+      </ul>
+
+      <dialog class="person-dialog" id="person-dialog" aria-labelledby="pd-name">
+        <form method="dialog" class="pd-close-form"><button class="pd-close" aria-label="Close">Close</button></form>
+        <img id="pd-img" src="" alt="" width="700" height="860">
+        <div class="pd-body">
+          <h3 id="pd-name"></h3>
+          <p class="pd-role" id="pd-role"></p>
+          <p id="pd-bio"></p>
+          <dl class="pd-facts">
+            <div><dt>Treats</dt><dd id="pd-treats"></dd></div>
+            <div><dt>Available</dt><dd id="pd-days"></dd></div>
+          </dl>
+          <a class="ts-button pd-book" href="#book" id="pd-book">Book with <span id="pd-first"></span></a>
+        </div>
+      </dialog>
+    </section>
+
+    <!-- First visit -->
+    <section class="visit band" aria-labelledby="visit-h">
+      <div class="visit-photo">
+        <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=1200&q=72" width="1200" height="800" alt="A client lies back with eyes closed while a clinician applies treatment to her face" loading="lazy">
+      </div>
+      <div class="visit-copy">
+        <h2 id="visit-h">Your first visit takes 45 minutes</h2>
+        <ol class="steps">
+          <li><span class="when">First 10 min</span><span class="what">Health history and photos in a private room. We ask about medications, allergies and past treatments.</span></li>
+          <li><span class="when">Next 20 min</span><span class="what">Your clinician examines your skin and talks through two or three options, with cost and downtime for each.</span></li>
+          <li><span class="when">Last 15 min</span><span class="what">You get a written plan to take home. Treat the same day if it suits you, or think it over.</span></li>
+        </ol>
+        <p class="visit-fee">The $75 consultation fee is credited to your first treatment.</p>
+      </div>
+    </section>
+
+    <!-- Standards -->
+    <section class="standards band" aria-labelledby="standards-h">
+      <h2 id="standards-h">How we keep treatment safe</h2>
+      <dl class="standards-list">
+        <div><dt>Medical oversight</dt><dd>A physician reviews every new treatment plan before your first appointment.</dd></div>
+        <div><dt>Products traced</dt><dd>Injectables come straight from the manufacturer. Lot numbers go in your record.</dd></div>
+        <div><dt>Patch tests</dt><dd>We test laser and peel settings on a small area before a full session.</dd></div>
+        <div><dt>Follow-up</dt><dd>Your clinician checks in after two weeks. Touch-ups for injectables are included in that window.</dd></div>
+      </dl>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq band" id="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Questions people ask before booking</h2>
+      <div class="faq-list">
+        <details>
+          <summary>Does it hurt?</summary>
+          <p>Most people describe injections as a quick pinch. We use numbing cream for filler, microneedling and laser resurfacing, and many fillers also contain a local anaesthetic.</p>
+        </details>
+        <details>
+          <summary>How long do results last?</summary>
+          <p>Neuromodulators usually last three to four months, filler six to eighteen months depending on the product and area. Laser and microneedling results build over several sessions and last longer with sun protection.</p>
+        </details>
+        <details>
+          <summary>Can I get treatment while pregnant or breastfeeding?</summary>
+          <p>We don't offer injectables, peels or most laser treatments during pregnancy or breastfeeding. A medical-grade facial adjusted for pregnancy is available.</p>
+        </details>
+        <details>
+          <summary>What if I don't like the result?</summary>
+          <p>Tell us at your two-week check. Many results can be adjusted, and hyaluronic acid filler can be dissolved if needed.</p>
+        </details>
+        <details>
+          <summary>How do I cancel an appointment?</summary>
+          <p>Cancel or move it up to 24 hours ahead at no charge. Later cancellations carry a $50 fee, or one month's credit for members.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Booking -->
+    <section class="book band" id="book" aria-labelledby="book-h">
+      <div class="book-head">
+        <h2 id="book-h">Request a consultation</h2>
+        <p class="lede">Tell us what you're interested in. A coordinator replies within one business day to confirm a time.</p>
+      </div>
+      <form class="book-form" id="book-form" novalidate>
+        <div class="field">
+          <label for="f-name">Name</label>
+          <input id="f-name" name="name" autocomplete="name" required>
+          <p class="err" id="err-name" hidden>Please add your name.</p>
+        </div>
+        <div class="field">
+          <label for="f-contact">Email or phone</label>
+          <input id="f-contact" name="contact" autocomplete="email" required>
+          <p class="err" id="err-contact" hidden>Add an email or phone so we can reply.</p>
+        </div>
+        <div class="field">
+          <label for="f-treatment">Interested in</label>
+          <select id="f-treatment" name="treatment">
+            <option value="">Not sure yet</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-clinician">Clinician</label>
+          <select id="f-clinician" name="clinician">
+            <option value="">No preference</option>
+            <option>Dr. Lena Marsh</option>
+            <option>Nadia Ferro</option>
+            <option>Samir Kale</option>
+          </select>
+        </div>
+        <fieldset class="field days">
+          <legend>Days that suit you</legend>
+          <div class="day-chips">
+            <label><input type="checkbox" name="day" value="Tue"><span>Tue</span></label>
+            <label><input type="checkbox" name="day" value="Wed"><span>Wed</span></label>
+            <label><input type="checkbox" name="day" value="Thu"><span>Thu</span></label>
+            <label><input type="checkbox" name="day" value="Fri"><span>Fri</span></label>
+            <label><input type="checkbox" name="day" value="Sat"><span>Sat</span></label>
+          </div>
+        </fieldset>
+        <div class="field wide">
+          <label for="f-notes">Anything we should know? <span class="opt">Optional</span></label>
+          <textarea id="f-notes" name="notes" rows="3"></textarea>
+        </div>
+        <div class="submit-row wide">
+          <button class="ts-button" type="submit">Send request</button>
+          <p class="fine">Demo form. Nothing is sent.</p>
+        </div>
+        <div class="confirm wide" id="book-confirm" tabindex="-1" hidden>
+          <p class="confirm-title">Request ready</p>
+          <p id="confirm-text"></p>
+          <p class="fine">This is a demo site, so no request was sent.</p>
+        </div>
+      </form>
+    </section>
+
+    <!-- Location -->
+    <section class="where band" aria-labelledby="where-h">
+      <div class="where-photo">
+        <img src="https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&w=1400&q=72" width="1400" height="933" alt="A calm lounge with low chairs facing a planted courtyard" loading="lazy">
+      </div>
+      <div class="where-copy">
+        <h2 id="where-h">Visit the clinic</h2>
+        <address>
+          000 Example Street, Suite 2<br>
+          Anytown, ST 00000
+        </address>
+        <p><a href="tel:+15550100000">(555) 010-0000</a><br><a href="mailto:hello@vela.example">hello@vela.example</a></p>
+        <table class="hours">
+          <caption>Hours</caption>
+          <tbody>
+            <tr><th scope="row">Tue – Thu</th><td>9 am – 7 pm</td></tr>
+            <tr><th scope="row">Fri</th><td>9 am – 5 pm</td></tr>
+            <tr><th scope="row">Sat</th><td>10 am – 3 pm</td></tr>
+            <tr><th scope="row">Sun – Mon</th><td>Closed</td></tr>
+          </tbody>
+        </table>
+        <p class="park">Free parking behind the building. Step-free entrance.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p><strong>Vela Clinic</strong> is a fictional business made for a website demo. Names, credentials, prices, address and contact details are placeholders.</p>
+    <p>Photos from <a href="https://unsplash.com" rel="noopener">Unsplash</a>. Type: Instrument Sans (SIL Open Font License).</p>
+    <p><a href="../">Back to the gallery</a></p>
+  </footer>
+
+  <a class="float-book" href="#book" id="float-book" aria-hidden="true" tabindex="-1">Book a consultation</a>
+</body>
+</html>
