@@ -32,7 +32,7 @@
     <!-- Opening -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <h1 id="hero-title" class="hero-title">Unhurried facials, one person at a time.</h1>
+        <h1 id="hero-title" class="hero-title">Unhurried facials, one&nbsp;person at a&nbsp;time.</h1>
         <p class="hero-context">I'm Wren, and Loam is my one-room skin studio. Every appointment starts with a conversation and ends with a plan you can keep up at home.</p>
         <div class="hero-actions">
           <a class="ts-button" href="#book">Book a facial</a>
@@ -47,7 +47,7 @@
                   https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&amp;fit=crop&amp;w=1600&amp;q=75 1600w"
           sizes="(max-width: 760px) 100vw, 52vw"
           width="1100" height="1300" alt="An esthetician brushes a warm clay mask across a client's cheek" fetchpriority="high">
-        <figcaption>Clay mask, minute 40 of the Loam Facial.</figcaption>
+        <figcaption>Clay mask, minute 40</figcaption>
       </figure>
       <dl class="hero-facts">
         <div><dt>Facials from</dt><dd>$65</dd></div>
@@ -116,7 +116,7 @@
           <li class="walk-step" data-step="4" data-minute="50">
             <h3>The long massage</h3>
             <p>Fifteen minutes of face, neck and scalp. Slow pressure along the jaw and brow, where most of us hold tension without noticing.</p>
-            <p class="walk-why">Why: it is the part clients mention most, and it helps puffiness settle.</p>
+            <p class="walk-why">Why: it is the part clients mention most, and it can help puffiness settle.</p>
           </li>
           <li class="walk-step" data-step="5" data-minute="65">
             <h3>Finish and a written plan</h3>
@@ -155,11 +155,11 @@
           </div>
         </fieldset>
       </form>
-      <div class="routine-result" data-routine-result aria-live="polite">
+      <div class="routine-result" data-routine-result>
         <div class="rr-facial">
           <p class="rr-label">Facial I'd suggest</p>
-          <h3 data-rr-name>Brightening Enzyme Facial</h3>
-          <p class="rr-meta"><span data-rr-time>60 min</span> · <span data-rr-price>$120</span></p>
+          <div aria-live="polite" aria-atomic="true"><h3 data-rr-name>Brightening Enzyme Facial</h3>
+          <p class="rr-meta"><span data-rr-time>60 min</span> · <span data-rr-price>$120</span></p></div>
           <p data-rr-why>A fruit enzyme and a lactic acid step lift dull surface cells without scrubbing.</p>
           <a class="ts-button" href="#book" data-rr-book>Book this facial</a>
         </div>
@@ -268,7 +268,7 @@
           <h3>Add to any facial</h3>
           <ul class="addons">
             <li><span>LED light, 15 min</span><span>$25</span></li>
-            <li><span>Dermaplaning</span><span>$35</span></li>
+            <li><span>Dermaplaning add-on</span><span>$35</span></li>
             <li><span>Gua sha neck and jaw</span><span>$20</span></li>
             <li><span>Eye and lip mask</span><span>$15</span></li>
             <li><span>Brow shape and tint</span><span>$40</span></li>
@@ -340,7 +340,7 @@
       </div>
       <div class="words-controls">
         <button type="button" class="round" data-quote-prev aria-label="Previous review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <span data-quote-count>1 of 3</span>
+        <span data-quote-count aria-live="polite">1 of 3</span>
         <button type="button" class="round" data-quote-next aria-label="Next review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
     </section>
@@ -367,6 +367,7 @@
       <div class="book-head">
         <h2 id="book-title">Request an appointment</h2>
         <p>Tell me a little and I'll reply within a day with two or three times. Nothing is charged until we agree on a time.</p>
+        <p class="prefill-note" data-prefill-note role="status" hidden></p>
       </div>
       <form class="book-form" data-book-form novalidate>
         <div class="field">
@@ -376,8 +377,8 @@
         </div>
         <div class="field">
           <label for="f-contact">Email or phone</label>
-          <input id="f-contact" name="contact" autocomplete="email" required>
-          <p class="field-error" id="f-contact-err" hidden>I need a way to reply.</p>
+          <input id="f-contact" name="contact" inputmode="email" autocomplete="email" required>
+          <p class="field-error" id="f-contact-err" hidden>Add an email address or a phone number so I can reply.</p>
         </div>
         <div class="field">
           <label for="f-service">Treatment</label>
