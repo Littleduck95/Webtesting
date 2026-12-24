@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ten Tips Nail Studio · Gel sets and hand-painted nail art</title>
+  <meta name="description" content="A sample nail tech website: build your set, see the price live, browse the design gallery and request a booking.">
+  <meta name="theme-color" content="#ffe3ea">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="font.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="brand" href="#top" rel="home" aria-label="Ten Tips Nail Studio, back to top">Ten&nbsp;Tips</a>
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="#build">Build a set</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#menu">Prices</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="#book">Book</a>
+  </header>
+
+  <main id="main">
+    <!-- 1. Opening: name, offer, action, and the seam between bare nails and the set -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title" class="hero-title">
+          <span class="line">Gel sets and</span>
+          <span class="line">hand&#8209;painted</span>
+          <span class="line"><em class="pop">nail art</em></span>
+        </h1>
+        <p class="hero-lede">A one-chair studio for builder gel, soft-gel extensions and tiny paintings on ten fingertips. Pick your shape, length and finish below and you'll see the price before you book.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#build">Build your set</a>
+          <a class="link" href="#gallery">See recent sets</a>
+        </div>
+      </div>
+
+      <figure class="seam" aria-labelledby="seam-cap">
+        <div class="seam-stage" id="seam-stage">
+          <div class="seam-layer seam-before" aria-hidden="true">
+            <svg class="hand" viewBox="0 0 520 440" data-hand="bare"></svg>
+            <span class="seam-tag">Bare</span>
+          </div>
+          <div class="seam-layer seam-after" aria-hidden="true">
+            <svg class="hand" viewBox="0 0 520 440" data-hand="set"></svg>
+            <span class="seam-tag seam-tag-after">Your set</span>
+          </div>
+          <div class="seam-handle" aria-hidden="true"><span></span></div>
+          <label class="sr-only" for="seam-range">Compare bare nails with your set</label>
+          <input class="seam-range" id="seam-range" type="range" min="0" max="100" value="52" step="1" aria-valuetext="52% of the set showing">
+        </div>
+        <figcaption id="seam-cap" class="seam-cap">Drag to compare. The set on the right follows whatever you pick in <a href="#build">the builder</a>: <strong data-summary-short>Almond, medium, glossy, cherry</strong>.</figcaption>
+      </figure>
+    </section>
+
+    <div class="ribbon" aria-hidden="true">
+      <div class="ribbon-track">
+        <span>Builder gel</span><span>Soft-gel extensions</span><span>Chrome</span><span>Cat-eye</span><span>French, any colour</span><span>Hand-painted art</span><span>Gentle removal</span>
+        <span>Builder gel</span><span>Soft-gel extensions</span><span>Chrome</span><span>Cat-eye</span><span>French, any colour</span><span>Hand-painted art</span><span>Gentle removal</span>
+      </div>
+    </div>
+
+    <!-- 2. The tool: build your set -->
+    <section class="build" id="build" aria-labelledby="build-title">
+      <div class="build-head">
+        <h2 id="build-title" class="h2">Build your set</h2>
+        <p class="lede">Every choice changes the preview, the price and the time in the chair. When it looks right, send it straight to the booking form.</p>
+      </div>
+
+      <div class="build-grid">
+        <div class="build-preview">
+          <div class="preview-card" style="--swatch: var(--c-cherry)">
+            <svg class="hand hand-big" viewBox="0 0 520 440" data-hand="set" role="img" aria-labelledby="preview-desc"><title id="preview-desc">Preview of your set</title></svg>
+          </div>
+          <p class="preview-note">Illustration, not a photo. Colours on screen are close, not exact; we match from real swatches in the studio.</p>
+        </div>
+
+        <form class="builder" id="builder" aria-describedby="build-total">
+          <div class="field">
+            <label for="opt-shape">Shape</label>
+            <div class="select">
+              <select id="opt-shape" name="shape">
+                <option value="square" data-price="0">Square</option>
+                <option value="round" data-price="0">Round</option>
+                <option value="almond" data-price="5" selected>Almond (+$5)</option>
+                <option value="coffin" data-price="5">Coffin (+$5)</option>
+                <option value="stiletto" data-price="10">Stiletto (+$10)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="opt-length">Length</label>
+            <div class="select">
+              <select id="opt-length" name="length">
+                <option value="natural" data-price="55" data-mins="60">Natural, builder gel overlay ($55)</option>
+                <option value="short" data-price="65" data-mins="75">Short extension ($65)</option>
+                <option value="medium" data-price="75" data-mins="90" selected>Medium extension ($75)</option>
+                <option value="long" data-price="85" data-mins="105">Long extension ($85)</option>
+                <option value="xl" data-price="100" data-mins="120">Extra long ($100)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="opt-finish">Finish</label>
+            <div class="select">
+              <select id="opt-finish" name="finish">
+                <option value="gloss" data-price="0" selected>Glossy</option>
+                <option value="matte" data-price="5">Matte (+$5)</option>
+                <option value="chrome" data-price="15" data-mins="10">Chrome powder (+$15)</option>
+                <option value="cateye" data-price="15" data-mins="10">Cat-eye (+$15)</option>
+                <option value="glitter" data-price="10">Glitter (+$10)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="opt-art">Nail art</label>
+            <div class="select">
+              <select id="opt-art" name="art">
+                <option value="none" data-price="0" selected>None, just colour</option>
+                <option value="french" data-price="15" data-mins="15">French tips (+$15)</option>
+                <option value="dots" data-price="10" data-mins="10">Dots and minimal lines (+$10)</option>
+                <option value="accent" data-price="20" data-mins="20">Two hand-painted accents (+$20)</option>
+                <option value="full" data-price="40" data-mins="40">Full-set hand-painted (+$40)</option>
+              </select>
+            </div>
+          </div>
+
+          <fieldset class="field swatches">
+            <legend>Colour</legend>
+            <div class="swatch-row">
+              <label class="swatch" style="--sw: var(--c-cherry)"><input type="radio" name="colour" value="cherry" checked><span class="dot"></span><span class="sw-name">Cherry</span></label>
+              <label class="swatch" style="--sw: var(--c-bubble)"><input type="radio" name="colour" value="bubble"><span class="dot"></span><span class="sw-name">Bubblegum</span></label>
+              <label class="swatch" style="--sw: var(--c-butter)"><input type="radio" name="colour" value="butter"><span class="dot"></span><span class="sw-name">Butter</span></label>
+              <label class="swatch" style="--sw: var(--c-milk)"><input type="radio" name="colour" value="milk"><span class="dot"></span><span class="sw-name">Milky nude</span></label>
+              <label class="swatch" style="--sw: var(--c-sage)"><input type="radio" name="colour" value="sage"><span class="dot"></span><span class="sw-name">Sage</span></label>
+              <label class="swatch" style="--sw: var(--c-ink)"><input type="radio" name="colour" value="ink"><span class="dot"></span><span class="sw-name">Ink</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field addons">
+            <legend>Add-ons</legend>
+            <label class="check"><input type="checkbox" name="removal" data-price="20" data-mins="30"> Soak-off of another salon's product (+$20)</label>
+            <label class="check"><input type="checkbox" name="repair" data-price="5" data-mins="10"> Repair one broken nail (+$5)</label>
+          </fieldset>
+
+          <div class="total" id="build-total">
+            <div class="total-row">
+              <span class="total-label">Estimated total</span>
+              <span class="total-price"><span class="cur">$</span><span id="price">80</span></span>
+            </div>
+            <p class="total-meta"><span id="mins">About 1 hr 30 min</span> in the chair. Final price is confirmed at your appointment.</p>
+          </div>
+
+          <p class="sr-only" id="price-live" aria-live="polite"></p>
+
+          <div class="builder-actions">
+            <button class="btn" type="button" id="send-to-book">Book this set</button>
+            <button class="link link-btn" type="reset" id="reset-build">Start over</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. Gallery: masonry with filters and a lightbox -->
+    <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="gallery-head">
+        <h2 id="gallery-title" class="h2">Recent sets</h2>
+        <div class="chips" role="group" aria-label="Filter the gallery">
+          <button type="button" class="chip" aria-pressed="true" data-filter="all">All</button>
+          <button type="button" class="chip" aria-pressed="false" data-filter="art">Art</button>
+          <button type="button" class="chip" aria-pressed="false" data-filter="minimal">Minimal</button>
+          <button type="button" class="chip" aria-pressed="false" data-filter="bold">Bold colour</button>
+          <button type="button" class="chip" aria-pressed="false" data-filter="sparkle">Sparkle</button>
+        </div>
+      </div>
+      <p class="gallery-note">Sample photos from Unsplash, standing in for the studio's own work.</p>
+
+      <ul class="masonry" id="masonry">
+        <li class="tile" data-tags="art bold"><button type="button" class="tile-btn" data-full="https://images.unsplash.com/photo-1571290274554-6a2eaa771e5f?w=1400&q=80&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1571290274554-6a2eaa771e5f?w=700&q=70&auto=format&fit=crop" width="700" height="1050" loading="lazy" alt="Short nails painted with multicoloured abstract shapes in orange, yellow and blue"><span class="tile-cap">Colour block abstract</span></button></li>
+        <li class="tile" data-tags="minimal"><button type="button" class="tile-btn" data-full="https://images.unsplash.com/photo-1610992015732-2449b76344bc?w=1400&q=80&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?w=700&q=70&auto=format&fit=crop" width="700" height="394" loading="lazy" alt="Hands resting on a fluffy rug with soft nude manicured nails"><span class="tile-cap">Soft nude overlay</span></button></li>
+        <li class="tile" data-tags="bold art"><button type="button" class="tile-btn" data-full="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=1400&q=80&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=700&q=70&auto=format&fit=crop" width="700" height="1050" loading="lazy" alt="Hand in a grey sweater with glossy black and tortoiseshell nails"><span class="tile-cap">Black and tortoiseshell</span></button></li>
+        <li class="tile" data-tags="bold art"><button type="button" class="tile-btn" data-full="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=1400&q=80&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=700&q=70&auto=format&fit=crop" width="700" height="467" loading="lazy" alt="Long red almond nails with the word love hand-lettered across two fingers"><span class="tile-cap">Hand-lettered red almond</span></button></li>
+        <li class="tile" data-tags="sparkle minimal"><button type="button" class="tile-btn" data-full="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?w=1400&q=80&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?w=700&q=70&auto=format&fit=crop" width="700" height="700" loading="lazy" alt="Lilac, white and silver glitter nails against a knit blanket"><span class="tile-cap">Lilac with a glitter accent</span></button></li>
+        <li class="tile" data-tags="bold minimal"><button type="button" class="tile-btn" data-full="https://images.unsplash.com/photo-1604902396830-aca29e19b067?w=1400&q=80&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1604902396830-aca29e19b067?w=700&q=70&auto=format&fit=crop" width="700" height="1050" loading="lazy" alt="Mauve pink nails on two hands against a bright pink background"><span class="tile-cap">Mauve on pink</span></button></li>
+        <li class="tile" data-tags="sparkle minimal"><button type="button" class="tile-btn" data-full="https://images.unsplash.com/photo-1587729927069-ef3b7a5ab9b4?w=1400&q=80&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1587729927069-ef3b7a5ab9b4?w=700&q=70&auto=format&fit=crop" width="700" height="1048" loading="lazy" alt="Soft nude nails with a jewelled accent on the ring finger"><span class="tile-cap">Nude with a jewelled accent</span></button></li>
+        <li class="tile" data-tags="bold"><button type="button" class="tile-btn" data-full="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=1400&q=80&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=700&q=70&auto=format&fit=crop" width="700" height="467" loading="lazy" alt="Hands painting nails hot pink on a white marble surface"><span class="tile-cap">Hot pink, fresh coat</span></button></li>
+      </ul>
+      <p class="gallery-empty" id="gallery-empty" hidden>No sets with that tag yet.</p>
+      <p class="sr-only" id="gallery-count" aria-live="polite"></p>
+    </section>
+
+    <!-- 4. Price menu -->
+    <section class="menu" id="menu" aria-labelledby="menu-title">
+      <h2 id="menu-title" class="h2">The price list</h2>
+      <p class="lede">Prices include cuticle prep, shaping and a cuticle oil finish. Art and add-ons are on top.</p>
+      <div class="menu-cols">
+        <dl class="price-list">
+          <div class="pl-row"><dt>Gel polish, natural nails</dt><dd>$45 <span>45 min</span></dd></div>
+          <div class="pl-row"><dt>Builder gel overlay</dt><dd>$55 <span>60 min</span></dd></div>
+          <div class="pl-row"><dt>Builder gel refill, up to 4 weeks</dt><dd>$50 <span>60 min</span></dd></div>
+          <div class="pl-row"><dt>Soft-gel extensions, short to medium</dt><dd>$65–75 <span>75–90 min</span></dd></div>
+          <div class="pl-row"><dt>Soft-gel extensions, long and extra long</dt><dd>$85–100 <span>105–120 min</span></dd></div>
+        </dl>
+        <dl class="price-list">
+          <div class="pl-row"><dt>Removal only, our work</dt><dd>$10 <span>20 min</span></dd></div>
+          <div class="pl-row"><dt>Removal only, another salon's</dt><dd>$20 <span>30 min</span></dd></div>
+          <div class="pl-row"><dt>Gel pedicure</dt><dd>$60 <span>60 min</span></dd></div>
+          <div class="pl-row"><dt>Single nail repair</dt><dd>$5 <span>10 min</span></dd></div>
+          <div class="pl-row"><dt>Nail art, per accent nail</dt><dd>from $5 <span>10 min</span></dd></div>
+          <div class="pl-row"><dt>Full-set custom art</dt><dd>from $40 <span>40 min +</span></dd></div>
+        </dl>
+      </div>
+      <p class="menu-note">Sample prices for a fictional studio.</p>
+    </section>
+
+    <!-- 5. In the chair: one photo edge to edge with the steps -->
+    <section class="chair" aria-labelledby="chair-title">
+      <div class="chair-photo">
+        <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?w=1800&q=75&auto=format&fit=crop" width="1800" height="1200" loading="lazy" alt="A nail technician applying gel to a client's nails at a studio desk with a curing lamp">
+      </div>
+      <div class="chair-copy">
+        <h2 id="chair-title" class="h2">What happens in the chair</h2>
+        <ol class="steps">
+          <li><strong>Look and talk.</strong> We check your nails, agree on shape and length, and pick colours from real swatches.</li>
+          <li><strong>Prep.</strong> Gentle cuticle work, a light buff and a dehydrator. No drilling on the nail plate.</li>
+          <li><strong>Build.</strong> Builder gel or soft-gel tips, shaped to the length you chose, cured under the lamp.</li>
+          <li><strong>Colour and art.</strong> Polish, chrome or painting, finished with a top coat and cuticle oil.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. Limits -->
+    <section class="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title" class="h2">When we'll suggest something else</h2>
+      <div class="limits-grid">
+        <p>If a nail is lifting, infected or very thin, we won't cover it with product. We'll shape it short, leave it bare and book you again once it has grown out.</p>
+        <p>Extra long stilettos on very short natural nails tend to snap. If that's your starting point, we'll go one length shorter first and build up over two visits.</p>
+      </div>
+    </section>
+
+    <!-- 7. Scope: included vs bring -->
+    <section class="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title" class="h2">Before you come</h2>
+      <div class="scope-cols">
+        <div class="scope-col">
+          <h3>Included</h3>
+          <ul>
+            <li>Shaping and cuticle prep</li>
+            <li>Every colour on the wall</li>
+            <li>A cuticle oil pen to take home</li>
+            <li>A free fix within 5 days if a nail lifts</li>
+          </ul>
+        </div>
+        <div class="scope-col">
+          <h3>Bring or send ahead</h3>
+          <ul>
+            <li>Inspiration photos, if you have them</li>
+            <li>A note if you've had gel from another salon</li>
+            <li>Bare nails, or let us know so we add removal time</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Reviews carousel -->
+    <section class="reviews" aria-labelledby="reviews-title">
+      <div class="reviews-head">
+        <h2 id="reviews-title" class="h2">Kind words</h2>
+        <p class="reviews-note">Placeholder reviews for this sample site.</p>
+        <div class="reviews-nav">
+          <button type="button" class="round-btn" id="rev-prev" aria-label="Previous review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" class="round-btn" id="rev-next" aria-label="Next review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <ul class="rev-track" id="rev-track" tabindex="0" aria-label="Reviews, scroll sideways">
+        <li class="rev" style="--tint: var(--c-bubble)"><blockquote><p>“Four weeks and not a single chip. The almond shape is exactly what I showed her.”</p></blockquote><span class="rev-by">Sample client A · Builder gel</span></li>
+        <li class="rev" style="--tint: var(--c-butter)"><blockquote><p>“She painted my dog on my ring finger. Tiny, perfect, very him.”</p></blockquote><span class="rev-by">Sample client B · Accent art</span></li>
+        <li class="rev" style="--tint: var(--c-sage)"><blockquote><p>“I came in with damaged nails from somewhere else and she talked me out of extensions. Glad she did.”</p></blockquote><span class="rev-by">Sample client C · Overlay</span></li>
+        <li class="rev" style="--tint: var(--c-milk)"><blockquote><p>“The chrome looks like liquid. Everyone at work asked.”</p></blockquote><span class="rev-by">Sample client D · Chrome</span></li>
+        <li class="rev" style="--tint: var(--c-bubble)"><blockquote><p>“She told me the price before she picked up a file. No surprises.”</p></blockquote><span class="rev-by">Sample client E · Extensions</span></li>
+      </ul>
+    </section>
+
+    <!-- 9. FAQ -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="h2">Questions</h2>
+      <div class="faq-list">
+        <details>
+          <summary>How long does a set last?</summary>
+          <p>Builder gel and soft-gel usually look good for three to four weeks. After that the regrowth shows and the balance shifts, so book a refill or removal.</p>
+        </details>
+        <details>
+          <summary>Will gel damage my nails?</summary>
+          <p>The damage usually comes from peeling or drilling it off. We soak or file down the colour layer only and never pry. If you need to take it off at home, ask us how.</p>
+        </details>
+        <details>
+          <summary>Can I bring a photo from Pinterest?</summary>
+          <p>Please do. Send it with your booking request so we can tell you the price and time before you arrive. We'll adapt it rather than copy another artist's work line for line.</p>
+        </details>
+        <details>
+          <summary>What if I need to cancel?</summary>
+          <p>Let us know 24 hours ahead and there's no charge. Later than that, the deposit covers the empty chair.</p>
+        </details>
+        <details>
+          <summary>Do you do acrylic?</summary>
+          <p>No. The studio works only with builder gel and soft-gel extensions. We can soak off acrylic from another salon before your set.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- 10. Booking brief -->
+    <section class="book" id="book" aria-labelledby="book-title">
+      <div class="book-inner">
+        <h2 id="book-title" class="h2">Request a booking</h2>
+        <p class="lede">Tell us what you'd like and when you're free. We'll reply with a time and a $20 deposit link.</p>
+
+        <form class="book-form" id="book-form" novalidate>
+          <div class="book-set" id="book-set" hidden>
+            <span class="book-set-label">Your set</span>
+            <p id="book-set-text"></p>
+            <button type="button" class="link link-btn" id="book-set-clear">Remove</button>
+          </div>
+
+          <div class="bf-grid">
+            <div class="field">
+              <label for="bf-name">Name</label>
+              <input id="bf-name" name="name" type="text" autocomplete="name" required>
+              <p class="err" id="bf-name-err" hidden>Add your name so we know who to reply to.</p>
+            </div>
+            <div class="field">
+              <label for="bf-contact">Phone or email</label>
+              <input id="bf-contact" name="contact" type="text" inputmode="email" required>
+              <p class="err" id="bf-contact-err" hidden>Add a phone number or email address.</p>
+            </div>
+            <div class="field">
+              <label for="bf-day">Preferred day</label>
+              <div class="select">
+                <select id="bf-day" name="day">
+                  <option>Any day</option>
+                  <option>Tuesday</option>
+                  <option>Wednesday</option>
+                  <option>Thursday</option>
+                  <option>Friday</option>
+                  <option>Saturday</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="bf-time">Time of day</label>
+              <div class="select">
+                <select id="bf-time" name="time">
+                  <option>Morning</option>
+                  <option>Afternoon</option>
+                  <option>Evening (Tue–Fri)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field field-wide">
+              <label for="bf-notes">Anything else <span class="opt">(optional)</span></label>
+              <textarea id="bf-notes" name="notes" rows="3" placeholder="Inspiration links, current nails, allergies"></textarea>
+            </div>
+          </div>
+
+          <div class="book-actions">
+            <button class="btn" type="submit">Send request</button>
+            <p class="book-terms">This is a sample site. Nothing is sent; you'll see your request as it would arrive.</p>
+          </div>
+          <div class="book-result" id="book-result" role="status" hidden></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 11. Contact -->
+  <footer class="foot" aria-labelledby="foot-title">
+    <div class="foot-big">
+      <h2 id="foot-title" class="foot-title">Ten Tips Nail Studio</h2>
+      <a class="btn btn-light" href="#book">Request a booking</a>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <h3>Find us</h3>
+        <p>123 Sample Street, Suite 4<br>Anytown, USA</p>
+      </div>
+      <div>
+        <h3>Hours</h3>
+        <p>Tue–Fri 10am–7pm<br>Sat 9am–3pm</p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p><a href="tel:+15550100123">(555) 010-0123</a><br><a href="mailto:hello@example.com">hello@example.com</a></p>
+      </div>
+    </div>
+    <p class="foot-fine">A fictional business made as a design sample. Photos from <a href="https://unsplash.com/s/photos/nail-art" rel="noopener">Unsplash</a>. Typeface Figtree, SIL Open Font License.</p>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Gallery photo">
+    <div class="lb-inner">
+      <img id="lb-img" alt="">
+      <p class="lb-cap" id="lb-cap" aria-live="polite"></p>
+      <button type="button" class="round-btn lb-close" id="lb-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button type="button" class="round-btn lb-prev" id="lb-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="round-btn lb-next" id="lb-next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>
