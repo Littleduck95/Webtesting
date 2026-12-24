@@ -31,13 +31,11 @@
     <h1 class="title" id="top">Chiropractic care in Edwardsville</h1>
     <div class="work">
       <img
-        src="https://images.unsplash.com/photo-1768507423533-b87b62769758?w=1400&q=72&auto=format&fit=crop"
-        srcset="https://images.unsplash.com/photo-1768507423533-b87b62769758?w=800&q=72&auto=format&fit=crop 800w,
-                https://images.unsplash.com/photo-1768507423533-b87b62769758?w=1400&q=72&auto=format&fit=crop 1400w,
-                https://images.unsplash.com/photo-1768507423533-b87b62769758?w=2000&q=72&auto=format&fit=crop 2000w"
-        sizes="(max-width: 760px) 100vw, 55vw"
-        alt="Stock photo of a chiropractor’s hands on a patient’s upper back"
-        width="1400" height="2488" fetchpriority="high">
+        src="img/adjusting-1600.jpg"
+        srcset="img/adjusting-900.jpg 900w, img/adjusting-1600.jpg 1600w, img/adjusting-2400.jpg 2400w"
+        sizes="(max-width: 760px) 170vw, 90vw"
+        alt="Dr. Tyler Yungck adjusting a patient on a treatment table at Revive Chiropractic"
+        width="1600" height="1067" fetchpriority="high">
     </div>
     <p class="context">Dr. Tyler Yungck pairs adjustments with soft tissue work and rehab exercise, so you leave knowing how to keep moving well.</p>
     <div class="action">
@@ -52,7 +50,7 @@
     <section class="where" id="where" aria-labelledby="where-title">
       <div class="where-head">
         <h2 id="where-title">Where does it hurt?</h2>
-        <p>Pick a spot. You’ll see what Dr. Tyler treats there and can book about it in one step.</p>
+        <p>Pick every spot that hurts. You’ll see what Dr. Tyler treats there and can book about all of them in one step.</p>
       </div>
 
       <div class="map">
@@ -84,21 +82,28 @@
         </figure>
 
         <div class="picker">
-          <ul class="spots-list" role="list">
+          <p class="pick-hint" id="pick-hint">Choose as many as apply.</p>
+          <ul class="spots-list" role="list" aria-describedby="pick-hint">
             <li><button type="button" data-spot="head" aria-pressed="false">Head</button></li>
             <li><button type="button" data-spot="jaw" aria-pressed="false">Jaw</button></li>
-            <li><button type="button" data-spot="neck" aria-pressed="true">Neck</button></li>
+            <li><button type="button" data-spot="neck" aria-pressed="false">Neck</button></li>
             <li><button type="button" data-spot="mid-back" aria-pressed="false">Mid back</button></li>
             <li><button type="button" data-spot="low-back" aria-pressed="false">Low back and leg</button></li>
             <li><button type="button" data-spot="elbow" aria-pressed="false">Elbow</button></li>
             <li><button type="button" data-spot="knee" aria-pressed="false">Knee</button></li>
             <li><button type="button" data-spot="foot" aria-pressed="false">Foot and heel</button></li>
+            <li><button type="button" data-spot="other" aria-pressed="false" aria-controls="other-wrap">Other or specific pain</button></li>
           </ul>
+          <div class="other-wrap" id="other-wrap" hidden>
+            <label for="other-map">Where, and what does it feel like?</label>
+            <input id="other-map" type="text" maxlength="120" placeholder="e.g. right shoulder, reaching up">
+          </div>
 
-          <div class="answer" aria-live="polite">
-            <h3 class="answer-list" data-field="list">Neck pain, whiplash</h3>
-            <p class="answer-note" data-field="note">Stiffness turning your head, or soreness after a car accident.</p>
-            <a class="book-this" href="#book" data-field="book">Book about neck pain</a>
+          <p class="visually-hidden" role="status" data-field="status"></p>
+          <div class="answer">
+            <p class="answer-empty" data-field="empty">Nothing picked yet. Tap the figure or a button above.</p>
+            <ul class="picked" role="list" data-field="picked"></ul>
+            <a class="book-this" href="#book" data-field="book" hidden>Book about this</a>
           </div>
         </div>
       </div>
@@ -167,10 +172,12 @@
 
     <!-- 6. Dr. Tyler -->
     <section class="doctor" id="dr-tyler" aria-labelledby="dr-title">
+      <figure class="dr-photo">
+        <img src="img/dr-tyler-1200.jpg" alt="Dr. Tyler Yungck in a Revive Chiropractic polo, leaning on the front counter" width="1200" height="800" loading="lazy">
+      </figure>
       <div class="dr-name">
         <h2 id="dr-title">Dr. Tyler Yungck</h2>
         <p>Board certified, licensed chiropractor and founder of Revive Chiropractic. He grew up in the Edwardsville area and has a passion for serving that community.</p>
-      </div>
       <dl class="path">
         <div>
           <dt>Undergraduate</dt>
@@ -185,6 +192,7 @@
           <dd>Lifting, riding the Madison County bike trails, and walks with Tank, his French bulldog</dd>
         </div>
       </dl>
+      </div>
     </section>
 
     <!-- 7. Patient words -->
@@ -211,6 +219,9 @@
     <section class="visit" id="visit" aria-labelledby="visit-title">
       <h2 id="visit-title">Find us</h2>
       <div class="visit-grid">
+        <figure class="desk">
+          <img src="img/front-desk-900.jpg" alt="Dr. Tyler at the front desk, under the Revive Chiropractic sign" width="900" height="1141" loading="lazy">
+        </figure>
         <address>
           <span class="big">1011 Century Drive</span>
           <span>Edwardsville, IL 62025</span>
@@ -233,25 +244,22 @@
       </div>
 
       <form class="book-form" novalidate>
-        <div class="field">
-          <label class="legend" for="concern">What’s bothering you?</label>
-          <select id="concern" name="concern">
-            <option value="">Choose one</option>
-            <option>Neck pain</option>
-            <option>Whiplash</option>
-            <option>Headaches</option>
-            <option>Migraines</option>
-            <option>TMJ and jaw pain</option>
-            <option>Mid back pain</option>
-            <option>Low back pain</option>
-            <option>Sciatica</option>
-            <option>Tennis elbow</option>
-            <option>Knee pain</option>
-            <option>Plantar fasciitis</option>
-            <option>Something else</option>
-          </select>
+        <fieldset class="field">
+          <legend>Where does it hurt?</legend>
+          <div class="chips">
+            <label><input type="checkbox" name="area" value="head"><span>Head</span></label>
+            <label><input type="checkbox" name="area" value="jaw"><span>Jaw</span></label>
+            <label><input type="checkbox" name="area" value="neck"><span>Neck</span></label>
+            <label><input type="checkbox" name="area" value="mid-back"><span>Mid back</span></label>
+            <label><input type="checkbox" name="area" value="low-back"><span>Low back and leg</span></label>
+            <label><input type="checkbox" name="area" value="elbow"><span>Elbow</span></label>
+            <label><input type="checkbox" name="area" value="knee"><span>Knee</span></label>
+            <label><input type="checkbox" name="area" value="foot"><span>Foot and heel</span></label>
+            <label><input type="checkbox" name="area" value="other"><span>Other</span></label>
+          </div>
           <p class="filled" aria-live="polite"></p>
-        </div>
+          <label class="text other-form" hidden>Tell us about it<input name="other" maxlength="120" placeholder="e.g. right shoulder, reaching up"></label>
+        </fieldset>
 
         <fieldset class="field">
           <legend>Best days for you</legend>
@@ -293,7 +301,7 @@
 
   <footer class="foot">
     <p><strong>Revive Chiropractic</strong> · 1011 Century Drive, Edwardsville, IL 62025 · <a href="tel:+16186509303">618-650-9303</a></p>
-    <p>This page is an unofficial design concept. Names, credentials, contact details, services, conditions and patient quotes come from the clinic’s public website. Service descriptions, condition pairings, the first-visit outline and the form are concept copy, not the clinic’s own. Photos from <a href="https://unsplash.com">Unsplash</a>. Font: Public Sans, <a href="OFL.txt">SIL Open Font License</a>. <a href="../index.html">Back to all demos</a>.</p>
+    <p>This page is an unofficial design concept. Names, credentials, contact details, services, conditions and patient quotes come from the clinic’s public website. Photos of Dr. Tyler and the office come from the clinic’s site. Service descriptions, condition pairings, the first-visit outline and the form are concept copy, not the clinic’s own. Other photos are stock, from <a href="https://unsplash.com">Unsplash</a>. Font: Public Sans, <a href="OFL.txt">SIL Open Font License</a>. <a href="../index.html">Back to all demos</a>.</p>
   </footer>
 </body>
 </html>
