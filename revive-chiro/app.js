@@ -259,6 +259,75 @@
     });
   });
 
+  /* ---------- Testimonial Tuesday ---------- */
+  const track = document.getElementById('tt-track');
+  const prevBtn = document.querySelector('.tt-prev');
+  const nextBtn = document.querySelector('.tt-next');
+  const step = () => (track.querySelector('.tt-card')?.getBoundingClientRect().width || 300) + (parseFloat(getComputedStyle(track).columnGap) || 16);
+  // aria-disabled (not disabled) so focus stays on the button at either end.
+  const ends = () => {
+    prevBtn.setAttribute('aria-disabled', String(track.scrollLeft < 4));
+    nextBtn.setAttribute('aria-disabled', String(track.scrollLeft + track.clientWidth > track.scrollWidth - 4));
+  };
+  const slide = (dir) => (btn) => {
+    if (btn.getAttribute('aria-disabled') === 'true') return;
+    track.scrollBy({ left: dir * step(), behavior: reduce.matches ? 'auto' : 'smooth' });
+  };
+  prevBtn.addEventListener('click', () => slide(-1)(prevBtn));
+  nextBtn.addEventListener('click', () => slide(1)(nextBtn));
+  track.addEventListener('scroll', ends, { passive: true });
+  window.addEventListener('resize', ends);
+  ends();
+
+  const box = document.querySelector('.lightbox');
+  const lbBody = box.querySelector('.lb-body');
+  const lbImg = box.querySelector('.lb-img');
+  const lbQuote = box.querySelector('[data-field=quote]');
+  const lbMeta = box.querySelector('[data-field=meta]');
+  let opener = null;
+  document.querySelectorAll('.tt-open').forEach((btn) => btn.addEventListener('click', () => {
+    const r = JSON.parse(btn.dataset.review);
+    opener = btn;
+    const thumb = btn.querySelector('img');
+    if (r.full) {
+      lbImg.src = thumb.currentSrc || thumb.src;
+      lbImg.alt = thumb.alt;
+      lbImg.width = thumb.width; lbImg.height = thumb.height;
+      lbImg.hidden = false;
+      const big = new Image();
+      big.src = r.full;
+      big.decode().then(() => { if (opener === btn) lbImg.src = big.src; }).catch(() => {});
+    } else {
+      lbImg.hidden = true;
+      lbImg.removeAttribute('src');
+    }
+    lbBody.classList.toggle('no-img', !r.full);
+    lbQuote.replaceChildren(...r.quote.map((t, i, all) => {
+      const p = document.createElement('p');
+      p.textContent = (i === 0 ? '“' : '') + t + (i === all.length - 1 ? '”' : '');
+      return p;
+    }));
+    lbMeta.replaceChildren();
+    box.querySelector('#lb-title').textContent = `Review from ${r.date}`;
+    if (r.credit) {
+      const c = document.createElement('strong');
+      const stars = document.createElement('span');
+      stars.setAttribute('aria-hidden', 'true');
+      stars.textContent = ' ★★★★★';
+      const sr = document.createElement('span');
+      sr.className = 'visually-hidden';
+      sr.textContent = ', 5 out of 5 stars';
+      c.append(r.credit, stars, sr);
+      lbMeta.append(c, ' · ');
+    }
+    lbMeta.append(`Posted ${r.date} on Instagram`);
+    box.showModal();
+    box.querySelector('.lb-close').focus();
+  }));
+  box.querySelector('.lb-close').addEventListener('click', () => box.close());
+  box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+  box.addEventListener('close', () => opener?.focus({ preventScroll: true }));
+
   /* ---------- Demo booking form ---------- */
   const done = document.querySelector('.done');
   const error = form.querySelector('.error');
