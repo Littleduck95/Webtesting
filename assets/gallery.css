@@ -50,7 +50,7 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px;
   display: grid;
   grid-template-columns: minmax(14rem, 3fr) 9fr;
   gap: var(--space);
-  padding: var(--space);
+  padding-block: var(--space);
   min-block-size: min(100svh, 70rem);
   align-items: start;
 }
@@ -72,7 +72,7 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px;
   text-wrap: balance;
   max-inline-size: 7em;
   overflow-wrap: break-word;
-  hyphens: auto;
+  hyphens: manual;
 }
 
 .context {
