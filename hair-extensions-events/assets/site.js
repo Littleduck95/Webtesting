@@ -20,8 +20,8 @@
 
     const updateArrows = () => {
       const max = reel.scrollWidth - reel.clientWidth - 2;
-      prev.disabled = reel.scrollLeft <= 2;
-      next.disabled = reel.scrollLeft >= max;
+      prev.setAttribute('aria-disabled', String(reel.scrollLeft <= 2));
+      next.setAttribute('aria-disabled', String(reel.scrollLeft >= max));
     };
 
     const apply = (filter) => {
@@ -42,7 +42,7 @@
       const label = $(`.chip[data-filter="${filter}"]`).firstChild.textContent.trim();
       status.textContent = filter === 'all'
         ? `Showing all ${shown} looks`
-        : `Showing ${shown} ${label.toLowerCase()} looks`;
+        : `${shown} looks: ${label}`;
       updateArrows();
     };
 
@@ -52,6 +52,7 @@
     }));
 
     [prev, next].forEach(btn => btn.addEventListener('click', () => {
+      if (btn.getAttribute('aria-disabled') === 'true') return;
       const card = looks.find(l => !l.hidden);
       const step = card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(reel).columnGap || 16) : reel.clientWidth * .8;
       const per = Math.max(1, Math.floor(reel.clientWidth / step));
@@ -71,6 +72,7 @@
     const LABOR = { tape: 225, ktip: 450, weft: 375, clip: 95 };
     const NAMES = { tape: 'Tape-in', ktip: 'K-tip', weft: 'Hand-tied weft', clip: 'Clip-in set' };
     const RATE = { 14: 2.6, 16: 2.9, 18: 3.3, 20: 3.7, 22: 4.2, 24: 4.8, 26: 5.5 };
+    const HELP = { 14: 'Ends land at your collarbone.', 16: 'Ends land just past your shoulders.', 18: 'Ends land at your bra strap.', 20: 'Ends land at your mid-back.', 22: 'Ends land at your lower back.', 24: 'Ends land at your waist.', 26: 'Ends land past your waist.' };
     const LAND = { 14: 'collarbone', 16: 'just past the shoulders', 18: 'bra strap', 20: 'mid-back', 22: 'lower back', 24: 'waist', 26: 'past the waist' };
     const Y = { 14: 150, 16: 178, 18: 206, 20: 240, 22: 278, 24: 318, 26: 356 };
     const hairPath = y => `M154 62 C166 96 174 124 176 156 L172 ${y - 12} Q160 ${y + 8} 146 ${y - 2} Q133 ${y + 12} 120 ${y} Q107 ${y + 12} 94 ${y - 2} Q80 ${y + 8} 68 ${y - 12} L64 156 C66 124 74 96 86 62 Z`;
@@ -78,6 +80,8 @@
     const LIFE = { tape: '6–12 months', ktip: '6–9 months', weft: '9–12 months', clip: '1–2 years' };
 
     const length = $('#length');
+    const live = $('#builder-live'), miniPrice = $('#mini-price'), miniLen = $('#mini-len');
+    let liveTimer;
     const out = { price: $('#price'), time: $('#time'), upkeep: $('#upkeep'), life: $('#life'), land: $('#land'), lengthOut: $('#length-out'), help: $('#length-help') };
     const hairEl = $('#hair-path'), marker = $('#marker'), markerLabel = $('#marker-label');
     let shownPrice = 0, anim;
@@ -91,7 +95,7 @@
     const tween = to => {
       cancelAnimationFrame(anim);
       if (reduce.matches || !shownPrice) { shownPrice = to; out.price.textContent = money(to); return; }
-      const from = shownPrice, t0 = performance.now(), d = 380;
+      const from = shownPrice, t0 = performance.now(), d = 300;
       const tick = now => {
         const p = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - p, 3);
         shownPrice = from + (to - from) * e;
@@ -130,19 +134,33 @@
         ? 'At 24″ and longer, 75 g can look thin at the ends. Most clients choose Fuller.'
         : method === 'ktip' && len >= 24
           ? 'Long K-tip installs are split over two visits for comfort.'
-          : `Ends land at your ${LAND[len]}.`;
+          : HELP[len];
 
       plan.text = `${NAMES[method]}, ${len}″, ${grams} g. Estimate ${money(price)}.`;
+      miniPrice.textContent = money(price);
+      miniLen.textContent = `${len}″ · ${NAMES[method]}`;
+      clearTimeout(liveTimer);
+      liveTimer = setTimeout(() => { live.textContent = `Estimate ${money(price)}, ${len} inches, ${hrs(Math.round(minutes / 5) * 5)} in the chair.`; }, 600);
     };
 
     form.addEventListener('input', update);
     form.addEventListener('submit', e => e.preventDefault());
     update();
 
-    $('#builder-book')?.addEventListener('click', () => {
-      const service = $('#service'), notes = $('#notes');
+    let lastFilled = '';
+    $('#builder-book')?.addEventListener('click', e => {
+      const service = $('#service'), notes = $('#notes'), name = $('#book-form input[name=name]');
       if (service) service.value = 'Extensions';
-      if (notes && !notes.value.trim()) notes.value = `Plan from the site: ${plan.text}`;
+      if (notes && (!notes.value.trim() || notes.value === lastFilled)) {
+        lastFilled = `Plan from the site: ${plan.text}`;
+        notes.value = lastFilled;
+      }
+      if (name) {
+        e.preventDefault();
+        $('#book').scrollIntoView({ behavior: reduce.matches ? 'instant' : 'smooth', block: 'start' });
+        name.focus({ preventScroll: true });
+        history.replaceState(null, '', '#book');
+      }
     });
   }
 
@@ -165,6 +183,8 @@
     let party = 4;
     const SETUP = 20, PARTY = 45, BUFFER = 15, TOUCH = 15;
 
+    const miniStart = $('#mini-start');
+    let prevKeys = new Set();
     const fmt = mins => {
       mins = ((mins % 1440) + 1440) % 1440;
       let h = Math.floor(mins / 60), m = mins % 60;
@@ -174,7 +194,18 @@
     };
 
     const render = () => {
-      const [hh, mm] = (ready.value || '13:30').split(':').map(Number);
+      partyOut.textContent = party;
+      minus.setAttribute('aria-disabled', String(party <= 0));
+      plus.setAttribute('aria-disabled', String(party >= 10));
+      if (!ready.value) {
+        startEl.textContent = 'pick a time';
+        miniStart.textContent = '—';
+        note.textContent = 'Choose when everyone needs to be ready.';
+        list.innerHTML = '';
+        prevKeys = new Set();
+        return;
+      }
+      const [hh, mm] = ready.value.split(':').map(Number);
       const R = hh * 60 + mm;
       const bride = 75 + (clipins.checked ? 15 : 0);
       const touchStart = R - BUFFER - TOUCH;
@@ -182,12 +213,15 @@
       const rows = [];
       const lanes = second.checked ? [brideStart, touchStart] : [brideStart];
       const laneName = ['Stylist 1', 'Stylist 2'];
-      for (let i = party; i >= 1; i--) {
+      const partyRows = [];
+      for (let i = 0; i < party; i++) {
         let li = 0;
         lanes.forEach((t, k) => { if (t > lanes[li]) li = k; });
         lanes[li] -= PARTY;
-        rows.push({ t: lanes[li], who: `Bridal party ${i}`, lane: li, sub: second.checked ? laneName[li] : '' });
+        partyRows.push({ t: lanes[li], lane: li, sub: second.checked ? laneName[li] : '' });
       }
+      partyRows.sort((a, b) => a.t - b.t || a.lane - b.lane)
+        .forEach((r, n) => rows.push({ ...r, who: `Bridal party ${n + 1}` }));
       const first = Math.min(...lanes, brideStart);
       const start = first - SETUP;
       rows.push({ t: start, who: 'Stylists arrive and set up', key: true });
@@ -197,14 +231,21 @@
       rows.push({ t: R, who: 'Everyone ready', key: true });
       rows.sort((a, b) => a.t - b.t || (a.key ? -1 : 1));
 
-      startEl.textContent = fmt(start);
+      const early = start < 0;
+      startEl.textContent = fmt(start) + (early ? ' the evening before' : '');
+      miniStart.textContent = fmt(start) + (early ? ' (eve)' : '');
       const total = R - start;
       note.textContent = `${party + 1} ${party ? 'people' : 'person'}, about ${Math.floor(total / 60)} hr ${total % 60} min from arrival to ready.` +
-        (!second.checked && party >= 5 ? ' A second stylist would let you start later.' : '');
+        (early ? ' That’s an overnight start. Pick a later ready time or add a second stylist.'
+          : !second.checked && party >= 5 ? ' A second stylist would let you start later.' : '');
       list.innerHTML = '';
-      rows.forEach((r, i) => {
+      const keys = new Set();
+      rows.forEach(r => {
         const li = document.createElement('li');
-        li.style.setProperty('--i', i);
+        const key = r.who + '|' + (r.sub || '');
+        keys.add(key);
+        if (prevKeys.size && !prevKeys.has(key) && !reduce.matches) li.classList.add('is-new');
+        if (r.t < 0) { li.classList.add('prev'); r.sub = [r.sub, 'evening before'].filter(Boolean).join(' · '); }
         if (r.key) li.classList.add('key');
         if (r.lane === 1) li.classList.add('lane-b');
         li.innerHTML = `<time>${fmt(r.t)}</time><span class="dot" aria-hidden="true"></span><span class="who"></span>`;
@@ -213,12 +254,11 @@
         if (r.sub) { const s = document.createElement('small'); s.textContent = r.sub; who.append(s); }
         list.append(li);
       });
-      partyOut.textContent = party;
-      minus.disabled = party <= 0;
-      plus.disabled = party >= 10;
+      prevKeys = keys;
     };
 
     [minus, plus].forEach(b => b.addEventListener('click', () => {
+      if (b.getAttribute('aria-disabled') === 'true') return;
       party = Math.min(10, Math.max(0, party + Number(b.dataset.step)));
       render();
     }));
@@ -253,6 +293,7 @@
     const msg = $('#form-msg');
     book.addEventListener('submit', e => {
       e.preventDefault();
+      $$('input[required]', book).forEach(inp => { inp.value = inp.value.trim(); });
       const bad = $$('input[required]', book).filter(inp => !inp.checkValidity());
       $$('input[required]', book).forEach(inp => inp.setAttribute('aria-invalid', String(bad.includes(inp))));
       if (bad.length) {
