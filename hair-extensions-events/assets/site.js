@@ -242,7 +242,7 @@
       const keys = new Set();
       rows.forEach(r => {
         const li = document.createElement('li');
-        const key = r.who + '|' + (r.sub || '');
+        const key = r.who;
         keys.add(key);
         if (prevKeys.size && !prevKeys.has(key) && !reduce.matches) li.classList.add('is-new');
         if (r.t < 0) { li.classList.add('prev'); r.sub = [r.sub, 'evening before'].filter(Boolean).join(' · '); }
@@ -265,6 +265,21 @@
     pForm.addEventListener('input', render);
     pForm.addEventListener('submit', e => e.preventDefault());
     render();
+  }
+
+  /* ---------------- Mobile summary bars ---------------- */
+  if ('IntersectionObserver' in window) {
+    [['#builder-form', '#price'], ['#planner-form', '#start-time']].forEach(([f, r]) => {
+      const formEl = $(f), resultEl = $(r), bar = formEl && $('.mini-sum', formEl);
+      if (!bar || !resultEl) return;
+      const seen = new Map();
+      const sync = () => bar.classList.toggle('is-shown', !!seen.get(formEl) && !seen.get(resultEl));
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(en => seen.set(en.target, en.isIntersecting));
+        sync();
+      }, { rootMargin: '0px 0px -60px 0px' });
+      io.observe(formEl); io.observe(resultEl);
+    });
   }
 
   /* ---------------- Reviews ---------------- */
