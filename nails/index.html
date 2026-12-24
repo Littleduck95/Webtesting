@@ -16,7 +16,8 @@
 
   <header class="top">
     <a class="brand" href="#top" rel="home" aria-label="Ten Tips Nail Studio, back to top">Ten&nbsp;Tips</a>
-    <nav class="nav" aria-label="Main">
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
       <a href="#build">Build a set</a>
       <a href="#gallery">Gallery</a>
       <a href="#menu">Prices</a>
@@ -53,7 +54,7 @@
           </div>
           <div class="seam-handle" aria-hidden="true"><span></span></div>
           <label class="sr-only" for="seam-range">Compare bare nails with your set</label>
-          <input class="seam-range" id="seam-range" type="range" min="0" max="100" value="52" step="1">
+          <input class="seam-range" id="seam-range" type="range" min="0" max="100" value="52" step="1" aria-valuetext="52% of the set showing">
         </div>
         <figcaption id="seam-cap" class="seam-cap">Drag to compare. The set on the right follows whatever you pick in <a href="#build">the builder</a>: <strong data-summary-short>Almond, medium, glossy, cherry</strong>.</figcaption>
       </figure>
@@ -148,17 +149,19 @@
 
           <fieldset class="field addons">
             <legend>Add-ons</legend>
-            <label class="check"><input type="checkbox" name="removal" data-price="15" data-mins="20"> Soak-off of another salon's product (+$15)</label>
-            <label class="check"><input type="checkbox" name="repair" data-price="5" data-mins="5"> Repair a broken nail (+$5 each, priced for one)</label>
+            <label class="check"><input type="checkbox" name="removal" data-price="20" data-mins="30"> Soak-off of another salon's product (+$20)</label>
+            <label class="check"><input type="checkbox" name="repair" data-price="5" data-mins="10"> Repair one broken nail (+$5)</label>
           </fieldset>
 
-          <div class="total" id="build-total" aria-live="polite">
+          <div class="total" id="build-total">
             <div class="total-row">
               <span class="total-label">Estimated total</span>
-              <span class="total-price"><span class="cur">$</span><span id="price" data-roll>80</span></span>
+              <span class="total-price"><span class="cur">$</span><span id="price">80</span></span>
             </div>
             <p class="total-meta"><span id="mins">About 1 hr 30 min</span> in the chair. Final price is confirmed at your appointment.</p>
           </div>
+
+          <p class="sr-only" id="price-live" aria-live="polite"></p>
 
           <div class="builder-actions">
             <button class="btn" type="button" id="send-to-book">Book this set</button>
@@ -185,15 +188,15 @@
       <ul class="masonry" id="masonry">
         <li class="tile" data-tags="art bold"><button type="button" class="tile-btn" data-full="https://images.unsplash.com/photo-1571290274554-6a2eaa771e5f?w=1400&q=80&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1571290274554-6a2eaa771e5f?w=700&q=70&auto=format&fit=crop" width="700" height="1050" loading="lazy" alt="Short nails painted with multicoloured abstract shapes in orange, yellow and blue"><span class="tile-cap">Colour block abstract</span></button></li>
         <li class="tile" data-tags="minimal"><button type="button" class="tile-btn" data-full="https://images.unsplash.com/photo-1610992015732-2449b76344bc?w=1400&q=80&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?w=700&q=70&auto=format&fit=crop" width="700" height="394" loading="lazy" alt="Hands resting on a fluffy rug with soft nude manicured nails"><span class="tile-cap">Soft nude overlay</span></button></li>
-        <li class="tile" data-tags="art bold"><button type="button" class="tile-btn" data-full="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=1400&q=80&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=700&q=70&auto=format&fit=crop" width="700" height="1050" loading="lazy" alt="Hand in a grey sweater with black, gold and nude nail art"><span class="tile-cap">Black and gold mix</span></button></li>
+        <li class="tile" data-tags="bold art"><button type="button" class="tile-btn" data-full="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=1400&q=80&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=700&q=70&auto=format&fit=crop" width="700" height="1050" loading="lazy" alt="Hand in a grey sweater with glossy black and tortoiseshell nails"><span class="tile-cap">Black and tortoiseshell</span></button></li>
         <li class="tile" data-tags="bold art"><button type="button" class="tile-btn" data-full="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=1400&q=80&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=700&q=70&auto=format&fit=crop" width="700" height="467" loading="lazy" alt="Long red almond nails with the word love hand-lettered across two fingers"><span class="tile-cap">Hand-lettered red almond</span></button></li>
         <li class="tile" data-tags="sparkle minimal"><button type="button" class="tile-btn" data-full="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?w=1400&q=80&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?w=700&q=70&auto=format&fit=crop" width="700" height="700" loading="lazy" alt="Lilac, white and silver glitter nails against a knit blanket"><span class="tile-cap">Lilac with a glitter accent</span></button></li>
         <li class="tile" data-tags="bold minimal"><button type="button" class="tile-btn" data-full="https://images.unsplash.com/photo-1604902396830-aca29e19b067?w=1400&q=80&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1604902396830-aca29e19b067?w=700&q=70&auto=format&fit=crop" width="700" height="1050" loading="lazy" alt="Mauve pink nails on two hands against a bright pink background"><span class="tile-cap">Mauve on pink</span></button></li>
-        <li class="tile" data-tags="art minimal"><button type="button" class="tile-btn" data-full="https://images.unsplash.com/photo-1587729927069-ef3b7a5ab9b4?w=1400&q=80&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1587729927069-ef3b7a5ab9b4?w=700&q=70&auto=format&fit=crop" width="700" height="1048" loading="lazy" alt="Nude nails with a small black line drawing on one finger"><span class="tile-cap">Nude with line art</span></button></li>
-        <li class="tile" data-tags="art sparkle"><button type="button" class="tile-btn" data-full="https://images.unsplash.com/photo-1604654894611-6973b376cbde?w=1400&q=80&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1604654894611-6973b376cbde?w=700&q=70&auto=format&fit=crop" width="700" height="467" loading="lazy" alt="Black and metallic gold nail art on a hand against a grey background"><span class="tile-cap">Metallic gold detail</span></button></li>
+        <li class="tile" data-tags="sparkle minimal"><button type="button" class="tile-btn" data-full="https://images.unsplash.com/photo-1587729927069-ef3b7a5ab9b4?w=1400&q=80&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1587729927069-ef3b7a5ab9b4?w=700&q=70&auto=format&fit=crop" width="700" height="1048" loading="lazy" alt="Soft nude nails with a jewelled accent on the ring finger"><span class="tile-cap">Nude with a jewelled accent</span></button></li>
         <li class="tile" data-tags="bold"><button type="button" class="tile-btn" data-full="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=1400&q=80&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=700&q=70&auto=format&fit=crop" width="700" height="467" loading="lazy" alt="Hands painting nails hot pink on a white marble surface"><span class="tile-cap">Hot pink, fresh coat</span></button></li>
       </ul>
       <p class="gallery-empty" id="gallery-empty" hidden>No sets with that tag yet.</p>
+      <p class="sr-only" id="gallery-count" aria-live="polite"></p>
     </section>
 
     <!-- 4. Price menu -->
@@ -212,6 +215,7 @@
           <div class="pl-row"><dt>Removal only, our work</dt><dd>$10 <span>20 min</span></dd></div>
           <div class="pl-row"><dt>Removal only, another salon's</dt><dd>$20 <span>30 min</span></dd></div>
           <div class="pl-row"><dt>Gel pedicure</dt><dd>$60 <span>60 min</span></dd></div>
+          <div class="pl-row"><dt>Single nail repair</dt><dd>$5 <span>10 min</span></dd></div>
           <div class="pl-row"><dt>Nail art, per accent nail</dt><dd>from $5 <span>10 min</span></dd></div>
           <div class="pl-row"><dt>Full-set custom art</dt><dd>from $40 <span>40 min +</span></dd></div>
         </dl>
@@ -279,11 +283,11 @@
         </div>
       </div>
       <ul class="rev-track" id="rev-track" tabindex="0" aria-label="Reviews, scroll sideways">
-        <li class="rev" style="--tint: var(--c-bubble)"><blockquote><p>"Four weeks and not a single chip. The almond shape is exactly what I showed her."</p></blockquote><span class="rev-by">Sample client A · Builder gel</span></li>
-        <li class="rev" style="--tint: var(--c-butter)"><blockquote><p>"She painted my dog on my ring finger. Tiny, perfect, very him."</p></blockquote><span class="rev-by">Sample client B · Accent art</span></li>
-        <li class="rev" style="--tint: var(--c-sage)"><blockquote><p>"I came in with damaged nails from somewhere else and she talked me out of extensions. Glad she did."</p></blockquote><span class="rev-by">Sample client C · Overlay</span></li>
-        <li class="rev" style="--tint: var(--c-milk)"><blockquote><p>"The chrome looks like liquid. Everyone at work asked."</p></blockquote><span class="rev-by">Sample client D · Chrome</span></li>
-        <li class="rev" style="--tint: var(--c-bubble)"><blockquote><p>"Price on the site was the price I paid. No surprises."</p></blockquote><span class="rev-by">Sample client E · Extensions</span></li>
+        <li class="rev" style="--tint: var(--c-bubble)"><blockquote><p>“Four weeks and not a single chip. The almond shape is exactly what I showed her.”</p></blockquote><span class="rev-by">Sample client A · Builder gel</span></li>
+        <li class="rev" style="--tint: var(--c-butter)"><blockquote><p>“She painted my dog on my ring finger. Tiny, perfect, very him.”</p></blockquote><span class="rev-by">Sample client B · Accent art</span></li>
+        <li class="rev" style="--tint: var(--c-sage)"><blockquote><p>“I came in with damaged nails from somewhere else and she talked me out of extensions. Glad she did.”</p></blockquote><span class="rev-by">Sample client C · Overlay</span></li>
+        <li class="rev" style="--tint: var(--c-milk)"><blockquote><p>“The chrome looks like liquid. Everyone at work asked.”</p></blockquote><span class="rev-by">Sample client D · Chrome</span></li>
+        <li class="rev" style="--tint: var(--c-bubble)"><blockquote><p>“She told me the price before she picked up a file. No surprises.”</p></blockquote><span class="rev-by">Sample client E · Extensions</span></li>
       </ul>
     </section>
 
@@ -335,14 +339,14 @@
             </div>
             <div class="field">
               <label for="bf-contact">Phone or email</label>
-              <input id="bf-contact" name="contact" type="text" autocomplete="email" required>
+              <input id="bf-contact" name="contact" type="text" inputmode="email" required>
               <p class="err" id="bf-contact-err" hidden>Add a phone number or email address.</p>
             </div>
             <div class="field">
               <label for="bf-day">Preferred day</label>
               <div class="select">
                 <select id="bf-day" name="day">
-                  <option>Any weekday</option>
+                  <option>Any day</option>
                   <option>Tuesday</option>
                   <option>Wednesday</option>
                   <option>Thursday</option>
@@ -357,7 +361,7 @@
                 <select id="bf-time" name="time">
                   <option>Morning</option>
                   <option>Afternoon</option>
-                  <option>Evening</option>
+                  <option>Evening (Tue–Fri)</option>
                 </select>
               </div>
             </div>
@@ -403,7 +407,7 @@
   <dialog class="lightbox" id="lightbox" aria-label="Gallery photo">
     <div class="lb-inner">
       <img id="lb-img" alt="">
-      <p class="lb-cap" id="lb-cap"></p>
+      <p class="lb-cap" id="lb-cap" aria-live="polite"></p>
       <button type="button" class="round-btn lb-close" id="lb-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <button type="button" class="round-btn lb-prev" id="lb-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button type="button" class="round-btn lb-next" id="lb-next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>

@@ -284,6 +284,12 @@
     return { short, long: short + (art ? `, ${art}` : '') };
   }
 
+  const priceLive = document.getElementById('price-live');
+  let liveTimer = 0;
+  const setLine = (d, q) => `${d.long}. Estimated $${q.price}, ${fmtMins(q.mins).toLowerCase()}.`;
+  const bookSet = document.getElementById('book-set');
+  const bookSetText = document.getElementById('book-set-text');
+
   let shownPrice = null;
   let rollFrame = 0;
   function rollTo(target) {
@@ -311,6 +317,9 @@
     minsEl.textContent = fmtMins(q.mins);
     const d = describe(s);
     summaryShort.forEach(n => (n.textContent = d.short));
+    clearTimeout(liveTimer);
+    liveTimer = setTimeout(() => { priceLive.textContent = `Estimated total $${q.price}, ${fmtMins(q.mins).toLowerCase()}.`; }, 450);
+    if (bookSetText && !bookSet.hidden) bookSetText.textContent = setLine(d, q);
     if (save) { try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch (e) { /* private mode */ } }
     return { s, q, d };
   }
@@ -320,7 +329,6 @@
     if (saved && typeof saved === 'object') applyState({ ...DEFAULTS, ...saved });
   } catch (e) { /* ignore */ }
 
-  form.addEventListener('input', () => update());
   form.addEventListener('change', () => update());
   form.addEventListener('reset', () => {
     // let the browser restore the defaults first
@@ -331,11 +339,9 @@
   /* ------------------------------------------------------------------
    * Send set to booking
    * ------------------------------------------------------------------ */
-  const bookSet = document.getElementById('book-set');
-  const bookSetText = document.getElementById('book-set-text');
   document.getElementById('send-to-book').addEventListener('click', () => {
     const { q, d } = update();
-    bookSetText.textContent = `${d.long}. Estimated $${q.price}, ${fmtMins(q.mins).toLowerCase()}.`;
+    bookSetText.textContent = setLine(d, q);
     bookSet.hidden = false;
     bookSet.classList.remove('is-new'); void bookSet.offsetWidth; bookSet.classList.add('is-new');
     const target = document.getElementById('book');
@@ -377,6 +383,7 @@
     result.innerHTML = '<h3>Not sent. This is a sample site.</h3><p>Here is the request as the studio would receive it:</p><pre></pre>';
     result.querySelector('pre').textContent = lines.join('\n');
     result.hidden = false;
+    result.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'nearest' });
   });
   ['bf-name', 'bf-contact'].forEach(id => {
     const input = document.getElementById(id);
@@ -389,7 +396,10 @@
   const stage = document.getElementById('seam-stage');
   const range = document.getElementById('seam-range');
   let introRunning = false;
-  const setPos = v => stage.style.setProperty('--pos', v + '%');
+  const setPos = v => {
+    stage.style.setProperty('--pos', Math.min(97, Math.max(3, v)) + '%');
+    range.setAttribute('aria-valuetext', `${Math.round(100 - v)}% of the set showing`);
+  };
   range.addEventListener('input', () => { introRunning = false; setPos(range.value); });
   range.addEventListener('pointerdown', () => { introRunning = false; stage.classList.add('is-dragging'); });
   window.addEventListener('pointerup', () => stage.classList.remove('is-dragging'));
@@ -436,6 +446,7 @@
       if (match) { shown++; if (!was) { t.classList.remove('is-entering'); void t.offsetWidth; t.classList.add('is-entering'); } }
     });
     empty.hidden = shown > 0;
+    document.getElementById('gallery-count').textContent = `Showing ${shown} set${shown === 1 ? '' : 's'}`;
   }));
 
   const lb = document.getElementById('lightbox');
@@ -448,7 +459,11 @@
     lbIndex = (i + list.length) % list.length;
     const btn = list[lbIndex].querySelector('.tile-btn');
     const img = btn.querySelector('img');
-    lbImg.src = btn.dataset.full;
+    if (lbImg.getAttribute('src') !== btn.dataset.full) {
+      lbImg.style.opacity = '0';
+      lbImg.onload = () => { lbImg.style.opacity = ''; };
+      lbImg.src = btn.dataset.full;
+    }
     lbImg.alt = img.alt;
     lbCap.textContent = `${btn.querySelector('.tile-cap').textContent} · ${lbIndex + 1} of ${list.length}`;
   }
@@ -477,12 +492,17 @@
     const card = track.querySelector('.rev');
     return card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 16) : 300;
   };
+  // aria-disabled (not disabled) so keyboard focus stays on the button at the ends
   const syncRev = () => {
-    prev.disabled = track.scrollLeft <= 4;
-    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    prev.setAttribute('aria-disabled', String(track.scrollLeft <= 4));
+    next.setAttribute('aria-disabled', String(track.scrollLeft + track.clientWidth >= track.scrollWidth - 4));
   };
-  prev.addEventListener('click', () => track.scrollBy({ left: -stepSize(), behavior: reduceMotion.matches ? 'auto' : 'smooth' }));
-  next.addEventListener('click', () => track.scrollBy({ left: stepSize(), behavior: reduceMotion.matches ? 'auto' : 'smooth' }));
+  const scrollRev = (btn, dir) => {
+    if (btn.getAttribute('aria-disabled') === 'true') return;
+    track.scrollBy({ left: dir * stepSize(), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+  };
+  prev.addEventListener('click', () => scrollRev(prev, -1));
+  next.addEventListener('click', () => scrollRev(next, 1));
   track.addEventListener('scroll', syncRev, { passive: true });
   window.addEventListener('resize', syncRev);
   syncRev();
@@ -490,6 +510,14 @@
   /* ------------------------------------------------------------------
    * Header border on scroll
    * ------------------------------------------------------------------ */
+  const menuBtn = document.getElementById('menu-btn');
+  const nav = document.getElementById('site-nav');
+  const setMenu = open => { menuBtn.setAttribute('aria-expanded', String(open)); nav.classList.toggle('is-open', open); };
+  menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false); menuBtn.focus(); } });
+  document.addEventListener('click', e => { if (!e.target.closest('.top')) setMenu(false); });
+
   const top = document.querySelector('.top');
   const onScroll = () => top.classList.toggle('is-scrolled', window.scrollY > 8);
   window.addEventListener('scroll', onScroll, { passive: true });
