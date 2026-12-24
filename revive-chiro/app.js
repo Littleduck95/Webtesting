@@ -259,6 +259,66 @@
     });
   });
 
+  /* ---------- Photo gallery lightbox ---------- */
+  const tiles = [...document.querySelectorAll('.g-open')];
+  const box = document.querySelector('.lightbox');
+  const boxImg = box.querySelector('img');
+  const boxCap = box.querySelector('[data-field=cap]');
+  const boxCount = box.querySelector('[data-field=count]');
+  let at = 0;
+  let opener = null;
+
+  const preload = (i) => { const t = tiles[(i + tiles.length) % tiles.length]; const im = new Image(); im.src = t.dataset.full; return im; };
+  let token = 0;
+
+  // Show the tile's already-loaded image at once, then swap in the large file when it's ready,
+  // so the caption and the photo always match.
+  function showPhoto(i, animate) {
+    at = (i + tiles.length) % tiles.length;
+    const t = tiles[at];
+    const thumb = t.querySelector('img');
+    const mine = ++token;
+    boxImg.src = thumb.currentSrc || thumb.src;
+    boxImg.alt = thumb.alt;
+    boxImg.width = thumb.width;
+    boxImg.height = thumb.height;
+    boxCap.textContent = t.dataset.caption;
+    boxCount.textContent = `${at + 1} of ${tiles.length}`;
+    if (animate && !reduce.matches) {
+      boxImg.classList.remove('swap');
+      void boxImg.offsetWidth;
+      boxImg.classList.add('swap');
+    }
+    const big = preload(at);
+    big.decode().then(() => { if (mine === token) boxImg.src = big.src; }).catch(() => {});
+    preload(at + 1); preload(at - 1);
+  }
+  tiles.forEach((t, i) => t.addEventListener('click', () => {
+    opener = t;
+    showPhoto(i, false);
+    box.showModal();
+    box.querySelector('.lb-close').focus();
+  }));
+  box.querySelector('.lb-prev').addEventListener('click', () => showPhoto(at - 1, true));
+  box.querySelector('.lb-next').addEventListener('click', () => showPhoto(at + 1, true));
+  box.querySelector('.lb-close').addEventListener('click', () => box.close());
+  box.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); showPhoto(at - 1, true); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); showPhoto(at + 1, true); }
+  });
+  // Click on the dark area (not the photo or buttons) closes.
+  box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+  box.addEventListener('close', () => opener?.focus({ preventScroll: true }));
+  // Swipe on touch screens.
+  let x0 = null;
+  box.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') x0 = e.clientX; });
+  box.addEventListener('pointercancel', () => { x0 = null; });
+  box.addEventListener('pointerup', (e) => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) showPhoto(at + (dx < 0 ? 1 : -1), true);
+  });
+
   /* ---------- Demo booking form ---------- */
   const done = document.querySelector('.done');
   const error = form.querySelector('.error');
