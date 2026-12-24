@@ -61,6 +61,7 @@
   const downtimeLabel = d => d === 0 ? 'None' : d === 1 ? '1 day' : d + ' days';
   const labelFor = id => CONCERNS.find(c => c[0] === id)[1];
 
+  let shown = new Set();
   function renderFinder() {
     const list = TREATMENTS.filter(t =>
       (state.area === 'all' || t.areas.includes(state.area)) &&
@@ -74,7 +75,7 @@
     const ul = $('#results');
     ul.replaceChildren(...list.map((t, i) => {
       const li = document.createElement('li');
-      li.className = 'result'; li.style.setProperty('--i', i);
+      li.className = 'result' + (shown.has(t.id) ? '' : ' enter'); li.style.setProperty('--i', i);
       const bars = Array.from({ length: 6 }, (_, k) => `<i class="${k < Math.ceil(t.downtime) ? 'on' : ''}"></i>`).join('');
       li.innerHTML = `
         <h3>${t.name}</h3>
@@ -93,6 +94,7 @@
         </div>`;
       return li;
     }));
+    shown = new Set(list.map(t => t.id));
     const n = list.length;
     $('#finder-count').textContent = n === TREATMENTS.length && state.concerns.size === 0 && state.area === 'all'
       ? `All ${n} treatments`
@@ -288,7 +290,7 @@
     const bestKey = e <= s ? 'essential' : 'signature';
     const best = Math.min(e, s);
     $('#calc-base').textContent = base === 0 ? '—' : money(base);
-    $('#calc-plan').textContent = PLANS[bestKey].name;
+    $('#calc-plan').textContent = base === 0 ? 'membership' : PLANS[bestKey].name;
     $('#calc-member').textContent = base === 0 ? '—' : money(best);
     const diff = base - best;
     $('#calc-verdict').textContent = base === 0
@@ -323,6 +325,7 @@
   $('#pd-book').addEventListener('click', e => {
     e.preventDefault();
     $('#f-clinician').value = PEOPLE[current].name;
+    $('#prefill-hint').hidden = true;
     opener = null;
     dlg.close();
     $('#book').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -331,7 +334,7 @@
 
   /* ---------- Booking form ---------- */
   const form = $('#book-form');
-  const validContact = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || v.replace(/\D/g, '').length >= 7;
+  const validContact = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || (/^\+?[\d\s().-]{7,}$/.test(v) && v.replace(/\D/g, '').length >= 7);
   function check(input, errEl) {
     const v = input.value.trim();
     const ok = input.id === 'f-contact' ? validContact(v) : v.length > 1;
@@ -356,6 +359,7 @@
     $('#confirm-text').textContent = parts.join(' ');
     const box = $('#book-confirm');
     box.hidden = false; box.focus();
+    $('#prefill-hint').hidden = true;
   });
   ['f-name', 'f-contact'].forEach(id => $('#' + id).addEventListener('input', e => {
     if (e.target.getAttribute('aria-invalid') === 'true') check(e.target, $('#err-' + id.slice(2)));
@@ -378,7 +382,7 @@
     const io = new IntersectionObserver(ents => {
       for (const en of ents) en.isIntersecting ? busy.add(en.target) : busy.delete(en.target);
       updateFb();
-    }, { rootMargin: '0px 0px -10% 0px' });
-    ['.recovery-tool', '.calc', '.finder-controls'].forEach(sel => io.observe($(sel)));
+    }, { rootMargin: '0px 0px 80px 0px' });
+    ['.recovery-tool', '.calc', '.finder-controls', '.results', '.faq-list', '.people', '.plan-foot'].forEach(sel => io.observe($(sel)));
   }
 })();
