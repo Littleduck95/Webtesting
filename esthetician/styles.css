@@ -294,7 +294,7 @@ h3 { font-size: clamp(1.3rem, 1.1rem + .7vw, 1.75rem); }
   flex-direction: column;
   justify-content: center;
   padding-block: 2rem;
-  opacity: .5;
+  opacity: .6;
   transition: opacity 400ms ease-out;
 }
 .walk-step:first-child { min-height: 50svh; justify-content: flex-start; padding-top: 0; }
@@ -316,7 +316,7 @@ h3 { font-size: clamp(1.3rem, 1.1rem + .7vw, 1.75rem); }
   background: var(--sage-paper);
   padding: clamp(3.5rem, 8vw, 8rem) var(--pad);
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   grid-template-areas: "head head" "form result";
   gap: clamp(2rem, 4vw, 4rem) clamp(2rem, 5vw, 6rem);
 }
@@ -341,7 +341,7 @@ legend { padding: 0; font-weight: 580; margin-bottom: .85rem; font-size: 1.05rem
   min-height: 44px;
   padding: .5rem 1.05rem;
   border-radius: 999px;
-  border: 1px solid rgb(42 32 26 / .28);
+  border: 1px solid rgb(42 32 26 / .45);
   background: rgb(255 255 255 / .35);
   font-size: 1rem;
   line-height: 1.2;
@@ -720,3 +720,17 @@ legend { padding: 0; font-weight: 580; margin-bottom: .85rem; font-size: 1.05rem
 .walk :focus-visible, .site-foot :focus-visible { outline-color: var(--paper); }
 .prefill-note { margin-top: 1rem; padding: .6rem .9rem; border-radius: .75rem; background: var(--paper); font-weight: 560; display: inline-block; }
 .hero-media figcaption { right: auto; max-width: calc(100% - 2rem); }
+
+.walk-title { display: none; }
+@media (max-width: 1280px) { .rr-steps { grid-template-columns: 1fr; } }
+@media (min-width: 761px) and (max-width: 1024px) {
+  .hero { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .walk-stage { height: 34svh; }
+  .walk-clock { flex-wrap: wrap; row-gap: .25rem; }
+  .walk-title { display: block; order: -1; flex-basis: 100%; color: var(--paper); font-weight: 600; font-size: 1.05rem; }
+  .walk-time { min-width: 0; }
+  .walk-step, .walk-step:first-child, .walk-step:last-child { padding-block: 1.5rem 2rem; }
+  .walk-step:last-child { padding-bottom: 30svh; }
+}

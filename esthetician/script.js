@@ -12,6 +12,7 @@
   const frames = [...document.querySelectorAll('.walk-frames img')];
   const timeEl = document.querySelector('[data-walk-time]');
   const fillEl = document.querySelector('[data-walk-fill]');
+  const titleEl = document.querySelector('[data-walk-title]');
   const TOTAL = 75;
   let current = -1;
 
@@ -22,6 +23,7 @@
     frames.forEach((f, n) => f.classList.toggle('is-active', n === i));
     const minute = Number(steps[i].dataset.minute);
     timeEl.textContent = `Minute ${minute}`;
+    titleEl.textContent = steps[i].querySelector('h3').textContent;
     fillEl.style.transform = `scaleX(${Math.max(minute, 4) / TOTAL})`;
   }
 
@@ -131,6 +133,9 @@
   function resolve(list, type) {
     return list.map((item) => {
       if (item === 'MOIST') return TYPES[type].moist;
+      if (type === 'oily' && item === 'Cream cleanser') return 'Gentle gel cleanser';
+      if (type === 'dry' && item === 'Gentle gel cleanser') return 'Gentle cream cleanser';
+      if (type === 'sensitive' && item === 'Vitamin C serum') return 'Gentle vitamin C, every other morning';
       if (typeof item === 'object') {
         return type === 'sensitive'
           ? `${item.active}: patch test first, then 1 night a week`
