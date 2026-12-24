@@ -1,6 +1,7 @@
 // Revive Chiropractic concept: body map, care tabs, demo booking form.
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const lowerFirst = (t) => (/^[A-Z]{2}/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1));
   const img = (id, w) => `https://images.unsplash.com/photo-${id}?w=${w}&q=70&auto=format&fit=crop`;
 
   /* ---------- Where it hurts ---------- */
@@ -18,7 +19,18 @@
 
   const answer = document.querySelector('.answer');
   const buttons = [...document.querySelectorAll('.spots-list button')];
-  const dots = [...document.querySelectorAll('.figure .spots circle')];
+  const dots = [...document.querySelectorAll('.figure .spots .dot')];
+  // Invisible, larger tap targets behind each small dot.
+  const hits = dots.map((d) => {
+    const hit = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    hit.setAttribute('class', 'hit');
+    hit.setAttribute('cx', d.getAttribute('cx'));
+    hit.setAttribute('cy', d.getAttribute('cy'));
+    hit.setAttribute('r', '22');
+    hit.dataset.spot = d.dataset.spot;
+    d.before(hit);
+    return hit;
+  });
   const concern = document.getElementById('concern');
   let chosen = 'neck';
 
@@ -30,7 +42,7 @@
     dots.forEach((d) => d.classList.toggle('is-on', d.dataset.spot === key));
     answer.querySelector('[data-field=list]').textContent = s.list;
     answer.querySelector('[data-field=note]').textContent = s.note;
-    answer.querySelector('[data-field=book]').textContent = `Book about ${s.concern.toLowerCase()}`;
+    answer.querySelector('[data-field=book]').textContent = `Book about ${lowerFirst(s.concern)}`;
     if (fromUser && !reduce.matches) {
       answer.classList.remove('swap');
       void answer.offsetWidth;
@@ -38,18 +50,29 @@
     }
   }
   buttons.forEach((b) => b.addEventListener('click', () => pickSpot(b.dataset.spot)));
-  dots.forEach((d) => d.addEventListener('click', () => {
+  hits.forEach((d) => d.addEventListener('click', () => {
     pickSpot(d.dataset.spot);
     buttons.find((b) => b.dataset.spot === d.dataset.spot)?.focus({ preventScroll: true });
+    // On phones the answer sits below the figure; bring it into view.
+    const r = answer.getBoundingClientRect();
+    if (r.bottom > window.innerHeight) answer.scrollIntoView({ block: 'nearest', behavior: reduce.matches ? 'auto' : 'smooth' });
   }));
   pickSpot('neck', false);
 
   // Carry the chosen area into the booking form.
-  answer.querySelector('[data-field=book]').addEventListener('click', () => {
+  const filled = document.querySelector('.filled');
+  answer.querySelector('[data-field=book]').addEventListener('click', (e) => {
+    e.preventDefault();
     concern.value = SPOTS[chosen].concern;
     concern.classList.add('is-filled');
+    filled.textContent = `Filled in from your pick: ${SPOTS[chosen].concern}`;
+    document.getElementById('book').scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth' });
+    concern.focus({ preventScroll: true });
   });
-  concern.addEventListener('change', () => concern.classList.toggle('is-filled', !!concern.value));
+  concern.addEventListener('change', () => {
+    concern.classList.toggle('is-filled', !!concern.value);
+    filled.textContent = '';
+  });
 
   /* ---------- Care tabs ---------- */
   const CARE = {
@@ -61,7 +84,7 @@
     },
     spinal: {
       name: 'Spinal correction',
-      what: 'A planned series of adjustments and exercises aimed at how your spine holds its shape over weeks, not just how it feels today.',
+      what: 'Adjustments and exercises over a series of visits, aimed at how your spine holds its position, not only how it feels today.',
       for: 'recurring back and neck pain, posture strain',
       img: '1711998164585-a4b4178d812d', alt: 'A model of a human spine on a stand',
     },
@@ -81,7 +104,7 @@
       name: 'Cupping',
       what: 'Cups create gentle suction that lifts the skin and muscle, easing tightness and helping a stiff area move.',
       for: 'muscle tightness in the back and shoulders',
-      img: '1745327883389-17150e99dcf7', alt: 'A practitioner places a clear cup on a patient’s back',
+      img: '1598555748505-ccca0d9b9f7b', alt: 'Glass cups on a patient’s back during cupping therapy',
     },
     sfma: {
       name: 'Movement assessment (SFMA)',
@@ -124,31 +147,46 @@
     copy.querySelector('[data-field=what]').textContent = c.what;
     copy.querySelector('[data-field=for]').textContent = c.for;
 
-    const old = photo.querySelector('img:last-of-type');
-    const next = old.cloneNode();
-    next.src = img(c.img, 1200);
-    next.alt = c.alt;
-    next.removeAttribute('loading');
+    // Settle any wipe still running: the newest photo becomes the base, older ones go.
+    const imgs = [...photo.querySelectorAll('img')];
+    const base = imgs.at(-1);
+    imgs.forEach((i) => {
+      i.getAnimations().forEach((a) => a.cancel());
+      i.style.clipPath = '';
+      i.onload = i.onerror = null;
+      if (i !== base) i.remove();
+    });
 
-    if (reduce.matches) {
-      old.replaceWith(next);
+    const next = base.cloneNode();
+    next.removeAttribute('loading');
+    next.alt = c.alt;
+    next.src = img(c.img, 1200);
+
+    // Keyboard moves and reduced motion swap instantly; clicks get a short wipe.
+    if (reduce.matches || focus) {
+      base.replaceWith(next);
       return;
     }
     copy.classList.remove('swap');
     void copy.offsetWidth;
     copy.classList.add('swap');
 
-    // New photo wipes in from the left over the old one.
-    photo.querySelectorAll('img').forEach((i) => { if (i !== old) i.remove(); });
+    next.style.clipPath = 'inset(0 100% 0 0)';
     photo.append(next);
     const run = () => {
+      if (!next.isConnected) return;
+      next.style.clipPath = '';
       const a = next.animate(
         [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }],
-        { duration: 520, easing: 'cubic-bezier(.77,0,.175,1)' }
+        { duration: 300, easing: 'cubic-bezier(.77,0,.175,1)' }
       );
-      a.onfinish = () => { if (old.isConnected) old.remove(); };
+      a.onfinish = () => { if (base.isConnected && next.isConnected) base.remove(); };
     };
-    if (next.complete) run(); else { next.style.clipPath = 'inset(0 100% 0 0)'; next.addEventListener('load', () => { next.style.clipPath = ''; run(); }, { once: true }); next.addEventListener('error', () => { next.style.clipPath = ''; old.remove(); }, { once: true }); }
+    if (next.complete && next.naturalWidth) run();
+    else {
+      next.onload = run;
+      next.onerror = () => { if (next.isConnected) next.remove(); };
+    }
   }
 
   tabs.forEach((t, i) => {
@@ -175,18 +213,24 @@
     const data = new FormData(form);
     const name = (data.get('name') || '').trim();
     const phone = (data.get('phone') || '').trim();
+    const nameOk = !!name;
+    const phoneOk = /^[\d\s+().-]+$/.test(phone) && phone.replace(/\D/g, '').length >= 10;
+    const fields = { name: [nameOk, 'your name'], phone: [phoneOk, 'a 10-digit phone number'] };
     const missing = [];
-    if (!name) missing.push('your name');
-    if (phone.replace(/\D/g, '').length < 10) missing.push('a 10-digit phone number');
+    Object.entries(fields).forEach(([key, [ok, label]]) => {
+      const input = form.querySelector(`[name=${key}]`);
+      if (ok) { input.removeAttribute('aria-invalid'); input.removeAttribute('aria-describedby'); }
+      else { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', 'form-error'); missing.push(label); }
+    });
     if (missing.length) {
       error.textContent = `Please add ${missing.join(' and ')}.`;
       error.hidden = false;
-      form.querySelector(!name ? '[name=name]' : '[name=phone]').focus();
+      form.querySelector(!nameOk ? '[name=name]' : '[name=phone]').focus();
       return;
     }
     error.hidden = true;
     const days = data.getAll('day');
-    const about = data.get('concern') ? data.get('concern').toLowerCase() : 'a consultation';
+    const about = data.get('concern') ? lowerFirst(data.get('concern')) : 'a consultation';
     const when = `${days.length ? days.join(', ') : 'any weekday'}, ${String(data.get('time')).toLowerCase()}`;
     done.querySelector('[data-field=summary]').textContent =
       `${name}, we’d call ${phone} about ${about}. Best times: ${when}.`;

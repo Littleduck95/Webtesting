@@ -166,7 +166,8 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px;
   align-items: start;
 }
 .redesign-copy { display: grid; gap: 1rem; }
-.redesign .work > :first-child { grid-row: auto; }
+.redesign .work { grid-template-columns: minmax(0, 1fr); max-inline-size: 52rem; }
+.redesign .work > :first-child { grid-column: auto; grid-row: auto; }
 .redesign .work > :first-child > a { block-size: auto; grid-template-rows: none; }
 .redesign .work > :first-child .frame { aspect-ratio: 16 / 10; block-size: auto; min-block-size: 0; }
 

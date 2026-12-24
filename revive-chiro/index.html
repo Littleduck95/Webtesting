@@ -36,10 +36,10 @@
                 https://images.unsplash.com/photo-1768507423533-b87b62769758?w=1400&q=72&auto=format&fit=crop 1400w,
                 https://images.unsplash.com/photo-1768507423533-b87b62769758?w=2000&q=72&auto=format&fit=crop 2000w"
         sizes="(max-width: 760px) 100vw, 55vw"
-        alt="A chiropractor’s hands adjusting a patient’s upper back on a treatment table"
+        alt="Stock photo of a chiropractor’s hands on a patient’s upper back"
         width="1400" height="2488" fetchpriority="high">
     </div>
-    <p class="context">Dr. Tyler Yungck adjusts, releases and retrains the way you move, so the fix lasts past the table.</p>
+    <p class="context">Dr. Tyler Yungck pairs adjustments with soft tissue work and rehab exercise, so you leave knowing how to keep moving well.</p>
     <div class="action">
       <a class="ts-button" href="#book">Book a consultation</a>
       <a class="call" href="tel:+16186509303">or call 618-650-9303</a>
@@ -71,14 +71,14 @@
             </g>
             <path class="spine" d="M120 86 V262" fill="none" stroke-dasharray="2 9" stroke-linecap="round"/>
             <g class="spots">
-              <circle data-spot="head" cx="120" cy="40" r="9"/>
-              <circle data-spot="jaw" cx="104" cy="68" r="7"/>
-              <circle data-spot="neck" cx="120" cy="98" r="8"/>
-              <circle data-spot="mid-back" cx="120" cy="168" r="9"/>
-              <circle data-spot="low-back" cx="120" cy="240" r="9"/>
-              <circle data-spot="elbow" cx="183" cy="214" r="8"/>
-              <circle data-spot="knee" cx="93" cy="392" r="8"/>
-              <circle data-spot="foot" cx="152" cy="490" r="8"/>
+              <circle class="dot" data-spot="head" cx="120" cy="40" r="9"/>
+              <circle class="dot" data-spot="jaw" cx="104" cy="68" r="7"/>
+              <circle class="dot" data-spot="neck" cx="120" cy="98" r="8"/>
+              <circle class="dot" data-spot="mid-back" cx="120" cy="168" r="9"/>
+              <circle class="dot" data-spot="low-back" cx="120" cy="240" r="9"/>
+              <circle class="dot" data-spot="elbow" cx="183" cy="214" r="8"/>
+              <circle class="dot" data-spot="knee" cx="93" cy="392" r="8"/>
+              <circle class="dot" data-spot="foot" cx="152" cy="490" r="8"/>
             </g>
           </svg>
         </figure>
@@ -110,13 +110,13 @@
       <p class="care-lead">Most visits combine a few of these. Your plan depends on what the assessment finds.</p>
 
       <div class="care-tool">
-        <div class="care-tabs" role="tablist" aria-label="Services" aria-orientation="vertical">
-          <button role="tab" id="tab-adjust" aria-controls="panel-care" aria-selected="true" data-care="adjust">Chiropractic adjustments</button>
-          <button role="tab" id="tab-spinal" aria-controls="panel-care" aria-selected="false" tabindex="-1" data-care="spinal">Spinal correction</button>
-          <button role="tab" id="tab-rehab" aria-controls="panel-care" aria-selected="false" tabindex="-1" data-care="rehab">Rehabilitative exercise</button>
-          <button role="tab" id="tab-myo" aria-controls="panel-care" aria-selected="false" tabindex="-1" data-care="myo">Myofascial release</button>
-          <button role="tab" id="tab-cup" aria-controls="panel-care" aria-selected="false" tabindex="-1" data-care="cup">Cupping</button>
-          <button role="tab" id="tab-sfma" aria-controls="panel-care" aria-selected="false" tabindex="-1" data-care="sfma">Movement assessment (SFMA)</button>
+        <div class="care-tabs" role="tablist" aria-label="Services">
+          <button role="tab" id="tab-adjust" aria-controls="panel-care" aria-selected="true" data-care="adjust"><span>Chiropractic adjustments</span></button>
+          <button role="tab" id="tab-spinal" aria-controls="panel-care" aria-selected="false" tabindex="-1" data-care="spinal"><span>Spinal correction</span></button>
+          <button role="tab" id="tab-rehab" aria-controls="panel-care" aria-selected="false" tabindex="-1" data-care="rehab"><span>Rehabilitative exercise</span></button>
+          <button role="tab" id="tab-myo" aria-controls="panel-care" aria-selected="false" tabindex="-1" data-care="myo"><span>Myofascial release</span></button>
+          <button role="tab" id="tab-cup" aria-controls="panel-care" aria-selected="false" tabindex="-1" data-care="cup"><span>Cupping</span></button>
+          <button role="tab" id="tab-sfma" aria-controls="panel-care" aria-selected="false" tabindex="-1" data-care="sfma"><span>Movement assessment (SFMA)</span></button>
         </div>
 
         <div class="care-panel" id="panel-care" role="tabpanel" aria-labelledby="tab-adjust" tabindex="0">
@@ -126,7 +126,7 @@
           <div class="care-copy">
             <h3 data-field="name">Chiropractic adjustments</h3>
             <p data-field="what">A quick, controlled push on a joint that isn’t moving well, to restore its range and ease the muscles guarding it.</p>
-            <p class="care-for"><span>Often part of care for</span> <span data-field="for">neck pain, mid and low back pain, headaches</span></p>
+            <p class="care-for"><span>May be part of care for</span> <span data-field="for">neck pain, mid and low back pain, headaches</span></p>
           </div>
         </div>
       </div>
@@ -137,7 +137,7 @@
       <img src="https://images.unsplash.com/photo-1745327883389-17150e99dcf7?w=2000&q=70&auto=format&fit=crop" alt="A practitioner places a clear cupping cup on a patient’s back" width="2000" height="1333" loading="lazy">
       <div class="hl-copy">
         <h2 id="hl-title">Hands-on, not just a quick crack</h2>
-        <p>Soft tissue work like cupping and myofascial release loosens the muscle around a joint, so adjustments hold and exercise feels easier.</p>
+        <p>Cupping and myofascial release work on the muscle around a joint, alongside adjustments and the exercises you take home.</p>
       </div>
     </section>
 
@@ -169,7 +169,7 @@
     <section class="doctor" id="dr-tyler" aria-labelledby="dr-title">
       <div class="dr-name">
         <h2 id="dr-title">Dr. Tyler Yungck</h2>
-        <p>Board certified, licensed chiropractor and founder of Revive Chiropractic. He grew up in the Edwardsville area and opened his practice to serve the community he’s from.</p>
+        <p>Board certified, licensed chiropractor and founder of Revive Chiropractic. He grew up in the Edwardsville area and has a passion for serving that community.</p>
       </div>
       <dl class="path">
         <div>
@@ -187,7 +187,27 @@
       </dl>
     </section>
 
-    <!-- 7. Visit -->
+    <!-- 7. Patient words -->
+    <section class="words" aria-labelledby="words-title">
+      <h2 id="words-title">From patients</h2>
+      <p class="sample-note">Quoted from reviews on the clinic’s current site.</p>
+      <div class="quotes">
+        <figure>
+          <blockquote><p>“Best chiropractor and best doctor I’ve ever been to.”</p></blockquote>
+          <figcaption>Trevor</figcaption>
+        </figure>
+        <figure>
+          <blockquote><p>“I highly recommend Dr. Tyler. He is genuine and wants to help you feel better…”</p></blockquote>
+          <figcaption>Shannon</figcaption>
+        </figure>
+        <figure>
+          <blockquote><p>“Since beginning treatment with Dr. Tyler, I have been waking up with less and less back pain.”</p></blockquote>
+          <figcaption>David</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 8. Visit -->
     <section class="visit" id="visit" aria-labelledby="visit-title">
       <h2 id="visit-title">Find us</h2>
       <div class="visit-grid">
@@ -200,12 +220,12 @@
           <div><dt>Phone</dt><dd><a href="tel:+16186509303">618-650-9303</a></dd></div>
           <div><dt>Email</dt><dd><a href="mailto:dryungck@gmail.com">dryungck@gmail.com</a></dd></div>
           <div><dt>Hours</dt><dd>Call for current hours</dd></div>
-          <div><dt>Social</dt><dd><a href="https://www.facebook.com/Dr-Tyler-Yungck-at-Revive-Chiropractic" rel="noopener" target="_blank">Facebook</a></dd></div>
+          <div><dt>Social</dt><dd><a href="https://www.facebook.com/Dr-Tyler-Yungck-at-Revive-Chiropractic-559203174435196/" rel="noopener" target="_blank">Facebook</a></dd></div>
         </dl>
       </div>
     </section>
 
-    <!-- 8. Book -->
+    <!-- 9. Book -->
     <section class="book" id="book" aria-labelledby="book-title">
       <div class="book-head">
         <h2 id="book-title">Book a consultation</h2>
@@ -230,6 +250,7 @@
             <option>Plantar fasciitis</option>
             <option>Something else</option>
           </select>
+          <p class="filled" aria-live="polite"></p>
         </div>
 
         <fieldset class="field">
@@ -254,15 +275,15 @@
 
         <div class="row">
           <label class="text">Name<input name="name" autocomplete="name" required></label>
-          <label class="text">Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+          <label class="text">Phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
         </div>
 
-        <p class="error" role="alert" hidden></p>
+        <p class="error" id="form-error" role="alert" hidden></p>
         <button class="ts-button send" type="submit">Request a call back</button>
       </form>
 
-      <div class="done" hidden tabindex="-1">
-        <h3>Request ready</h3>
+      <div class="done" role="status" aria-labelledby="done-title" hidden tabindex="-1">
+        <h3 id="done-title">Request ready</h3>
         <p data-field="summary"></p>
         <p class="done-note">This is a demo, so nothing was sent. To book for real, call <a href="tel:+16186509303">618-650-9303</a>.</p>
         <button type="button" class="again">Edit request</button>
@@ -272,7 +293,7 @@
 
   <footer class="foot">
     <p><strong>Revive Chiropractic</strong> · 1011 Century Drive, Edwardsville, IL 62025 · <a href="tel:+16186509303">618-650-9303</a></p>
-    <p>This page is an unofficial design concept. Facts come from the clinic’s public website; the first-visit outline and form are samples. Photos from <a href="https://unsplash.com">Unsplash</a>. Font: Public Sans, <a href="OFL.txt">SIL Open Font License</a>. <a href="../index.html">Back to all demos</a>.</p>
+    <p>This page is an unofficial design concept. Names, credentials, contact details, services, conditions and patient quotes come from the clinic’s public website. Service descriptions, condition pairings, the first-visit outline and the form are concept copy, not the clinic’s own. Photos from <a href="https://unsplash.com">Unsplash</a>. Font: Public Sans, <a href="OFL.txt">SIL Open Font License</a>. <a href="../index.html">Back to all demos</a>.</p>
   </footer>
 </body>
 </html>

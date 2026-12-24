@@ -7,6 +7,7 @@
   --ink: #1d1b18;
   --muted: #5d574f;
   --line: #d3c9b9;
+  --control: #857b6c;
   --sage: #2f5a4c;
   --sage-ink: #f4efe7;
   --glow: #e9b779;
@@ -59,6 +60,9 @@ a { color: inherit; text-underline-offset: .2em; }
   position: relative;
 }
 .opening > .menu a { color: var(--lit); }
+.opening > .menu > a[rel~=home] { overflow-wrap: normal; }
+.opening nav > .ts-routes[popover] { --ink: #2a2622; --paper: var(--lit); border: 1px solid #3a352f; }
+:is(.concept, .opening, .foot, .highlight) :focus-visible { outline-color: var(--glow); }
 .opening > .menu > a:not([rel~=home]) { color: #d9d0c3; }
 .opening > .title { color: var(--lit); }
 .opening > .context { color: #d9d0c3; }
@@ -93,8 +97,11 @@ a { color: inherit; text-underline-offset: .2em; }
 }
 
 @media (min-width: 761px) {
-  .opening { grid-template-columns: 1fr 2.7fr 1.7fr; }
+  .opening { grid-template-columns: minmax(11rem, 1fr) 2.7fr 1.7fr; }
   .opening > .title { max-inline-size: none; font-size: clamp(2.2rem, 4.6vw, 5.5rem); }
+}
+@media (min-width: 761px) and (max-width: 960px) {
+  .opening > .menu > a[rel~=home] { font-size: 1.25rem; }
 }
 @media (max-width: 760px) {
   .opening > .action { justify-items: center; }
@@ -127,7 +134,7 @@ main h2 {
 .figure .body :is(circle, .torso) { fill: var(--linen); }
 .figure .body circle { stroke-width: 6; }
 .figure .spine { stroke: #b9ad99; stroke-width: 5; }
-.figure .spots circle {
+.figure .spots .dot {
   fill: var(--paper);
   stroke: var(--ink);
   stroke-width: 2.5;
@@ -136,10 +143,12 @@ main h2 {
   transform-origin: center;
   transition: fill 200ms var(--ease-out), stroke 200ms var(--ease-out), transform 260ms var(--ease-out);
 }
-.figure .spots circle:hover { transform: scale(1.15); }
-.figure .spots circle.is-on { fill: var(--sage); stroke: var(--sage); transform: scale(1.3); }
+.figure .spots .hit { fill: transparent; stroke: none; cursor: pointer; }
+.figure .spots .dot { pointer-events: none; }
+.figure .spots .hit:hover + .dot { transform: scale(1.15); }
+.figure .spots .dot.is-on { fill: var(--sage); stroke: var(--sage); transform: scale(1.3); }
 @media (prefers-reduced-motion: no-preference) {
-  .figure .spots circle.is-on { animation: pulse 2.4s var(--ease-out) infinite; }
+  .figure .spots circle.is-on { animation: pulse 2.4s var(--ease-out) 3; }
   @keyframes pulse {
     0%, 100% { stroke-width: 2.5; stroke-opacity: 1; }
     50% { stroke-width: 9; stroke-opacity: .25; }
@@ -156,7 +165,7 @@ main h2 {
   min-height: 44px;
   padding: .5rem 1rem;
   border-radius: 999px;
-  border: 1.5px solid var(--line);
+  border: 1.5px solid var(--control);
   background: transparent;
   color: var(--ink);
   cursor: pointer;
@@ -221,8 +230,9 @@ main h2 {
   min-height: 48px;
   cursor: pointer;
   position: relative;
-  transition: color 180ms var(--ease-out), padding-left 260ms var(--ease-out);
+  transition: color 180ms var(--ease-out);
 }
+.care-tabs [role=tab] > span { display: inline-block; transition: transform 260ms var(--ease-out); }
 .care-tabs [role=tab]::before {
   content: "";
   position: absolute; left: 0; top: 50%;
@@ -232,7 +242,8 @@ main h2 {
 }
 .care-tabs [role=tab]:hover { color: var(--lit); }
 .care-tabs [role=tab]:focus-visible, .care :focus-visible { outline-color: var(--glow); }
-.care-tabs [role=tab][aria-selected=true] { color: var(--lit); padding-left: 1.4rem; }
+.care-tabs [role=tab][aria-selected=true] { color: var(--lit); }
+.care-tabs [role=tab][aria-selected=true] > span { transform: translateX(1.4rem); }
 .care-tabs [role=tab][aria-selected=true]::before { transform: scaleX(1); }
 
 .care-panel { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(1.25rem, 3vw, 2.5rem); align-items: end; }
@@ -261,7 +272,7 @@ main h2 {
 .highlight img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 68% 72%; }
 .highlight::before {
   content: ""; position: absolute; inset: 0; z-index: 1;
-  background: linear-gradient(to top, rgb(15 13 11 / .82), rgb(15 13 11 / .2) 55%, transparent);
+  background: linear-gradient(to top, rgb(15 13 11 / .88), rgb(15 13 11 / .7) 40%, rgb(15 13 11 / .3) 70%, transparent);
 }
 .hl-copy { position: relative; z-index: 2; padding: var(--pad); max-width: 44rem; }
 .hl-copy p { font-size: 1.125rem; color: #e6ddd0; margin: 1rem 0 0; }
@@ -292,9 +303,19 @@ main h2 {
 .dr-name p { font-size: 1.125rem; color: var(--muted); max-width: 32rem; margin: 1.5rem 0 0; }
 .path { margin: 0; display: grid; gap: 0; }
 .path > div { border-top: 1px solid var(--line); padding: 1.1rem 0; display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem; }
+@media (max-width: 1000px) { .path > div { grid-template-columns: minmax(0, 1fr); gap: .2rem; } }
 .path > div:last-child { border-bottom: 1px solid var(--line); }
 .path dt { font-weight: 600; color: var(--sage); }
 .path dd { margin: 0; }
+
+/* ---------- Patient words ---------- */
+.words { background: var(--linen); }
+.quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); }
+.quotes figure { margin: 0; border-top: 1.5px solid var(--ink); padding-top: 1.25rem; display: grid; gap: 1rem; align-content: start; }
+.quotes blockquote { margin: 0; }
+.quotes blockquote p { margin: 0; font-size: clamp(1.25rem, 1.7vw, 1.6rem); line-height: 1.3; letter-spacing: -.01em; font-weight: 600; }
+.quotes figcaption { color: var(--muted); }
+@media (max-width: 760px) { .quotes { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- Visit ---------- */
 .visit { background: var(--shade); color: var(--lit); }
@@ -331,7 +352,7 @@ main h2 {
   width: 100%;
   min-height: 48px;
   padding: .6rem .8rem;
-  border: 1.5px solid var(--line);
+  border: 1.5px solid var(--control);
   border-radius: .45rem;
   background: #fbf8f3;
   color: var(--ink);
@@ -345,7 +366,7 @@ main h2 {
 .chips span {
   display: inline-flex; align-items: center;
   min-height: 44px; padding: .45rem 1rem;
-  border: 1.5px solid var(--line); border-radius: 999px;
+  border: 1.5px solid var(--control); border-radius: 999px;
   transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
 }
 .chips label:hover span { border-color: var(--ink); }
@@ -355,6 +376,9 @@ main h2 {
 .text { display: grid; gap: .45rem; font-weight: 600; }
 .text input { font-weight: 400; }
 .error { margin: 0; color: #9b2c1f; font-weight: 600; }
+.book [aria-invalid=true] { border-color: #9b2c1f !important; }
+.filled { margin: .5rem 0 0; color: var(--sage); font-weight: 600; font-size: .95rem; }
+.filled:empty { display: none; }
 .send { justify-self: start; }
 
 .done {
@@ -381,10 +405,14 @@ main h2 {
 .foot a { color: #d9d0c3; }
 
 /* ---------- Responsive ---------- */
+@media (max-width: 1200px) {
+  .care-panel { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .care-photo { aspect-ratio: 16 / 10; }
+}
 @media (max-width: 1000px) {
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2rem; }
   .care-tool { grid-template-columns: minmax(0, 1fr); }
-  .care-tabs { display: flex; overflow-x: auto; border-top: 0; gap: .5rem; scrollbar-width: none; padding-bottom: .25rem; }
+  .care-tabs { display: flex; overflow-x: auto; border-top: 0; gap: .5rem; scrollbar-width: none; padding: 6px; margin: -6px; scroll-padding-inline: 1.5rem; }
   .care-tabs::-webkit-scrollbar { display: none; }
   .care-tabs [role=tab] {
     flex: none; white-space: nowrap;
@@ -392,7 +420,8 @@ main h2 {
     padding: .55rem 1rem; font-size: 1rem;
   }
   .care-tabs [role=tab]::before { display: none; }
-  .care-tabs [role=tab][aria-selected=true] { padding-left: 1rem; background: var(--lit); color: var(--shade); border-color: var(--lit); }
+  .care-tabs [role=tab][aria-selected=true] > span { transform: none; }
+  .care-tabs [role=tab][aria-selected=true] { background: var(--lit); color: var(--shade); border-color: var(--lit); }
 }
 @media (max-width: 760px) {
   .map { grid-template-columns: minmax(0, 1fr); }
@@ -403,5 +432,6 @@ main h2 {
   .steps { grid-template-columns: minmax(0, 1fr); }
   .row { grid-template-columns: minmax(0, 1fr); }
   .path > div { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
-  .highlight { min-height: 34rem; }
+  .highlight { min-height: 36rem; }
+  .highlight img { object-position: 72% 30%; }
 }
