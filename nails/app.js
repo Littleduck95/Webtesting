@@ -318,7 +318,7 @@
     const d = describe(s);
     summaryShort.forEach(n => (n.textContent = d.short));
     clearTimeout(liveTimer);
-    liveTimer = setTimeout(() => { priceLive.textContent = `Estimated total $${q.price}, ${fmtMins(q.mins).toLowerCase()}.`; }, 450);
+    if (save) liveTimer = setTimeout(() => { priceLive.textContent = `Estimated total $${q.price}, ${fmtMins(q.mins).toLowerCase()}.`; }, 450);
     if (bookSetText && !bookSet.hidden) bookSetText.textContent = setLine(d, q);
     if (save) { try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch (e) { /* private mode */ } }
     return { s, q, d };
