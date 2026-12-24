@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hue &amp; Cry Color Studio · Blondes, coppers and vivids</title>
+  <meta name="description" content="A demo website for a fictional hair color studio: balayage, blonding, copper and vivid color, with a shade explorer and price estimator.">
+  <meta name="theme-color" content="#160e0c">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-head" data-head>
+    <a class="brand" href="#top" rel="home">Hue &amp; Cry</a>
+    <nav class="nav" aria-label="Main">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list" data-nav-toggle>Menu</button>
+      <ul id="nav-list" data-nav-list>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#shades">Shades</a></li>
+        <li><a href="#prices">Prices</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li class="nav-cta"><a href="#book">Book a consultation</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- OPENING: full-screen sliding hero -->
+    <section class="hero" id="top" aria-roledescription="carousel" aria-label="Recent color work">
+      <div class="hero-slides" data-hero>
+        <figure role="group" aria-roledescription="slide" aria-label="1 of 4" class="hero-slide is-active" data-shade="Lavender vivid" style="--tone:#b9a3d6">
+          <img src="https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=1800&q=75&auto=format&fit=crop"
+               srcset="https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=800&q=70&auto=format&fit=crop 800w,
+                       https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=1400&q=72&auto=format&fit=crop 1400w,
+                       https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=2200&q=72&auto=format&fit=crop 2200w"
+               sizes="(min-width: 861px) 60vw, 100vw" alt="Long wavy hair in a soft lavender vivid shade" fetchpriority="high">
+        </figure>
+        <figure role="group" aria-roledescription="slide" aria-label="2 of 4" class="hero-slide" data-shade="Copper red" style="--tone:#c4572a" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1526510747491-58f928ec870f?w=1800&q=75&auto=format&fit=crop"
+               srcset="https://images.unsplash.com/photo-1526510747491-58f928ec870f?w=800&q=70&auto=format&fit=crop 800w,
+                       https://images.unsplash.com/photo-1526510747491-58f928ec870f?w=1400&q=72&auto=format&fit=crop 1400w,
+                       https://images.unsplash.com/photo-1526510747491-58f928ec870f?w=2200&q=72&auto=format&fit=crop 2200w"
+               sizes="(min-width: 861px) 60vw, 100vw" alt="Shoulder-length copper red hair against a brick wall" loading="lazy">
+        </figure>
+        <figure role="group" aria-roledescription="slide" aria-label="3 of 4" class="hero-slide" data-shade="Honey blonde" style="--tone:#d9a35c" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?w=1800&q=75&auto=format&fit=crop"
+               srcset="https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?w=800&q=70&auto=format&fit=crop 800w,
+                       https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?w=1400&q=72&auto=format&fit=crop 1400w,
+                       https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?w=2200&q=72&auto=format&fit=crop 2200w"
+               sizes="(min-width: 861px) 60vw, 100vw" alt="Long curly honey blonde hair against a pink wall" loading="lazy">
+        </figure>
+        <figure role="group" aria-roledescription="slide" aria-label="4 of 4" class="hero-slide" data-shade="Buttery blonde" style="--tone:#d6b27a" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=1800&q=75&auto=format&fit=crop"
+               srcset="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=800&q=70&auto=format&fit=crop 800w,
+                       https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=1400&q=72&auto=format&fit=crop 1400w,
+                       https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=2200&q=72&auto=format&fit=crop 2200w"
+               sizes="(min-width: 861px) 60vw, 100vw" alt="Shoulder-length buttery blonde hair in warm sunlight" loading="lazy">
+        </figure>
+      </div>
+
+      <div class="hero-copy">
+        <h1 class="hero-title ts-title">Hair color for blondes, coppers and vivids.</h1>
+        <p class="hero-lede">Every appointment starts with a consultation and a strand test, so the shade you leave with is the one we agreed on.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#book">Book a consultation</a>
+          <a class="btn btn-ghost" href="#shades">Explore shades</a>
+        </div>
+      </div>
+
+      <div class="hero-controls">
+        <p class="hero-now" aria-live="off" data-hero-now><span class="sr-only">Now showing: </span><span data-hero-label>Lavender vivid</span></p>
+        <div class="hero-dots" role="group" aria-label="Choose a slide" data-hero-dots>
+          <button type="button" aria-label="Slide 1: Lavender vivid" aria-current="true"><span></span></button>
+          <button type="button" aria-label="Slide 2: Copper red"><span></span></button>
+          <button type="button" aria-label="Slide 3: Honey blonde"><span></span></button>
+          <button type="button" aria-label="Slide 4: Buttery blonde"><span></span></button>
+        </div>
+        <button class="hero-pause" type="button" data-hero-pause>Pause</button>
+      </div>
+    </section>
+
+    <!-- RESULTS: before/after drag slider -->
+    <section class="results" id="results" aria-labelledby="results-title">
+      <div class="results-copy">
+        <h2 id="results-title" class="ts-title">Flat brown to bronde, one visit.</h2>
+        <p>Hand-painted balayage keeps your natural root, so regrowth blends in. Most clients come back after 12 to 16 weeks for a gloss, not a full redo.</p>
+        <p class="note">Demo: the “before” side is the same photo with the color digitally muted.</p>
+      </div>
+      <div class="compare" data-compare style="--pos:50%">
+        <img class="compare-after" src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1200&h=1400&q=75&auto=format&fit=crop" alt="After: brown hair with caramel balayage ribbons" loading="lazy" width="1200" height="1400">
+        <img class="compare-before" src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1200&h=1400&q=75&auto=format&fit=crop" alt="" loading="lazy" width="1200" height="1400">
+        <span class="compare-tag compare-tag-before" aria-hidden="true">Before</span>
+        <span class="compare-tag compare-tag-after" aria-hidden="true">After</span>
+        <div class="compare-handle" aria-hidden="true"><span></span></div>
+        <label class="sr-only" for="compare-range">Drag to compare before and after</label>
+        <input id="compare-range" class="compare-range" type="range" min="0" max="100" value="50" data-compare-range>
+      </div>
+    </section>
+
+    <!-- SHADES: interactive shade explorer -->
+    <section class="shades" id="shades" aria-labelledby="shades-title">
+      <div class="shades-head">
+        <h2 id="shades-title" class="ts-title">Find your shade before you sit in the chair.</h2>
+        <p>Pick a family, then a tone. You’ll see how much upkeep it needs and roughly what it costs.</p>
+      </div>
+
+      <div class="shades-tabs" role="tablist" aria-label="Shade families" data-family-tabs></div>
+
+      <div class="shades-stage" data-shade-stage>
+        <div class="shades-visual">
+          <div class="strand" data-strand aria-hidden="true"></div>
+          <img class="shades-photo" data-shade-photo alt="" loading="lazy">
+        </div>
+        <div class="shades-detail">
+          <div class="swatches" role="radiogroup" aria-label="Tones" data-swatches></div>
+          <h3 class="shade-name ts-title" data-shade-name></h3>
+          <p class="shade-desc" data-shade-desc></p>
+          <dl class="shade-facts">
+            <div><dt>Upkeep</dt><dd data-shade-upkeep></dd></div>
+            <div><dt>Time in chair</dt><dd data-shade-time></dd></div>
+            <div><dt>From</dt><dd data-shade-price></dd></div>
+          </dl>
+          <button class="btn btn-solid" type="button" data-shade-pick>Use this shade in my request</button>
+          <p class="shade-picked" data-shade-picked aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICES: drop-picker estimator -->
+    <section class="prices" id="prices" aria-labelledby="prices-title">
+      <div class="prices-head">
+        <h2 id="prices-title" class="ts-title">Estimate your price.</h2>
+        <p>Longer and thicker hair takes more product and time. Your colorist confirms the final price at the consultation.</p>
+      </div>
+
+      <form class="estimator" data-estimator>
+        <div class="field">
+          <label for="est-service">Service</label>
+          <div class="select">
+            <select id="est-service" name="service">
+              <option value="roots">Root touch-up</option>
+              <option value="gloss">Gloss or toner refresh</option>
+              <option value="partial">Partial highlights</option>
+              <option value="full">Full highlights</option>
+              <option value="balayage" selected>Balayage</option>
+              <option value="copper">All-over copper or red</option>
+              <option value="vivid">Vivid or pastel</option>
+              <option value="correction">Color correction</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="est-length">Hair length</label>
+          <div class="select">
+            <select id="est-length" name="length">
+              <option value="short">Above the chin</option>
+              <option value="shoulder" selected>Chin to shoulder</option>
+              <option value="long">Past the shoulder</option>
+              <option value="xlong">Mid-back or longer</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="est-density">Thickness</label>
+          <div class="select">
+            <select id="est-density" name="density">
+              <option value="fine">Fine</option>
+              <option value="medium" selected>Medium</option>
+              <option value="thick">Thick or coily</option>
+            </select>
+          </div>
+        </div>
+        <fieldset class="field addons">
+          <legend>Add-ons</legend>
+          <label><input type="checkbox" name="bond" value="35"> Bond builder <span>+$35</span></label>
+          <label><input type="checkbox" name="gloss" value="45"> Gloss finish <span>+$45</span></label>
+          <label><input type="checkbox" name="cut" value="65"> Cut and style <span>+$65</span></label>
+        </fieldset>
+
+        <output class="estimate" for="est-service est-length est-density" aria-live="polite" data-estimate>
+          <span class="estimate-range" data-est-range>$220–$280</span>
+          <span class="estimate-time" data-est-time></span>
+          <span class="estimate-note" data-est-note></span>
+        </output>
+      </form>
+      <p class="note">Sample prices for a fictional studio.</p>
+    </section>
+
+    <!-- METHOD -->
+    <section class="method" aria-labelledby="method-title">
+      <h2 id="method-title" class="ts-title">How a color appointment works</h2>
+      <ol class="method-list">
+        <li>
+          <h3>Consultation</h3>
+          <p>Fifteen minutes, free. Bring photos of shades you like and ones you don’t. We look at your hair in daylight and ask about past color.</p>
+        </li>
+        <li>
+          <h3>Strand test</h3>
+          <p>For lightening and vivids we test a hidden section first. It shows how your hair lifts and whether it can take the plan today.</p>
+        </li>
+        <li>
+          <h3>Formula</h3>
+          <p>Your colorist mixes a formula for your hair and writes it on your client card, so any of us can repeat it next time.</p>
+        </li>
+        <li>
+          <h3>Aftercare</h3>
+          <p>You leave with a written routine and a gloss date. Vivids fade fastest; we tell you which shampoos slow that down.</p>
+        </li>
+      </ol>
+      <figure class="method-photo">
+        <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=1400&q=72&auto=format&fit=crop" alt="A colorist blow-drying a client’s hair in a bright salon" loading="lazy" width="1400" height="934">
+      </figure>
+    </section>
+
+    <!-- LIMITS -->
+    <section class="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title" class="ts-title">When we’ll suggest another plan</h2>
+      <div class="limits-grid">
+        <div>
+          <h3>Box dye on the lengths</h3>
+          <p>Going lighter over home color usually takes two or three sessions. We book a correction consultation first and quote per hour.</p>
+        </div>
+        <div>
+          <h3>Recent relaxer or keratin</h3>
+          <p>Bleach on freshly treated hair can snap it. We wait at least two weeks and always strand test.</p>
+        </div>
+        <div>
+          <h3>First-time color</h3>
+          <p>New clients need a patch test 48 hours before any permanent color. It takes five minutes and can be done at the consultation.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK: carousel -->
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="work-head">
+        <h2 id="work-title" class="ts-title">Recent color</h2>
+        <div class="work-nav">
+          <button type="button" class="round" aria-label="Previous photos" data-carousel-prev>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button type="button" class="round" aria-label="Next photos" data-carousel-next>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+      <ul class="carousel" data-carousel tabindex="0" aria-label="Recent color photos, scroll sideways">
+        <li><figure><img src="https://images.unsplash.com/photo-1554519515-242161756769?w=800&h=1000&q=72&auto=format&fit=crop" alt="Long hair in a purple, blue and rainbow vivid" loading="lazy" width="800" height="1000"><figcaption>Rainbow vivid <span>6 hours</span></figcaption></figure></li>
+        <li><figure><img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=800&h=1000&q=72&auto=format&fit=crop" alt="Auburn hair with soft face-framing layers" loading="lazy" width="800" height="1000"><figcaption>Auburn gloss <span>90 minutes</span></figcaption></figure></li>
+        <li><figure><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&h=1000&q=72&auto=format&fit=crop" alt="Long soft brunette hair with a glossy finish" loading="lazy" width="800" height="1000"><figcaption>Soft brunette gloss <span>75 minutes</span></figcaption></figure></li>
+        <li><figure><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=800&h=1000&q=72&auto=format&fit=crop" alt="Long bronde hair with a lived-in root" loading="lazy" width="800" height="1000"><figcaption>Lived-in bronde <span>3.5 hours</span></figcaption></figure></li>
+        <li><figure><img src="https://images.unsplash.com/photo-1576828831022-ca41d3905fb7?w=800&h=1000&q=72&auto=format&fit=crop" alt="A short chestnut bob against a hot pink wall" loading="lazy" width="800" height="1000"><figcaption>Chestnut bob <span>2 hours</span></figcaption></figure></li>
+        <li><figure><img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=800&h=1000&q=72&auto=format&fit=crop" alt="Voluminous natural curls with a glossy dark brown finish" loading="lazy" width="800" height="1000"><figcaption>Gloss on natural curls <span>1 hour</span></figcaption></figure></li>
+        <li><figure><img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=800&h=1000&q=72&auto=format&fit=crop" alt="A colorist blow-drying toned light brown hair with a round brush" loading="lazy" width="800" height="1000"><figcaption>Toner and blow-dry <span>75 minutes</span></figcaption></figure></li>
+      </ul>
+    </section>
+
+    <!-- VOICES -->
+    <section class="voices" aria-labelledby="voices-title">
+      <h2 id="voices-title" class="sr-only">What clients say</h2>
+      <div class="voices-stage" data-quotes>
+        <blockquote class="quote is-active">
+          <p>“I came in with three years of box dye and a photo of a copper I thought was impossible. It took two visits and it’s the best my hair has looked.”</p>
+          <footer>Sample review, color correction</footer>
+        </blockquote>
+        <blockquote class="quote" inert>
+          <p>“They talked me out of platinum in one sitting and into a honey blonde I can actually keep up with. My roots grow out soft.”</p>
+          <footer>Sample review, balayage</footer>
+        </blockquote>
+        <blockquote class="quote" inert>
+          <p>“My lavender lasted five weeks because they gave me a written aftercare list. Nobody had ever done that before.”</p>
+          <footer>Sample review, vivid color</footer>
+        </blockquote>
+      </div>
+      <div class="voices-pick" role="group" aria-label="Choose a review" data-quote-pick>
+        <button type="button" aria-pressed="true">Correction</button>
+        <button type="button" aria-pressed="false">Balayage</button>
+        <button type="button" aria-pressed="false">Vivid</button>
+      </div>
+    </section>
+
+    <!-- BOOK: consultation brief -->
+    <section class="book" id="book" aria-labelledby="book-title">
+      <div class="book-head">
+        <h2 id="book-title" class="ts-title">Request a color consultation</h2>
+        <p>Tell us where your hair is now and where you’d like it to go. We reply within one working day with a time.</p>
+      </div>
+      <form class="brief" data-brief novalidate>
+        <div class="field">
+          <label for="b-name">Your name</label>
+          <input id="b-name" name="name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="b-contact">Email or phone</label>
+          <input id="b-contact" name="contact" required>
+        </div>
+        <div class="field">
+          <label for="b-now">Your hair now</label>
+          <div class="select">
+            <select id="b-now" name="now">
+              <option>Natural, never colored</option>
+              <option>Salon color in the last year</option>
+              <option>Box dye in the last two years</option>
+              <option>Bleached or lightened</option>
+              <option>Not sure</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="b-goal">Shade you’re after</label>
+          <input id="b-goal" name="goal" placeholder="e.g. Honey blonde, or ‘not sure yet’" data-brief-goal>
+        </div>
+        <div class="field">
+          <label for="b-when">Best days</label>
+          <div class="select">
+            <select id="b-when" name="when">
+              <option>Any day</option>
+              <option>Weekdays</option>
+              <option>Weekday evenings</option>
+              <option>Saturdays</option>
+            </select>
+          </div>
+        </div>
+        <div class="field field-wide">
+          <label for="b-notes">Anything else? <span class="opt">Optional</span></label>
+          <textarea id="b-notes" name="notes" rows="3" placeholder="Allergies, recent treatments, an event date"></textarea>
+        </div>
+        <div class="brief-action">
+          <button class="btn btn-solid" type="submit">Preview request</button>
+          <p class="note">Demo site: nothing is sent. You’ll see a preview of your request.</p>
+        </div>
+        <div class="brief-result" data-brief-result tabindex="-1" hidden></div>
+      </form>
+    </section>
+
+    <!-- VISIT -->
+    <section class="visit" id="visit" aria-labelledby="visit-title">
+      <div class="visit-copy">
+        <h2 id="visit-title" class="ts-title">Visit the studio</h2>
+        <dl class="visit-facts">
+          <div><dt>Address</dt><dd>000 Example Street, Suite 2<br>Your City</dd></div>
+          <div><dt>Phone</dt><dd><a href="tel:+15550100000">(555) 010-0000</a></dd></div>
+          <div><dt>Hours</dt><dd>Tue–Fri 10am–8pm<br>Sat 9am–5pm<br>Sun–Mon closed</dd></div>
+        </dl>
+        <details class="faq">
+          <summary>How long does balayage take?</summary>
+          <p>Usually three to four hours including toner and blow-dry. Very long or thick hair can take five.</p>
+        </details>
+        <details class="faq">
+          <summary>Do I need to wash my hair before coming in?</summary>
+          <p>Come with hair washed a day or two before, without heavy oils or dry shampoo.</p>
+        </details>
+        <details class="faq">
+          <summary>What’s your cancellation policy?</summary>
+          <p>Please give 48 hours’ notice. Late cancellations for appointments over three hours may be charged 50%.</p>
+        </details>
+      </div>
+      <figure class="visit-photo">
+        <img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?w=1200&q=72&auto=format&fit=crop" alt="Salon interior with black styling chairs and round mirrors" loading="lazy" width="1200" height="800">
+      </figure>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <p class="foot-brand ts-title">Hue &amp; Cry</p>
+    <p>A fictional color studio made as a website demo. Names, prices, reviews and contact details are placeholders.</p>
+    <p>Photos from <a href="https://unsplash.com" rel="noopener">Unsplash</a>. Type: Bricolage Grotesque and Familjen Grotesk (SIL Open Font License).</p>
+  </footer>
+</body>
+</html>
