@@ -155,6 +155,21 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px;
   .site a:hover .frame img { transform: scale(1.03); }
 }
 
+/* Redesign of a real site: same columns as the opening, one wide tile. */
+.redesign {
+  border-block-start: 1px solid var(--line);
+  padding-block: clamp(3rem, 7vw, 7rem);
+  display: grid;
+  grid-template-columns: minmax(14rem, 3fr) 9fr;
+  column-gap: var(--space);
+  row-gap: 1.5rem;
+  align-items: start;
+}
+.redesign-copy { display: grid; gap: 1rem; }
+.redesign .work > :first-child { grid-row: auto; }
+.redesign .work > :first-child > a { block-size: auto; grid-template-rows: none; }
+.redesign .work > :first-child .frame { aspect-ratio: 16 / 10; block-size: auto; min-block-size: 0; }
+
 /* Comparison table */
 main { padding: 0 var(--space); }
 
@@ -240,7 +255,7 @@ h2 {
   .work > :first-child .name { font-size: inherit; }
   .work > :first-child > a { block-size: auto; grid-template-rows: none; }
   .work > :first-child .frame { aspect-ratio: 16 / 10; block-size: auto; min-block-size: 0; }
-  .compare, .notes { grid-template-columns: minmax(0, 1fr); }
+  .compare, .notes, .redesign { grid-template-columns: minmax(0, 1fr); }
   .compare table, .notes p { grid-column: 1; grid-row: auto; }
   .notes h2 { grid-row: auto; }
   .lead { max-inline-size: 48ch; }
