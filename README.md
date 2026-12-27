@@ -1,10 +1,11 @@
 # Webtesting
 
-A gallery of six demo websites for beauty and wellness businesses, plus a redesign concept for a real chiropractic clinic. Open `index.html` at the repo root to browse them.
+A gallery of seven demo websites for beauty and wellness businesses, plus a redesign concept for a real chiropractic clinic. Open `index.html` at the repo root to browse them.
 
 Each site lives in its own self-contained folder (plain HTML/CSS/JS, no build step):
 
 - `/hair-color/`
+- `/wren-hair/`
 - `/hair-extensions-events/`
 - `/nails/`
 - `/lashes/`
