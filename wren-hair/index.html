@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wren Hair Studio · Balayage &amp; lived-in color (demo)</title>
+<meta name="description" content="Wren Hair Studio is a fictional demo salon for hand-painted balayage and lived-in color. Prices, openings and booking on one page.">
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url("assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Bricolage Grotesque";src:url("assets/fonts/bricolage-grotesque-latin-ext.woff2") format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Hanken Grotesk";src:url("assets/fonts/hanken-grotesk-latin.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Hanken Grotesk";src:url("assets/fonts/hanken-grotesk-latin-ext.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  color-scheme:light;
+  --ink:#1c1216;
+  --ink-soft:#3d2a32;
+  --silver:#c9c7c3;
+  --rose:#ec93ae;
+  --gold:#e8bd55;
+  --teal:#4cb8a8;
+  --paper:#fbf9f7;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --body:"Hanken Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --gutter:clamp(20px,5vw,72px);
+  --lift:0 18px 36px -18px rgb(28 18 22 / .55);
+  --lift-sm:0 8px 18px -10px rgb(28 18 22 / .5);
+}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;scrollbar-color:var(--ink-soft) var(--silver)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+body{font-family:var(--body);font-size:1.0625rem;line-height:1.55;color:var(--ink);background:var(--silver) url(assets/img/foil-ground.jpg) center top/1600px repeat;-webkit-font-smoothing:antialiased;caret-color:var(--ink)}
+::selection{background:var(--rose);color:var(--ink)}
+img{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* foil material: texture multiplied into a tint */
+.foil{background-image:url(assets/img/foil-packet.jpg);background-size:1100px;background-blend-mode:multiply}
+.rose{background-color:var(--rose)} .gold{background-color:var(--gold)} .teal{background-color:var(--teal)}
+
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-0.03em;line-height:.95;text-wrap:balance}
+h2{font-size:clamp(2.4rem,5vw,4.5rem);margin-bottom:.35em}
+.section{padding:clamp(88px,12vw,160px) var(--gutter) 0}
+.intro{max-width:44ch;font-size:1.15rem;font-weight:500}
+
+.btn{display:inline-flex;align-items:center;gap:.55em;font:inherit;font-weight:800;font-size:1.05rem;color:var(--ink);text-decoration:none;padding:14px 22px;border-radius:999px;border:0;cursor:pointer;box-shadow:var(--lift-sm);transition:transform .35s var(--ease-out),box-shadow .35s var(--ease-out)}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--lift)}
+.btn:active{transform:translateY(0)}
+.btn svg{width:1.1em;height:1.1em;flex:none}
+.btn.dark{background:var(--ink);color:#fff}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;padding:14px var(--gutter);display:flex;align-items:center;justify-content:space-between;gap:20px;background:rgb(201 199 195 / .72);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2)}
+.logo{font-family:var(--display);font-weight:800;font-size:1.4rem;letter-spacing:-0.02em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:22px;height:28px;border-radius:3px;display:block;transform:rotate(-8deg);box-shadow:var(--lift-sm)}
+nav ul{display:flex;gap:clamp(16px,2.4vw,32px);list-style:none;padding:0;font-weight:700}
+nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--ink)}
+header .btn{padding:10px 18px;font-size:.98rem}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,64px);padding:clamp(24px,5vh,56px) var(--gutter) 0;align-items:start}
+h1{font-size:clamp(3rem,6.6vw,6rem);line-height:.92;letter-spacing:-0.035em}
+h1 .swipe{padding:0 .1em;margin:0 -.04em;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lede{font-size:1.2rem;line-height:1.5;max-width:34ch;margin:24px 0 28px;font-weight:500}
+.openings{border-radius:14px;padding:20px 22px 22px;max-width:540px;box-shadow:var(--lift);background-color:#f3f1ee}
+.openings h2{font-size:1rem;letter-spacing:0;line-height:1.3;margin-bottom:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.openings h2 small{font-family:var(--body);font-weight:600;font-size:.85rem;color:var(--ink-soft)}
+.slot-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.slot{font:inherit;font-weight:700;font-size:.98rem;color:var(--ink);border:2px solid var(--ink);background:transparent;padding:8px 14px;border-radius:999px;cursor:pointer;font-variant-numeric:tabular-nums;transition:background-color .25s var(--ease-out),color .25s var(--ease-out)}
+.slot:hover{background:rgb(28 18 22 / .08)}
+.slot[aria-pressed="true"]{background:var(--ink);color:#fff}
+.slot:disabled{opacity:.45;text-decoration:line-through;cursor:not-allowed}
+
+.hero-art{position:relative;height:min(78vh,760px);min-height:540px}
+.hero-photo{position:absolute;inset:0 20% 0 0;border-radius:16px;overflow:hidden;box-shadow:var(--lift)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 28%}
+.tag{position:absolute;right:0;width:46%;padding:16px 18px 14px;border-radius:6px;box-shadow:var(--lift);text-decoration:none;display:block;transition:transform .5s var(--ease-out)}
+.tag::after{content:"";position:absolute;left:0;right:0;top:44%;height:2px;background:rgb(28 18 22 / .22);box-shadow:0 2px 0 rgb(255 255 255 / .5)}
+.tag b{display:block;font-family:var(--display);font-size:clamp(1.1rem,1.6vw,1.4rem);letter-spacing:-0.02em;line-height:1.1}
+.tag span{display:block;font-weight:700;font-size:.85rem;margin-top:28px}
+.tag em{display:block;font-style:normal;font-family:var(--display);font-weight:800;font-size:clamp(1.4rem,2.2vw,1.8rem);font-variant-numeric:tabular-nums;line-height:1.05}
+.tag:hover{transform:rotate(0) translateX(-6px)!important}
+.t1{top:7%;transform:rotate(-4deg)} .t2{top:37%;transform:rotate(3deg)} .t3{top:66%;transform:rotate(-2deg)}
+
+/* price tray */
+.tray-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin-bottom:40px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-weight:700;font-size:.95rem}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{width:16px;height:20px;border-radius:2px;display:block}
+.tray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3vw,44px) clamp(20px,2.4vw,32px)}
+.col h3{font-size:1.6rem;margin-bottom:16px}
+.col ul{list-style:none;padding:0;display:grid;gap:14px}
+.packet{position:relative;perspective:900px}
+.packet:nth-child(odd){transform:rotate(-.8deg)} .packet:nth-child(even){transform:rotate(.7deg)}
+.packet-btn{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;border-radius:6px;position:relative;z-index:2}
+.packet-btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.front{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 16px;padding:16px 18px;border-radius:6px;box-shadow:var(--lift-sm);transform-origin:50% 100%;transition:transform .7s var(--ease-out),box-shadow .7s var(--ease-out);backface-visibility:hidden;position:relative}
+.front::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:rgb(28 18 22 / .18)}
+.front b{font-family:var(--display);font-size:1.25rem;letter-spacing:-0.02em;line-height:1.15}
+.front .price{font-family:var(--display);font-weight:800;font-size:1.35rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.front .time{grid-column:1/-1;font-size:.9rem;font-weight:700;color:var(--ink-soft);display:flex;align-items:center;gap:8px}
+.front .time svg{width:15px;height:15px}
+.front .hint{position:absolute;right:16px;bottom:10px;width:18px;height:18px;transition:transform .7s var(--ease-out)}
+.inside{padding:14px 18px 16px;border-radius:0 0 6px 6px;background:var(--paper);box-shadow:var(--lift-sm);margin-top:-6px;display:grid;gap:12px;font-size:.98rem}
+.inside[hidden]{display:none}
+.inside p{max-width:46ch}
+.inside .pick{justify-self:start;font:inherit;font-weight:800;font-size:.95rem;background:none;border:2px solid var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer;color:var(--ink)}
+.inside .pick:hover{background:var(--ink);color:#fff}
+.packet.open .front{transform:rotateX(12deg) translateY(-2px);box-shadow:var(--lift)}
+.packet.open .hint{transform:rotate(180deg)}
+.packet.open .inside{animation:unfold .6s var(--ease-out) both}
+@keyframes unfold{from{opacity:0;transform:rotateX(-70deg);transform-origin:50% 0}to{opacity:1;transform:none;transform-origin:50% 0}}
+.fine{margin-top:28px;font-size:.92rem;font-weight:600;color:var(--ink-soft);max-width:70ch}
+
+/* work */
+.work-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;grid-template-rows:auto auto;gap:clamp(14px,1.8vw,24px)}
+.shot{position:relative;border-radius:16px;overflow:hidden;box-shadow:var(--lift);margin:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.shot img{width:100%;height:100%;min-height:0;object-fit:cover}
+.shot.tall{grid-row:span 2}
+.shot figcaption{padding:12px 16px 14px;font-size:.92rem;line-height:1.35;border-top:2px solid rgb(28 18 22 / .2)}
+.shot figcaption b{display:block;font-family:var(--display);font-size:1.1rem;letter-spacing:-0.01em}
+.shot:nth-child(1){aspect-ratio:auto}
+.shot:nth-child(2),.shot:nth-child(3){aspect-ratio:4/3}
+.shot:nth-child(4){grid-column:2/4;aspect-ratio:21/9}
+.stock-note{margin-top:16px;font-size:.88rem;font-weight:600;color:var(--ink-soft)}
+
+/* upkeep */
+.upkeep{margin-top:8px;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.upkeep::before{content:"";position:absolute;left:0;right:0;top:46px;height:4px;border-radius:4px;background:var(--ink)}
+.step{position:relative;padding-top:84px}
+.step .when{position:absolute;top:22px;left:0;padding:8px 14px;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;font-size:.95rem;font-variant-numeric:tabular-nums}
+.step h3{font-size:1.45rem;margin-bottom:8px}
+.step p{max-width:30ch}
+.step .cost{display:inline-block;margin-top:12px;padding:5px 12px;border-radius:4px;font-weight:800;font-variant-numeric:tabular-nums;box-shadow:var(--lift-sm)}
+
+/* team */
+.team{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.team-photo{border-radius:16px;overflow:hidden;box-shadow:var(--lift);aspect-ratio:5/4}
+.team-photo img{width:100%;height:100%;object-fit:cover}
+.people{display:grid;gap:22px;margin-top:28px}
+.person{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.person i{width:28px;height:36px;border-radius:3px;display:block;margin-top:4px;box-shadow:var(--lift-sm);transform:rotate(-6deg)}
+.person h3{font-size:1.35rem;letter-spacing:-0.02em;line-height:1.15}
+.person .role{font-weight:700;color:var(--ink-soft);font-size:.95rem;margin-bottom:6px}
+
+/* booking */
+.book{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,64px);align-items:start}
+form{border-radius:16px;padding:clamp(22px,3vw,36px);background:var(--paper);box-shadow:var(--lift);display:grid;gap:18px}
+.field{display:grid;gap:6px}
+label,.legend-l{font-weight:800;font-size:.95rem}
+input,select{font:inherit;font-size:1rem;color:var(--ink);background:#fff;border:2px solid #8c7f84;border-radius:10px;padding:12px 14px;width:100%;transition:border-color .2s}
+input:hover,select:hover{border-color:var(--ink)}
+input:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:1px;border-color:var(--ink)}
+input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#b3203f}
+.err{color:#9e1834;font-weight:700;font-size:.9rem}
+.err:empty{display:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+fieldset{border:0;padding:0;display:grid;gap:8px}
+form .slot-row{margin-bottom:0}
+.form-note{font-size:.88rem;color:var(--ink-soft);font-weight:600}
+.done{border-radius:16px;padding:28px;box-shadow:var(--lift)}
+.done[hidden]{display:none}
+.done h3{font-size:1.8rem;margin-bottom:8px}
+.visit{display:grid;gap:24px}
+.visit dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px}
+.visit dt{font-weight:800}
+.visit dd{font-variant-numeric:tabular-nums}
+.policy{border-radius:6px;padding:16px 18px;box-shadow:var(--lift-sm)}
+.policy h3{font-size:1.2rem;letter-spacing:-0.01em;margin-bottom:6px}
+.policy ul{padding-left:1.1em;display:grid;gap:4px}
+
+footer{margin-top:clamp(88px,12vw,160px);padding:36px var(--gutter) 44px;background:var(--ink);color:#f3eef0;display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:baseline}
+footer .logo{color:#fff}
+footer p{font-size:.92rem;max-width:60ch;color:#d9cfd3}
+
+/* responsive */
+@media (max-width:1000px){
+  .tray{grid-template-columns:1fr 1fr}
+  .tray .col:last-child{grid-column:1/-1}
+  .work-grid{grid-template-columns:1fr 1fr}
+  .shot.tall{grid-row:auto;aspect-ratio:3/4}
+  .shot:nth-child(4){grid-column:1/-1}
+  .upkeep{grid-template-columns:1fr 1fr;row-gap:36px}
+  .upkeep::before{display:none}
+  .team,.book{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  nav ul{display:none}
+  .hero{grid-template-columns:1fr;padding-top:16px}
+  h1{font-size:clamp(2.7rem,12.5vw,4rem)}
+  .lede{margin:14px 0 18px;font-size:1.08rem}
+  .openings{padding:16px}
+  .hero-art{height:auto;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+  .hero-photo{position:relative;inset:auto;grid-column:1/-1;aspect-ratio:4/5}
+  .tag{position:relative;width:auto;top:auto;right:auto;padding:12px 12px 10px}
+  .tag span{margin-top:22px;font-size:.78rem}
+  .tag::after{top:auto;bottom:calc(1.05em + 34px)}
+  .tray,.work-grid{grid-template-columns:1fr}
+  .tray-head{grid-template-columns:1fr}
+  .shot:nth-child(4){grid-column:auto;aspect-ratio:4/3}
+  .upkeep{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header>
+  <a class="logo" href="#top"><i class="foil rose" aria-hidden="true"></i>Wren Hair Studio</a>
+  <nav aria-label="Main"><ul><li><a href="#prices">Prices</a></li><li><a href="#work">Work</a></li><li><a href="#upkeep">Upkeep</a></li><li><a href="#visit">Visit</a></li></ul></nav>
+  <a class="btn dark" href="#book">Book</a>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="h1">
+    <div>
+      <h1 id="h1">Color that <span class="swipe foil rose">grows out</span> beautifully.</h1>
+      <p class="lede">Hand-painted balayage and lived-in blonde, one chair at a time. Listed prices, no surprises.</p>
+      <div class="openings foil" id="openings">
+        <h2>Next color openings <small>3 hr appointments</small></h2>
+        <div class="slot-row" role="group" aria-label="Pick an opening" data-slots></div>
+        <a class="btn teal foil" href="#book" data-book-cta><span>Request Tue 10:30</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="hero-photo"><img src="assets/img/u-1554519934-e32b1629d9ee.jpg" alt="Long, softly waved balayage seen from behind, dark at the root and honey blonde through the lengths" width="1200" height="1800" fetchpriority="high"></div>
+      <a class="tag foil rose t1" href="#prices"><b>Balayage</b><span>from · sample</span><em>$240</em></a>
+      <a class="tag foil gold t2" href="#prices"><b>Gloss refresh</b><span>from · sample</span><em>$65</em></a>
+      <a class="tag foil teal t3" href="#prices"><b>Cut + style</b><span>from · sample</span><em>$70</em></a>
+    </div>
+  </section>
+
+  <section class="section" id="prices" aria-labelledby="prices-h">
+    <div class="tray-head">
+      <div>
+        <h2 id="prices-h">Every price, on the tray.</h2>
+        <p class="intro">Open a packet to see what's included and how long it takes. Pick one and we'll carry it into your request.</p>
+      </div>
+      <div class="legend"><span>Sample prices</span><span><i class="foil rose"></i>Color</span><span><i class="foil teal"></i>Cuts</span><span><i class="foil gold"></i>Care &amp; styling</span></div>
+    </div>
+    <div class="tray" data-tray></div>
+    <p class="fine">Prices are starting points for shoulder-length hair; longer or thicker hair can add up to 20%, and you'll know before we start. Color correction is quoted at a free 15-minute consult.</p>
+  </section>
+
+  <section class="section" id="work" aria-labelledby="work-h">
+    <h2 id="work-h">The kind of color we paint.</h2>
+    <p class="intro" style="margin-bottom:36px">Soft roots, bright ends, no hard lines when it grows in.</p>
+    <div class="work-grid">
+      <figure class="shot tall"><img src="assets/img/u-1492106087820-71f1a00d2b11.jpg" alt="Long waved hair in a pale lavender tone" width="1200" height="1800" loading="lazy"><figcaption class="foil rose"><b>Lavender over level 9</b>Lighten, then a pastel gloss. Fades to silver-blonde.</figcaption></figure>
+      <figure class="shot"><img src="assets/img/u-1522337360788-8b13dee7a37e.jpg" alt="Brunette waves with caramel pieces, hands lifting the hair against a pink wall" width="1200" height="801" loading="lazy"><figcaption class="foil gold"><b>Caramel balayage</b>Level 5 base, painted to level 7.</figcaption></figure>
+      <figure class="shot"><img src="assets/img/u-1508214751196-bcfd4ca60f91.jpg" alt="Smiling woman with shoulder-length bright blonde hair outdoors at sunset" width="1200" height="800" loading="lazy"><figcaption class="foil teal"><b>Bright, low-root blonde</b>Foilayage plus a root melt.</figcaption></figure>
+      <figure class="shot"><img src="assets/img/u-1595959183082-7b570b7e08e2.jpg" alt="Woman with long copper-red hair looking up at the sky by the sea" width="1200" height="1600" loading="lazy" style="object-position:center 78%"><figcaption class="foil rose"><b>Copper glaze</b>Single-process copper with a warm gloss.</figcaption></figure>
+    </div>
+    <p class="stock-note">Stock photography (Unsplash) standing in for real client work in this demo.</p>
+  </section>
+
+  <section class="section" id="upkeep" aria-labelledby="upkeep-h">
+    <h2 id="upkeep-h">How your color lives.</h2>
+    <p class="intro" style="margin-bottom:24px">Lived-in color is built to be seen less often. Here's a typical year with balayage.</p>
+    <ol class="upkeep" style="list-style:none;padding:0">
+      <li class="step"><span class="when">Day 1</span><h3>Paint</h3><p>Consult, hand-painted balayage, gloss and cut. About three hours.</p><span class="cost foil rose">$240</span></li>
+      <li class="step"><span class="when">Week 8</span><h3>Gloss</h3><p>Brass creeps in. A quick toner puts the shine and tone back.</p><span class="cost foil gold">$65</span></li>
+      <li class="step"><span class="when">Week 16</span><h3>Melt or rest</h3><p>Roots have grown soft. Add a root melt, or let it ride.</p><span class="cost foil gold">$95</span></li>
+      <li class="step"><span class="when">Week 24</span><h3>Repaint</h3><p>Brighten the face-frame and ends. Most clients come twice a year.</p><span class="cost foil rose">$240</span></li>
+    </ol>
+  </section>
+
+  <section class="section" aria-labelledby="team-h">
+    <div class="team">
+      <figure class="team-photo-wrap" style="margin:0"><div class="team-photo"><img src="assets/img/u-1562322140-8baeececf3df.jpg" alt="A stylist smiling as she blow-dries a client's bob in a bright salon" width="1200" height="801" loading="lazy"></div><figcaption class="stock-note">Stock photo (Unsplash). Mara and Jules are fictional.</figcaption></figure>
+      <div>
+        <h2 id="team-h">Two chairs. One of them is yours.</h2>
+        <p class="intro">You'll see the same colorist from consult to rinse. No hand-offs between assistants.</p>
+        <div class="people">
+          <div class="person"><i class="foil rose" aria-hidden="true"></i><div><h3>Mara Quint</h3><p class="role">Owner · Colorist</p><p>Paints balayage freehand and keeps a formula card for every client.</p></div></div>
+          <div class="person"><i class="foil teal" aria-hidden="true"></i><div><h3>Jules Arden</h3><p class="role">Stylist · Cuts &amp; curls</p><p>Shapes cuts that work with the color: face-frames, shags and long layers.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="book" aria-labelledby="book-h">
+    <h2 id="book-h">Request your chair.</h2>
+    <p class="intro" style="margin-bottom:36px">Pick a service and an opening. We'll text to confirm within a working day.</p>
+    <div class="book">
+      <div>
+        <form id="request" novalidate>
+          <div class="field">
+            <label for="svc">Service</label>
+            <select id="svc" name="service" aria-describedby="svc-err" required></select>
+            <span class="err" id="svc-err"></span>
+          </div>
+          <fieldset>
+            <legend class="legend-l">Opening</legend>
+            <div class="slot-row" role="group" aria-label="Pick an opening" data-slots></div>
+          </fieldset>
+          <div class="two">
+            <div class="field"><label for="nm">Name</label><input id="nm" name="name" autocomplete="name" required aria-describedby="nm-err"><span class="err" id="nm-err"></span></div>
+            <div class="field"><label for="ph">Mobile number</label><input id="ph" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="ph-err"><span class="err" id="ph-err"></span></div>
+          </div>
+          <div><button class="btn dark" type="submit"><span data-submit-label>Request Tue 10:30</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+          <p class="form-note">Demo form: nothing is sent anywhere.</p>
+        </form>
+        <div class="done foil teal" id="done" hidden tabindex="-1">
+          <h3>Request held.</h3>
+          <p data-done-text></p>
+          <p style="margin-top:10px;font-weight:700">This is a demo, so no request was actually sent.</p>
+        </div>
+      </div>
+      <div class="visit" id="visit">
+        <div>
+          <h3 style="font-size:1.6rem;margin-bottom:12px">Visit</h3>
+          <dl>
+            <dt>Where</dt><dd>214 Larkin Street, Millbrook<br>Upstairs, blue door</dd>
+            <dt>Tue–Fri</dt><dd>10:00–7:00</dd>
+            <dt>Sat</dt><dd>9:00–3:00</dd>
+            <dt>Sun–Mon</dt><dd>Closed</dd>
+            <dt>Text</dt><dd><a href="tel:+15550134242">(555) 013-4242</a></dd>
+          </dl>
+        </div>
+        <div class="policy foil gold">
+          <h3>Good to know</h3>
+          <ul>
+            <li>Color appointments hold with a $50 deposit, taken off your bill.</li>
+            <li>Move or cancel up to 48 hours before, free.</li>
+            <li>New to us? Book the free 15-minute consult first.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a class="logo" href="#top">Wren Hair Studio</a>
+  <p>Wren Hair Studio is a fictional demo. The name, people, address, phone number, prices and openings are placeholders, and the photos are Unsplash stock. Fonts: Bricolage Grotesque and Hanken Grotesk, <a href="OFL.txt">SIL Open Font License</a>.</p>
+  <p><a href="../">All demo sites</a></p>
+</footer>
+
+<script>
+const SERVICES=[
+  {cat:"Color",tint:"rose",items:[
+    ["balayage","Balayage","$240+","3 hr","Hand-painted lightening from your natural root, a gloss to tone, and a cut-and-style finish."],
+    ["foilayage","Foilayage","$260+","3.5 hr","Painted pieces wrapped in foil for brighter blonde with the same soft grow-out."],
+    ["partial","Partial highlights","$165+","2 hr","Face-frame and part line only, for a refresh between full appointments."],
+    ["root","Root melt","$95","1.5 hr","Blurs the line between your root and lengths so grow-out stays seamless."],
+    ["gloss","Gloss refresh","$65","45 min","Toner that cancels brass and puts back shine. Every 6–8 weeks."],
+    ["correction","Color correction","At consult","Varies","Box-dye or banding fixes, planned across one or more visits after a free consult."]]},
+  {cat:"Cuts",tint:"teal",items:[
+    ["cut","Cut + style","$70","1 hr","Wash, cut and blow-dry, shaped to how you'll actually wear it."],
+    ["dry","Dry cut","$80","1 hr","Cut on dry hair for curls and waves, one curl at a time."],
+    ["fringe","Fringe trim","$15","15 min","Between-visit bang trim. Walk-ins welcome when a chair's free."]]},
+  {cat:"Care & styling",tint:"gold",items:[
+    ["bond","Bond repair","+$35","20 min","Add to any color service to protect lightened hair while it processes."],
+    ["blowout","Blowout","$50","45 min","Wash and a smooth or bouncy blow-dry that lasts days."],
+    ["event","Event styling","$85","1 hr","Updos and soft waves for weddings and nights out. Trial recommended."],
+    ["consult","Color consult","Free","15 min","Bring photos, we'll check your hair's history and plan the price before you book."]]}
+];
+const SLOTS=[["tue-1030","Tue 10:30",true],["wed-1300","Wed 1:00",true],["thu-1615","Thu 4:15",true],["fri-0900","Fri 9:00",false],["sat-0900","Sat 9:00",true]];
+const state={slot:"tue-1030",service:"balayage"};
+const svgIcon=id=>`<svg aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const slotLabel=()=>SLOTS.find(s=>s[0]===state.slot)[1];
+
+// tray
+document.querySelector('[data-tray]').innerHTML=SERVICES.map((c,ci)=>`
+  <div class="col"><h3>${c.cat}</h3><ul>${c.items.map(([id,n,p,t,d])=>`
+    <li class="packet" data-id="${id}">
+      <button class="packet-btn" aria-expanded="false" aria-controls="in-${id}">
+        <span class="front foil ${c.tint}"><b>${n}</b><span class="price">${p}</span><span class="time">${svgIcon('clock')}${t}</span><svg class="hint" aria-hidden="true"><use href="#i-chev"/></svg></span>
+      </button>
+      <div class="inside" id="in-${id}" hidden><p>${d}</p><button class="pick" type="button" data-pick="${id}">Request this</button></div>
+    </li>`).join('')}</ul></div>`).join('');
+
+document.querySelectorAll('.packet-btn').forEach(b=>b.addEventListener('click',()=>{
+  const li=b.closest('.packet'),open=b.getAttribute('aria-expanded')!=='true';
+  b.setAttribute('aria-expanded',open);li.classList.toggle('open',open);
+  document.getElementById(b.getAttribute('aria-controls')).hidden=!open;
+}));
+
+// service select
+const svc=document.getElementById('svc');
+svc.innerHTML='<option value="">Choose a service</option>'+SERVICES.map(c=>`<optgroup label="${c.cat}">${c.items.map(([id,n,p])=>`<option value="${id}">${n} · ${p}</option>`).join('')}</optgroup>`).join('');
+svc.value=state.service;
+svc.addEventListener('change',()=>{state.service=svc.value;validate(svc)});
+document.addEventListener('click',e=>{
+  const p=e.target.closest('[data-pick]');if(!p)return;
+  state.service=p.dataset.pick;svc.value=state.service;validate(svc);
+  document.getElementById('book').scrollIntoView();svc.focus({preventScroll:true});
+});
+
+// slots (hero + form share state)
+function renderSlots(){
+  document.querySelectorAll('[data-slots]').forEach(g=>{
+    g.innerHTML=SLOTS.map(([id,l,open])=>`<button type="button" class="slot" data-slot="${id}" aria-pressed="${id===state.slot}" ${open?'':'disabled aria-label="'+l+', taken"'}>${l}</button>`).join('');
+  });
+  document.querySelector('[data-book-cta] span').textContent=`Request ${slotLabel()}`;
+  document.querySelector('[data-submit-label]').textContent=`Request ${slotLabel()}`;
+}
+document.addEventListener('click',e=>{
+  const s=e.target.closest('[data-slot]');if(!s||s.disabled)return;
+  state.slot=s.dataset.slot;renderSlots();
+  document.querySelectorAll(`[data-slot="${state.slot}"]`).forEach(b=>{if(b.closest('[data-slots]')===s.closest('[data-slots]'))b.focus()});
+});
+renderSlots();
+
+// form
+const form=document.getElementById('request');
+const msgs={svc:"Choose a service so we can hold the right amount of time.",nm:"Add your name so we know who's coming in.",ph:"Add a mobile number with at least 10 digits so we can text to confirm."};
+function validate(el){
+  let ok=el.id==='ph'?el.value.replace(/\D/g,'').length>=10:el.value.trim()!=='';
+  el.setAttribute('aria-invalid',!ok);
+  document.getElementById(el.id+'-err').textContent=ok?'':msgs[el.id];
+  return ok;
+}
+['nm','ph'].forEach(id=>document.getElementById(id).addEventListener('blur',e=>{if(e.target.value)validate(e.target)}));
+// clear an error while typing, so the button doesn't shift under the click when the field blurs
+['nm','ph'].forEach(id=>document.getElementById(id).addEventListener('input',e=>{if(e.target.getAttribute('aria-invalid')==='true')validate(e.target)}));
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const bad=[svc,form.nm,form.ph].filter(el=>!validate(el));
+  if(bad.length){bad[0].focus();return}
+  const name=SERVICES.flatMap(c=>c.items).find(i=>i[0]===state.service)[1];
+  document.querySelector('[data-done-text]').textContent=`${form.nm.value.trim().split(' ')[0]}, we've noted ${name} on ${slotLabel()}. We'd text ${form.ph.value.trim()} to confirm.`;
+  form.hidden=true;const d=document.getElementById('done');d.hidden=false;d.focus();
+});
+</script>
+</body>
+</html>
