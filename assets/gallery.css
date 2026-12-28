@@ -149,6 +149,7 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px;
   line-height: 1.25;
 }
 .work > :first-child .name { font-size: clamp(1.25rem, 1.8vw, 1.75rem); }
+.redesign .work > :first-child .name { font-size: clamp(1.0625rem, 1.2vw, 1.25rem); }
 .kind { color: var(--muted); font-size: .95rem; }
 
 .site a:focus-visible { outline: none; }

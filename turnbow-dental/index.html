@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turnbow Family Dental, Warrensburg MO (redesign concept)</title>
+  <meta name="description" content="An unofficial redesign concept for Turnbow Family Dental in Warrensburg, Missouri. See what each treatment does, read patient reviews and check office hours.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="img/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="font.css">
+  <link rel="stylesheet" href="menu.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="menu.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <p class="concept">Unofficial redesign concept, not the practice’s website. <a href="https://www.turnbowfamilydental.com/">See the real site</a> · <a href="../index.html">All demos</a></p>
+
+  <header class="top" id="top">
+    <nav class="menu" data-ts-menu aria-label="Main">
+      <a class="home" href="#top" rel="home"><img src="img/mark.svg" alt="" width="395" height="255">Turnbow Family Dental</a>
+      <a href="#treatments">Treatments</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#dr-turnbow">Dr. Turnbow</a>
+      <a href="#paying">Paying</a>
+      <a href="#questions">Questions</a>
+      <a class="button small" href="#request" data-ts-keep>Request a visit</a>
+    </nav>
+
+    <div class="hero">
+      <picture class="hero-photo">
+        <source media="(max-width: 760px)" srcset="img/hero-900.jpg 900w, img/hero-1600.jpg 1600w" sizes="150vw">
+        <img src="img/hero-1600.jpg" srcset="img/hero-1600.jpg 1600w, img/hero-2400.jpg 2400w" sizes="100vw" alt="Three generations of a family laughing together outdoors" width="1600" height="1067" fetchpriority="high">
+      </picture>
+      <svg class="bow" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="bow-field" d="M0 200 V150 C330 52 800 14 1440 72 V200 Z"/>
+        <path class="bow-line" d="M0 150 C330 34 800 -10 1440 72 C800 14 330 52 0 150 Z"/>
+      </svg>
+      <div class="hero-words">
+        <h1>Family dentistry in Warrensburg</h1>
+        <div class="hero-row">
+          <p>Cleanings, repairs and cosmetic work at one office on East Russell Avenue.</p>
+          <div class="actions">
+            <a class="button light" href="#request">Request a visit</a>
+            <a class="call" href="tel:+16607477512">Call (660) 747-7512</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Hours -->
+    <section class="hours" aria-labelledby="hours-title">
+      <div class="now">
+        <h2 id="hours-title" data-field="status">Open Monday to Friday</h2>
+        <p data-field="status-note">Call before you drive over on a holiday.</p>
+      </div>
+      <ol class="week" aria-label="Office hours">
+        <li data-day="1"><span class="d">Mon</span><span class="bar" style="--from:0;--to:9"></span><span class="t">8 am to 5 pm</span></li>
+        <li data-day="2"><span class="d">Tue</span><span class="bar" style="--from:0;--to:9"></span><span class="t">8 am to 5 pm</span></li>
+        <li data-day="3"><span class="d">Wed</span><span class="bar" style="--from:0;--to:9"></span><span class="t">8 am to 5 pm</span></li>
+        <li data-day="4"><span class="d">Thu</span><span class="bar" style="--from:0;--to:9"></span><span class="t">8 am to 5 pm</span></li>
+        <li data-day="5"><span class="d">Fri</span><span class="bar" style="--from:0;--to:6"></span><span class="t">8 am to 2 pm</span></li>
+        <li data-day="6" class="closed"><span class="d">Sat</span><span class="bar"></span><span class="t">Closed</span></li>
+        <li data-day="0" class="closed"><span class="d">Sun</span><span class="bar"></span><span class="t">Closed</span></li>
+      </ol>
+      <p class="urgent"><strong>Tooth hurting now?</strong> The office makes every effort to see dental emergencies as soon as possible. <a href="tel:+16607477512">Call (660) 747-7512</a></p>
+    </section>
+
+    <!-- Treatments -->
+    <section class="treat" id="treatments" aria-labelledby="treat-title">
+      <div class="treat-head">
+        <h2 id="treat-title">See what each treatment does</h2>
+        <p>Pick one to see the tooth before and after.</p>
+      </div>
+
+      <div class="treat-tool">
+        <div class="pick" role="group" aria-label="Treatments">
+          <div class="pick-group"><h3>Repair a tooth</h3>
+            <button type="button" data-t="filling" aria-pressed="false">Filling</button>
+            <button type="button" data-t="crown" aria-pressed="true">Crown</button>
+            <button type="button" data-t="root" aria-pressed="false">Root canal</button></div>
+          <div class="pick-group"><h3>Replace a tooth</h3>
+            <button type="button" data-t="implant" aria-pressed="false">Implant</button>
+            <button type="button" data-t="bridge" aria-pressed="false">Bridge</button>
+            <button type="button" data-t="denture" aria-pressed="false">Partial denture</button></div>
+          <div class="pick-group"><h3>Clean and heal</h3>
+            <button type="button" data-t="cleaning" aria-pressed="false">Cleaning</button>
+            <button type="button" data-t="gums" aria-pressed="false">Gum treatment</button></div>
+          <div class="pick-group"><h3>Change the look</h3>
+            <button type="button" data-t="veneer" aria-pressed="false">Veneers</button>
+            <button type="button" data-t="white" aria-pressed="false">Whitening</button></div>
+        </div>
+
+        <div class="view">
+        <div class="stage" data-show="crown" data-phase="after">
+          <svg class="scene cut" viewBox="0 0 720 560" preserveAspectRatio="xMidYMax meet" role="img" aria-labelledby="scene-label">
+            <title id="scene-label">Cross-section of three back teeth</title>
+            <defs>
+              <path id="outline" d="M-74 112C-84 66-48 54-28 76C-14 88 14 88 28 76C48 54 84 66 74 112C82 160 68 204 60 250C60 330 64 420 44 492C38 512 24 510 21 490C15 430 16 352 0 326C-16 352-15 430-21 490C-24 510-38 512-44 492C-64 420-60 330-60 250C-68 204-82 160-74 112Z"/>
+              <path id="crownshape" d="M-74 112C-84 66-48 54-28 76C-14 88 14 88 28 76C48 54 84 66 74 112C82 160 68 204 60 250Q0 264-60 250C-68 204-82 160-74 112Z"/>
+              <path id="rootshape" d="M60 246C60 330 64 420 44 492C38 512 24 510 21 490C15 430 16 352 0 326C-16 352-15 430-21 490C-24 510-38 512-44 492C-64 420-60 330-60 246Q0 262 60 246Z"/>
+              <path id="dentin" d="M-54 136C-58 102-40 92-26 106C-12 118 12 118 26 106C40 92 58 102 54 136C58 176 54 212 58 250L-58 250C-54 212-58 176-54 136Z"/>
+              <path id="pulp" d="M-24 168C-26 146-12 152 0 160C12 152 26 146 24 168C24 204 27 232 31 262C36 340 38 420 34 482L30 482C26 420 20 340 0 300C-20 340-26 420-30 482L-34 482C-38 420-36 340-31 262C-27 232-24 204-24 168Z"/>
+              <path id="stump" d="M-46 150Q-44 122-22 128Q0 138 22 128Q44 122 46 150L56 250H-56Z"/>
+              <g id="tooth"><use href="#rootshape" class="c-dentin"/><use href="#crownshape" class="c-enamel"/><use href="#dentin" class="c-dentin"/><use href="#pulp" class="c-pulp"/><use href="#outline" class="c-line"/></g>
+              <g id="stumptooth"><use href="#rootshape" class="c-dentin"/><use href="#stump" class="c-dentin"/><path class="c-pulp" d="M-24 178C-24 160-12 164 0 170C12 164 24 160 24 178C24 204 27 232 31 262C36 340 38 420 34 482L30 482C26 420 20 340 0 300C-20 340-26 420-30 482L-34 482C-38 420-36 340-31 262C-27 232-24 204-24 178Z"/><path class="c-line" d="M-60 250C-60 330-64 420-44 492C-38 512-24 510-21 490C-15 430-16 352 0 326C16 352 15 430 21 490C24 510 38 512 44 492C64 420 60 330 60 250"/></g>
+            </defs>
+
+            <path class="c-bone" d="M0 334H720V560H0Z"/>
+            <g class="pores"><circle cx="96" cy="400" r="5"/><circle cx="88" cy="466" r="8"/><circle cx="270" cy="392" r="6"/><circle cx="278" cy="462" r="8"/><circle cx="266" cy="526" r="5"/><circle cx="446" cy="400" r="7"/><circle cx="452" cy="476" r="5"/><circle cx="444" cy="534" r="7"/><circle cx="628" cy="420" r="7"/><circle cx="618" cy="500" r="5"/><circle cx="104" cy="536" r="6"/></g>
+            <path class="c-gum" d="M62 256Q96 206 130 256V336H62ZM238 256Q272 206 306 256V336H238ZM414 256Q448 206 482 256V336H414ZM590 256Q624 206 658 256V336H590Z"/>
+
+            <!-- neighbors -->
+            <use href="#tooth" x="8"/><use href="#tooth" x="712"/>
+            <g data-on="any" data-off="bridge:after"><use href="#tooth" x="184"/><use href="#tooth" x="536"/></g>
+            <g data-on="bridge:after"><use href="#stumptooth" x="184"/><use href="#stumptooth" x="536"/></g>
+
+            <!-- middle tooth -->
+            <g transform="translate(360 0)">
+              <g data-on="filling cleaning gums root:before"><use href="#tooth"/></g>
+              <g data-on="filling:before"><path class="c-decay" d="M-34 72C-24 80-10 85 2 85C8 100 4 122-10 128C-26 132-38 112-40 94C-42 84-40 76-34 72Z"/></g>
+              <g data-on="filling:after" class="add"><path class="c-new" d="M-40 68C-26 80-10 85 8 85C12 106 6 130-10 135C-30 138-44 114-46 94C-47 80-44 72-40 68Z"/></g>
+
+              <g data-on="crown:before"><use href="#rootshape" class="c-dentin"/><path class="c-line" d="M-60 250C-60 330-64 420-44 492C-38 512-24 510-21 490C-15 430-16 352 0 326C16 352 15 430 21 490C24 510 38 512 44 492C64 420 60 330 60 250"/><path class="c-enamel" d="M-74 112C-80 84-68 70-54 66L-40 104L-18 112L-6 146L20 140L38 168L64 170C68 200 64 226 60 250Q0 264-60 250C-68 204-82 160-74 112Z"/><path class="c-dentin" d="M-56 136L-44 112L-22 120L-10 154L18 148L34 176L56 180L58 250H-58C-54 212-58 176-56 136Z"/><path class="c-pulp" d="M-24 186C-22 172-12 172 0 176C12 172 22 176 24 190C24 204 27 232 31 262C36 340 38 420 34 482L30 482C26 420 20 340 0 300C-20 340-26 420-30 482L-34 482C-38 420-36 340-31 262C-27 232-24 204-24 186Z"/><path class="c-decay" d="M-18 112L-6 146L20 140L38 168L34 178L16 156L-12 160L-26 122Z"/></g>
+              <g data-on="crown:after"><use href="#stumptooth"/></g>
+              <g data-on="crown:after" class="add drop"><path class="c-new" fill-rule="evenodd" d="M-74 112C-84 66-48 54-28 76C-14 88 14 88 28 76C48 54 84 66 74 112C82 160 68 204 60 252L56 250L46 150Q44 122 22 128Q0 138-22 128Q-44 122-46 150L-56 250L-60 252C-68 204-82 160-74 112Z"/></g>
+
+              <g data-on="root:before"><path class="c-decay" d="M4 84C16 84 24 80 32 73C44 78 44 104 30 120C22 134 16 150 8 158C2 150 6 134 4 118Z"/><path class="c-sick" d="M-24 168C-26 146-12 152 0 160C12 152 26 146 24 168C24 204 27 232 31 262C36 340 38 420 34 482L30 482C26 420 20 340 0 300C-20 340-26 420-30 482L-34 482C-38 420-36 340-31 262C-27 232-24 204-24 168Z"/><circle class="c-sick" cx="33" cy="506" r="17"/><circle class="c-sick" cx="-33" cy="504" r="11"/></g>
+              <g data-on="root:after"><use href="#rootshape" class="c-dentin"/><use href="#crownshape" class="c-enamel"/><use href="#dentin" class="c-dentin"/><use href="#outline" class="c-line"/></g>
+              <g data-on="root:after" class="add"><path class="c-new" d="M-24 168C-24 156-18 154-14 152L-16 84C-6 86 6 86 16 84L14 152C20 154 24 158 24 168C24 204 27 232 31 262C36 340 38 420 34 482L30 482C26 420 20 340 0 300C-20 340-26 420-30 482L-34 482C-38 420-36 340-31 262C-27 232-24 204-24 168Z"/></g>
+
+              <g data-on="implant bridge denture"><path class="c-gum" d="M-68 246C-40 238 40 238 68 246V336H-68Z"/></g>
+              <g data-on="implant:after" class="add drop"><path class="c-new deep" d="M-16 240H16L20 296H32V312L26 320L31 334L25 342L30 356L24 364L28 378L22 386L26 400L20 408L23 422L17 430L19 444Q0 466-19 444L-17 430L-23 422L-20 408L-26 400L-22 386L-28 378L-24 364L-30 356L-25 342L-31 334L-26 320L-32 312V296H-20Z"/><path class="c-new" d="M-74 112C-84 66-48 54-28 76C-14 88 14 88 28 76C48 54 84 66 74 112C82 160 64 212 34 252Q0 260-34 252C-64 212-82 160-74 112Z"/></g>
+              <g data-on="bridge:after" class="add drop">
+                <path class="c-new" d="M-74 112C-84 66-48 54-28 76C-14 88 14 88 28 76C48 54 84 66 74 112C82 160 70 206 48 244Q0 252-48 244C-70 206-82 160-74 112Z"/>
+                <path class="c-new" fill-rule="evenodd" transform="translate(-176 0)" d="M-74 112C-84 66-48 54-28 76C-14 88 14 88 28 76C48 54 84 66 74 112C82 160 68 204 60 252L56 250L46 150Q44 122 22 128Q0 138-22 128Q-44 122-46 150L-56 250L-60 252C-68 204-82 160-74 112Z"/>
+                <path class="c-new" fill-rule="evenodd" transform="translate(176 0)" d="M-74 112C-84 66-48 54-28 76C-14 88 14 88 28 76C48 54 84 66 74 112C82 160 68 204 60 252L56 250L46 150Q44 122 22 128Q0 138-22 128Q-44 122-46 150L-56 250L-60 252C-68 204-82 160-74 112Z"/>
+                <path class="c-new" d="M-104 118H-72V172H-104ZM72 118H104V172H72Z"/></g>
+              <g data-on="denture:after" class="add drop">
+                <path class="c-new deep" d="M-112 168C-98 158-96 178-98 196C-94 214-80 214-62 212H62C80 214 94 214 98 196C96 178 98 158 112 168C108 190 116 214 104 236C92 262 60 270 0 270C-60 270-92 262-104 236C-116 214-108 190-112 168Z"/>
+                <path class="c-new" d="M-74 112C-84 66-48 54-28 76C-14 88 14 88 28 76C48 54 84 66 74 112C80 152 72 192 62 224H-62C-72 192-80 152-74 112Z"/></g>
+            </g>
+
+            <!-- tartar and gums -->
+            <g data-on="cleaning:before"><path class="c-tartar" d="M72 200C82 194 78 226 78 246H67C65 232 68 214 72 200ZM120 200C110 194 114 226 114 246H125C127 232 124 214 120 200ZM248 200C258 194 254 226 254 246H243C241 232 244 214 248 200ZM296 200C286 194 290 226 290 246H301C303 232 300 214 296 200ZM424 200C434 194 430 226 430 246H419C417 232 420 214 424 200ZM472 200C462 194 466 226 466 246H477C479 232 476 214 472 200ZM600 200C610 194 606 226 606 246H595C593 232 596 214 600 200ZM648 200C638 194 642 226 642 246H653C655 232 652 214 648 200Z"/></g>
+            <g data-on="gums:before"><path class="c-swollen" d="M68 256C68 206 82 188 96 188C110 188 124 206 124 256V336H68ZM244 256C244 206 258 188 272 188C286 188 300 206 300 256V336H244ZM420 256C420 206 434 188 448 188C462 188 476 206 476 256V336H420ZM596 256C596 206 610 188 624 188C638 188 652 206 652 256V336H596Z"/><path class="c-tartar" d="M69 214C80 220 79 292 71 316H68ZM123 214C112 220 113 292 121 316H124ZM245 214C256 220 255 292 247 316H244ZM299 214C288 220 289 292 297 316H300ZM421 214C432 220 431 292 423 316H420ZM475 214C464 220 465 292 473 316H476ZM597 214C608 220 607 292 599 316H596ZM651 214C640 220 641 292 649 316H652Z"/></g>
+          </svg>
+
+          <svg class="scene front" viewBox="0 0 720 560" preserveAspectRatio="xMidYMax meet" role="img" aria-labelledby="front-label">
+            <title id="front-label">Front view of four upper teeth</title>
+            <path class="c-gum" d="M0 60H720V210C690 236 640 236 610 196C580 236 500 240 482 190C460 244 372 244 360 190C348 244 260 244 238 190C220 240 140 236 110 196C80 236 30 236 0 210Z"/>
+            <path class="c-gum gloss" d="M0 60H720V84C480 108 240 108 0 84Z"/>
+            <g class="teeth">
+              <path d="M116 214C122 180 222 176 234 212C240 280 238 340 226 392C216 418 140 418 128 392C112 336 108 270 116 214Z"/>
+              <path data-chip d="M242 208C250 166 348 166 356 208C360 290 360 370 352 434C344 456 262 456 250 434C240 370 236 290 242 208Z"/>
+              <path d="M364 208C372 166 470 166 478 208C484 290 480 370 470 434C458 456 376 456 368 434C360 370 360 290 364 208Z"/>
+              <path d="M486 212C498 176 598 180 604 214C612 270 608 336 592 392C580 418 504 418 494 392C482 340 480 280 486 212Z"/>
+              <path d="M-20 214C0 180 98 180 106 220C110 280 100 350 60 396C40 410 10 400 -20 380Z"/>
+              <path d="M740 214C720 180 622 180 614 220C610 280 620 350 660 396C680 410 710 400 740 380Z"/>
+            </g>
+            <g data-on="veneer:before"><path class="c-gap" d="M360 372L354 380L330 396L318 428L286 440L276 454L268 470H364Z"/><path class="c-gap" d="M360 470L366 410L396 436L404 456L410 470Z"/><path class="c-line" d="M354 380L330 396L318 428L286 440L278 451M366 412L396 436L403 450"/></g>
+            <g data-on="veneer:after" class="add drop"><path class="c-new shell" d="M242 208C250 166 348 166 356 208C360 290 360 370 352 434C344 456 262 456 250 434C240 370 236 290 242 208Z"/><path class="c-new shell" d="M364 208C372 166 470 166 478 208C484 290 480 370 470 434C458 456 376 456 368 434C360 370 360 290 364 208Z"/></g>
+          </svg>
+
+          <div class="phase" role="group" aria-label="Show the tooth">
+            <button type="button" data-p="before" aria-pressed="false">Before</button>
+            <button type="button" data-p="after" aria-pressed="true">After</button>
+          </div>
+        </div>
+        <p class="key" data-field="key">Violet is what the dentist adds.</p>
+        </div>
+
+        <div class="facts" aria-live="polite">
+          <h3 data-field="name">Crown</h3>
+          <p class="what" data-field="what">A cover that goes over the whole tooth and brings back its shape and size. It protects a tooth that a filling can’t restore.</p>
+          <dl>
+            <div><dt>Often used for</dt><dd data-field="why">Broken or decayed teeth, large fillings, or a tooth that has had a root canal</dd></div>
+            <div><dt>Visits</dt><dd data-field="visits">Usually two. You wear a temporary crown for about two weeks in between.</dd></div>
+            <div><dt>Good to know</dt><dd data-field="know">Porcelain crowns are matched to the shape, size and color of your teeth.</dd></div>
+          </dl>
+          <a class="button" href="#request" data-ask>Ask about a crown</a>
+        </div>
+      </div>
+      <p class="fine">Simplified drawings. Dr. Turnbow will tell you what suits your teeth.</p>
+    </section>
+
+    <!-- Reviews -->
+    <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+      <figure class="reviews-photo"><img src="img/laugh-1100.jpg" srcset="img/laugh-800.jpg 800w, img/laugh-1100.jpg 1100w" sizes="(max-width: 760px) 100vw, 42vw" alt="A person with dark, chin-length hair laughing in front of a pale wall" width="1100" height="1467" loading="lazy"><figcaption>Stock photo, not a patient</figcaption></figure>
+      <div class="reviews-body">
+        <h2 id="reviews-title">Patients on what a visit is like</h2>
+        <div class="tabs" role="tablist" aria-label="Reviews by topic">
+          <button role="tab" id="tab-nervous" aria-controls="p-nervous" aria-selected="true">Nervous patients</button>
+          <button role="tab" id="tab-pain" aria-controls="p-pain" aria-selected="false" tabindex="-1">In pain today</button>
+          <button role="tab" id="tab-years" aria-controls="p-years" aria-selected="false" tabindex="-1">Longtime patients</button>
+        </div>
+        <div class="panel" role="tabpanel" id="p-nervous" aria-labelledby="tab-nervous">
+          <blockquote class="lead"><p>My fear of going to the dentist is by far worse than the actual experience. Glad they are my dentist.</p><cite>Dana W.</cite></blockquote>
+          <blockquote><p>I expressed my nervousness due to my extreme dislike for my teeth and they were so understanding and kind.</p><cite>Kari S.</cite></blockquote>
+          <blockquote><p>I don’t like going to the dentist but this team I felt very comfortable with from the first conversation.</p><cite>Michael B.</cite></blockquote>
+        </div>
+        <div class="panel" role="tabpanel" id="p-pain" aria-labelledby="tab-pain" hidden>
+          <blockquote class="lead"><p>I had some mouth pain yesterday and they got me in the same day with no issues …</p><cite>Tressie P.</cite></blockquote>
+          <blockquote><p>I was able to get an appointment within the hour for a problem I was having that was causing discomfort.</p><cite>Kathie R.</cite></blockquote>
+        </div>
+        <div class="panel" role="tabpanel" id="p-years" aria-labelledby="tab-years" hidden>
+          <blockquote class="lead"><p>We could not ask for a more courteous, professional, and caring dentist office.</p><cite>Bruce H.</cite></blockquote>
+          <blockquote><p>I’ve always had the best experience in all the years I’ve been going.</p><cite>Kalie A.</cite></blockquote>
+        </div>
+        <p class="fine">Short extracts from the <a href="https://www.turnbowfamilydental.com/our-practice/testimonials/">testimonials on the practice’s site</a>. These are individual experiences, and same-day times aren’t guaranteed.</p>
+      </div>
+    </section>
+
+    <!-- Checkup -->
+    <section class="checkup" aria-labelledby="checkup-title">
+      <div class="checkup-copy">
+        <h2 id="checkup-title">What gets checked at a regular exam</h2>
+        <ul>
+          <li><strong>X-rays</strong> for decay, cysts, tumors and bone loss</li>
+          <li><strong>Face, neck, lips, tongue, throat and gums</strong> for signs of oral cancer</li>
+          <li><strong>Gums and bone</strong> for periodontal disease</li>
+          <li><strong>Every tooth surface</strong> for decay</li>
+          <li><strong>Fillings and crowns</strong> you already have</li>
+        </ul>
+        <p>A cleaning also takes off plaque and tartar, then polishes away stains. The office suggests both at least twice a year.</p>
+      </div>
+      <figure><img src="img/care-1600.jpg" srcset="img/care-900.jpg 900w, img/care-1600.jpg 1600w" sizes="(max-width: 760px) 100vw, 58vw" alt="A dental professional in blue gloves checking a patient’s teeth" width="1600" height="1067" loading="lazy"><figcaption>Stock photo, not the Turnbow office</figcaption></figure>
+    </section>
+
+    <!-- Doctor -->
+    <section class="doctor" id="dr-turnbow" aria-labelledby="doctor-title">
+      <svg class="arc" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 90V74C360 6 900-14 1440 40V90Z"/></svg>
+      <div class="doctor-in">
+        <h2 id="doctor-title">From Dr. Turnbow</h2>
+        <blockquote>
+          <p>I recognize that my patients are unique individuals who have placed a great deal of trust in me and my team. That is just one reason why I value each and every patient relationship.</p>
+        </blockquote>
+        <div class="standards">
+          <div><h3>Prevention first</h3><p>The practice describes its aim as “dental health care” rather than “disease care”, so exams, cleanings and teaching come first.</p></div>
+          <div><h3>Infection control</h3><p>Sterilization follows standards recommended by the ADA, OSHA and the CDC.</p></div>
+          <div><h3>Still learning</h3><p>The team attends lectures, meetings and dental conventions to keep up with new techniques and equipment.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- New patients -->
+    <section class="first" aria-labelledby="first-title">
+      <h2 id="first-title">New here? Three things to do</h2>
+      <ol>
+        <li><h3>Ask for a time</h3><p>Call or send a request with the days that suit you. The scheduling coordinator contacts you to confirm.</p><a href="#request">Request a visit</a></li>
+        <li><h3>Fill in your forms</h3><p>New patients can do the paperwork online before the visit.</p><a href="https://www.turnbowfamilydental.com/patient-information/patient-forms/">Open patient forms</a></li>
+        <li><h3>Bring your health history</h3><p>Tell the team about new medications and any illnesses, because they can affect your teeth and gums.</p></li>
+      </ol>
+    </section>
+
+    <!-- Paying -->
+    <section class="paying" id="paying" aria-labelledby="paying-title">
+      <h2 id="paying-title">Paying for your visit</h2>
+      <dl>
+        <div><dt>On the day</dt><dd>Payment is due when the work is done. The office takes cash, personal checks, debit cards and most major credit cards.</dd></div>
+        <div><dt>Insurance</dt><dd>Plans vary, so <a href="tel:+16607477512">call the office</a> with your insurance details before you come in.</dd></div>
+        <div><dt>Bigger treatment</dt><dd>Ask about financial arrangements, or spread the cost with a CareCredit card, subject to credit approval. <a href="https://www.turnbowfamilydental.com/patient-information/financing/">Read about financing</a></dd></div>
+        <div><dt>Already have a bill?</dt><dd><a href="https://www.turnbowfamilydental.com/online-payment/">Pay online</a></dd></div>
+      </dl>
+    </section>
+
+    <!-- Questions -->
+    <section class="faq" id="questions" aria-labelledby="faq-title">
+      <h2 id="faq-title">Common questions</h2>
+      <div class="faq-list">
+        <details name="faq" open><summary>How often should I have an exam and cleaning?</summary><p>At least twice a year. Your dentist or hygienist may suggest more frequent visits.</p></details>
+        <details name="faq"><summary>How often should I brush and floss?</summary><p>Brush at least twice a day, especially before bed, with a soft brush and ADA approved toothpaste. Floss once a day to clean between the teeth and under the gumline.</p></details>
+        <details name="faq"><summary>How would I know if I have gum disease?</summary><p>You might not. It is usually painless early on, which is why the gums are checked at every regular exam. Red, swollen or bleeding gums are signs to have looked at.</p></details>
+        <details name="faq"><summary>What can I do about bad breath?</summary><p>Brush your tongue as well as your teeth, floss daily and drink water often. If it doesn’t go away, have it checked. In most cases a dentist can treat the cause.</p></details>
+      </div>
+    </section>
+
+    <!-- Request -->
+    <section class="request" id="request" aria-labelledby="request-title">
+      <div class="request-side">
+        <h2 id="request-title">Request a visit</h2>
+        <p>Tell the office when you’re free and what you need.</p>
+        <address>
+          <strong>Turnbow Family Dental</strong><br>625 E Russell Ave, Suite C<br>Warrensburg, MO 64093<br>
+          <a href="tel:+16607477512">(660) 747-7512</a>
+        </address>
+        <p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=625+E+Russell+Ave+C%2C+Warrensburg%2C+MO+64093">Get directions</a></p>
+      </div>
+
+      <form class="form" novalidate>
+        <p class="demo">This form is a demo. Nothing is sent.</p>
+        <fieldset><legend>Have you been here before?</legend>
+          <div class="chips"><label><input type="radio" name="patient" value="New patient" checked><span>No, I’m new</span></label><label><input type="radio" name="patient" value="Current patient"><span>Yes</span></label></div>
+        </fieldset>
+        <label class="text">What do you need?<select name="reason">
+          <option>Exam and cleaning</option><option>Tooth pain or emergency</option><option value="Filling">Filling</option><option>Crown</option><option>Root canal</option><option>Implant</option><option>Bridge</option><option>Partial denture</option><option>Gum treatment</option><option>Veneers</option><option>Whitening</option><option>Something else</option>
+        </select></label>
+        <p class="pain" hidden>Don’t wait for a reply if it hurts now. <a href="tel:+16607477512">Call (660) 747-7512</a></p>
+        <fieldset><legend>Days that work <span>(leave blank for any day)</span></legend>
+          <div class="chips"><label><input type="checkbox" name="day" value="Monday"><span>Mon</span></label><label><input type="checkbox" name="day" value="Tuesday"><span>Tue</span></label><label><input type="checkbox" name="day" value="Wednesday"><span>Wed</span></label><label><input type="checkbox" name="day" value="Thursday"><span>Thu</span></label><label><input type="checkbox" name="day" value="Friday"><span>Fri</span></label></div>
+        </fieldset>
+        <fieldset><legend>Time of day</legend>
+          <div class="chips"><label><input type="radio" name="time" value="any time" checked><span>Any time</span></label><label><input type="radio" name="time" value="mornings"><span>Morning</span></label><label><input type="radio" name="time" value="afternoons"><span>Afternoon</span></label></div>
+          <p class="hint" data-field="friday" hidden>The office closes at 2 pm on Fridays.</p>
+        </fieldset>
+        <div class="two">
+          <label class="text">Name<input name="name" autocomplete="name" aria-describedby="form-error"></label>
+          <label class="text">Phone or email<input name="contact" autocomplete="tel" aria-describedby="form-error"></label>
+        </div>
+        <p class="error" id="form-error" role="alert" hidden></p>
+        <button class="button" type="submit">Review my request</button>
+      </form>
+
+      <div class="done" tabindex="-1" aria-labelledby="done-title" hidden>
+        <h3 id="done-title">Your request</h3>
+        <p data-field="summary"></p>
+        <p>This is a demo, so nothing was sent. To book for real, call <a href="tel:+16607477512">(660) 747-7512</a>.</p>
+        <button type="button" class="button again">Edit request</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot-name"><img src="img/mark.svg" alt="" width="395" height="255">Turnbow Family Dental</p>
+    <p>625 E Russell Ave, Suite C, Warrensburg, MO 64093 · <a href="tel:+16607477512">(660) 747-7512</a> · <a href="https://www.facebook.com/turnbowfamilydental64093/">Facebook</a></p>
+    <p class="fine">This page is an unofficial design concept. The logo, contact details, hours, services, treatment facts and reviews come from the practice’s public website. Treatment text is shortened and reworded. The drawings are original. Photos are stock from <a href="https://unsplash.com">Unsplash</a>, by Logan Weaver, D Dental Office and nrd. Font: Familjen Grotesk, <a href="OFL.txt">SIL Open Font License</a>. <a href="../index.html">Back to all demos</a>.</p>
+  </footer>
+</body>
+</html>
