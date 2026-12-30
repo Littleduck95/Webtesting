@@ -112,11 +112,15 @@ section { padding: var(--space) var(--gutter); scroll-margin-top: 0; }
 @media (hover: hover) and (pointer: fine) { .steps [aria-pressed=false]:hover { background: #2b3436; } }
 .how .fine { margin-top: 1.6rem; color: #b5bfbe; }
 
-/* Quote */
-.quote { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); padding: 0; color: #fff; background: #0e6fc0; }
-.quote img { width: 100%; height: clamp(30rem, 62vw, 52rem); object-fit: cover; object-position: 50% 30%; }
-.quote blockquote { align-self: end; padding: 3rem var(--gutter) clamp(2.5rem, 5vw, 5rem) clamp(1.5rem, 4vw, 4rem); }
-.quote p { font-stretch: 72%; font-weight: 820; font-size: clamp(3.6rem, 9.4vw, 9.5rem); line-height: .88; letter-spacing: -.012em; text-indent: -.4em; padding-left: .4em; }
+/* Their own photos. The tall one is 720px wide, so it never shows much larger. */
+.quote { display: grid; grid-template-columns: minmax(0, min(50%, 45rem)) minmax(0, 1fr); padding: 0; color: #fff; background: #3a2d25; }
+.quote figcaption { font-size: 1rem; line-height: 1.35; }
+.own { position: relative; display: flex; }
+.own img { width: 100%; height: 100%; min-height: clamp(34rem, 60vw, 54rem); max-height: 62rem; object-fit: cover; object-position: 50% 45%; }
+.own figcaption { position: absolute; left: 0; bottom: 0; padding: .6rem 1.1rem .7rem var(--gutter); background: #3a2d25; }
+.quote-side { display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; padding: clamp(1.5rem, 4vw, 4rem) var(--gutter) clamp(2.5rem, 5vw, 5rem) clamp(1.5rem, 4vw, 4rem); }
+.shadow { align-self: flex-end; width: min(19rem, 70%); } .shadow figcaption { margin-top: .6rem; }
+.quote p { font-stretch: 72%; font-weight: 820; font-size: clamp(3.6rem, 8.6vw, 9rem); line-height: .88; letter-spacing: -.012em; text-indent: -.4em; padding-left: .4em; }
 .quote cite { display: block; margin-top: 1.4rem; font-style: normal; font-size: 1.125rem; }
 
 /* Trim or remove */
@@ -215,7 +219,7 @@ legend span, .text > span { font-weight: 400; color: #46504f; }
   .sv.storm img { order: 0; height: 66vw; } .sv.trim img { height: 66vw; } .sv.stump img { height: 90vw; }
   .steps { gap: .15rem; } .steps span { display: none; } .steps [aria-pressed=true] span { display: block; }
   .stage { margin-inline: calc(var(--gutter) * -1); border-radius: 0; position: sticky; top: 0; z-index: 2; }
-  .quote img { height: 105vw; object-position: 50% 26%; } .quote blockquote { padding: 2rem var(--gutter) 3rem; } .quote p { font-size: 21vw; }
+  .own img { height: 130vw; min-height: 0; } .quote-side { padding: 2rem var(--gutter) 3rem; } .shadow { align-self: flex-start; width: 62%; } .quote p { font-size: 21vw; }
   .ready > img { height: 58vw; } .ready dl, .two { grid-template-columns: minmax(0, 1fr); }
   .est-side { padding-bottom: 2.5rem; } .est-main { padding-top: 2.5rem; }
   .foot { padding-bottom: 7rem; }
